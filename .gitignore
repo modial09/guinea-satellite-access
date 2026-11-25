@@ -1,0 +1,3 @@
+data/raw/population/*.csv
+*.parquet
+__pycache__/

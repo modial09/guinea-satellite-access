@@ -1,0 +1,27 @@
+# A launch ready design for legal shared satellite internet access in Guinea
+
+I am Mohamed Diallo. This repository holds my second research project: a design for shared satellite internet access in Guinea, built from measured evidence in the West African countries that have already launched, and tested out of sample against one of them before any Guinean recommendation is drawn.
+
+The design document that this project implements sits in my application files as Second_Flagship_Design_2026-11-25.md. Three disciplines govern everything here, and they are not decoration.
+
+First, every number traces to a named source, recorded in data/raw/SOURCES.md on the day the data arrived. Second, the out of sample test of my demand model was specified before the model was fitted: docs/PRECOMMITMENT.md was the first file committed to this repository, and it states the data freeze, the test statistics, and the pass and fail lines in advance. Third, the result of that test will be published either way.
+
+## Layout
+
+- docs/PRECOMMITMENT.md: the test specified in advance, committed before any model output existed.
+- docs/VERIFICATION_LOG.md: every load bearing fact in the design, rechecked against primary or near primary sources before building began, with corrections recorded.
+- docs/DATA_INVENTORY.md: what data is actually in the repository, how much of it there is, and where the gaps are.
+- data/raw/: the pulled data, by source, with SOURCES.md as its ledger.
+- data/processed/: tables built from the raw data by the scripts in src/.
+- src/: the reproducible pipeline. extract_ookla.py pulls Guinea and Guinea-Bissau tiles out of the global Ookla quarterly files. build_guinea_demand_surface.py joins measured activity to population and summarises it by prefecture.
+- checks/: verification routines, added as the model work begins.
+
+## Run order
+
+1. Pull the global Ookla quarterly files listed in data/raw/SOURCES.md and run src/extract_ookla.py on each one to produce the country extracts in data/raw/ookla/.
+2. Unzip the population grids in data/raw/population/ beside their archives.
+3. Run src/build_guinea_demand_surface.py to rebuild the Guinea demand surface in data/processed/.
+
+## Licences
+
+Ookla open data is published under CC BY-NC-SA 4.0: academic use with attribution, no commercial use. The population grids from Meta and CIESIN are published under CC BY 4.0. World Bank Findex data is published under CC BY 4.0. Boundary files from geoBoundaries are published under CC BY-SA 2.0. This project is academic and openly published under the same terms.
