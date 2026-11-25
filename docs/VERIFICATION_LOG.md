@@ -1,0 +1,49 @@
+# Verification log: the design rechecked before building
+
+On 25 November 2026, before any building began, I rechecked every load bearing claim in the design document (Second_Flagship_Design_2026-11-25.md) against primary or near primary sources, and attacked the logic of the design itself. Each claim below carries a verdict: verified, corrected, or failed. The design survived the check, with three corrections that change how the work proceeds. They are recorded here rather than smoothed over.
+
+## Claim 1. The Guinean regulator ordered all Starlink sellers, installers and users to stop in April 2024, with penalties stated publicly
+
+Verdict: verified, with the date made precise. The ARPT communiqué is dated 3 April 2024 and ordered an immediate stop to all Starlink activity in Guinea. The penalties attached were one to five years in prison and fines from 100 million to one billion Guinean francs. Sources: the communiqué as relayed by Guinéenews and Digital Business Africa in April 2024, and the regulatory summary at Dighiconnect (updated 12 November 2026), which reproduces the communiqué date and the sanction range.
+
+## Claim 2. In April 2026 a news report found clandestine WiFi zones in Conakry's Ratoma district still selling access at 2,000 Guinean francs for 30 minutes, on smuggled kits
+
+Verdict: corrected in part, and the correction matters. The phenomenon is real and heavily documented for April 2026: unauthorised WiFi zones operating across Conakry, Ratoma named among their districts, reselling connectivity that in many cases runs on Starlink kits, with operators organising into a national union (UNEWIZ) on 19 April 2026. But the specific price of 2,000 francs for 30 minutes could not be found in any independent source I could reach, and it sits far above the price the market evidence supports. The documented common ticket in Conakry in March 2026 is 5,000 francs for 24 hours, reported by Dighiconnect from press sources and repeated by the Union des Consommateurs de Guinée in May 2026. At 2,000 francs per half hour, a reseller would clear in a day what the documented day ticket earns in weeks, which is not credible as a going market price. The design therefore changes: the session price anchor is rebuilt on the documented ticket of 5,000 francs per 24 hours, results are reported across a wide price band around it, and the 2,000 franc figure is treated as an unverified single source number and kept out of the headline economics. The design's original discipline, that this price is an anchor with a sensitivity band and never a surveyed price, is kept and strengthened.
+
+## Claim 3. The regulator confiscated unlicensed reseller equipment after a communiqué of 30 March 2026
+
+Verdict: verified, with the scope stated precisely. The ARPT communiqué of 30 March 2026 exists and is public: it concerns the proliferation of unauthorised WiFi zones, reserves internet provision to licensed operators and providers under Law L/2015/018 of 13 August 2015, and orders unauthorised operators to stop at once. It is about WiFi zones generally, not about Starlink resellers alone, and the design now says so. Enforcement followed: the ARPT's own published video of 21 May 2026 documents a nationwide dismantling operation launched on 30 March 2026, with antennas, routers and cabling removed and carried away. One secondary guide notes that no seizures were reported in the press between April and November 2026; the regulator's own video record is the stronger source, and the claim rests on it.
+
+## Claim 4. Guinea-Bissau is the backtest event: Starlink launched there in June 2025
+
+Verdict: verified. Starlink began commercial service in Guinea-Bissau on 19 June 2025, after a provisional licence in December 2024 and final approval by ARN-TIC in April 2025. Sources: Space in Africa (18 June 2025), Connecting Africa, and the Guinea-Bissau status record, which gives the commercial start date of 19 June 2025 directly.
+
+## Claim 5. Ookla open data contains usable tile coverage for Guinea and Guinea-Bissau across the needed quarters
+
+Verdict: verified, with a material correction about density. I did not trust the documentation. I downloaded the real global quarterly files and extracted both countries tile by tile, assigning tiles to countries by their centres against geoBoundaries polygons. The files exist and are complete for every quarter from the first quarter of 2024 to the third quarter of 2026, for fixed and mobile networks separately. The coverage is real but sparse, and sparser than the design's framing implied. In the launch quarter (second quarter of 2025), Guinea held 262 fixed tiles with 2,792 tests and 232 mobile tiles with 733 tests; Guinea-Bissau held 85 fixed tiles with 491 tests and 81 mobile tiles with 370 tests. By the fourth quarter of 2025, Guinea fixed coverage had grown to 463 tiles and 7,331 tests, while Guinea-Bissau fixed coverage was flat at 85 tiles and 486 tests. For scale, Nigeria's mobile tiles in the same launch quarter held about 60,000 tests; West African speed test data is thin everywhere, and this project works with that fact rather than around it. The design consequences are written into the precommitment: the backtest pools four quarters on each side of the launch, pools fixed and mobile tests, applies a minimum test threshold per area with exclusions named, and declares in advance a fallback to Sierra Leone if too few areas qualify. This is the design's own second risk, found live in the data on the first day, and handled the way the design said it would be.
+
+## Claim 6. World Bank Findex 2025 gives Guinea account ownership of 36.0 percent, mobile money accounts of 25.8 percent, and mobile phone ownership of 82 percent
+
+Verdict: verified exactly, from the World Bank's own API (Global Findex database, source 28, values for the 2024 survey round): account ownership 36.05 percent, mobile money account 25.82 percent, mobile phone ownership 82.24 percent. The design's rounded figures stand.
+
+## Claim 7. Population grids from Meta and CIESIN via the Humanitarian Data Exchange are live and downloadable for both countries
+
+Verdict: verified. Both datasets are live on the exchange (Guinea: dataset a5d2ae5d; Guinea-Bissau: dataset 4c9a5742), published by AI for Good at Meta with CIESIN, offering the 2020 general population estimates as GeoTIFF and as point CSV files. Both CSV files were downloaded during this check (Guinea 13.5 MB compressed, Guinea-Bissau 2.1 MB compressed) and sit in data/raw/population/.
+
+## Claim 8. The session price and reseller economics rest on published Starlink regional pricing
+
+Verdict: verified in structure, with the Claim 2 correction applied to the Guinean session price. The Guinea-Bissau launch prices are confirmed exactly as the design states, from multiple launch reports of June 2025: standard kit 228,000 CFA francs (about 400 dollars), residential service 36,000 CFA francs a month (about 63 dollars), Mini kit 117,000 CFA francs (about 205 dollars), and a 250 GB plan at 18,000 CFA francs (about 31 dollars). Senegal's February 2026 launch prices are confirmed by Ecofin: 22,000 to 30,000 CFA francs a month with the standard kit at 146,000 CFA francs. Guinean reseller costs have direct market evidence of their own: installers in Guinea openly advertise complete WiFi zone installations built on Starlink at 10.5 million to 18.5 million Guinean francs (advertisements of August and November 2026), which brackets what a reseller actually pays to set up a point. Against the corrected session anchor of 5,000 francs per day ticket, a point carrying the Guinea-Bissau service price of about 63 dollars a month needs on the order of five day tickets a day to cover its subscription alone, before kit recovery and margin. That arithmetic is demanding but plausible in a dense neighbourhood, which is exactly the question the location model exists to answer place by place.
+
+## The attack on the logic, and what it changed
+
+Three questions were pressed hard, because a design that survives only friendly reading is the Nile Delta failure repeated.
+
+Is Guinea-Bissau an informative test for Guinea? Imperfectly. It is smaller, poorer, in the CFA franc zone, and its launch was an operator retail launch under a permissive regulator, where Guinea's eventual entry may run through a local partner under a restrictive one. What transfers is not levels but the shape of demand: whether measured activity grows where population, unmet need and ability to pay say it should. The test is therefore written on rankings and shares, never on levels, and its limits on this point will be printed in the paper.
+
+Does the placement model depend on anything the data cannot show? It depends on the 2020 population grids, on the corrected price band, and on a cost stack built from published prices. It does not depend on knowing who uses satellite connections inside mixed tiles, because it never claims to. Where the two population grids disagree, the design uses the lower figure, and that rule is kept.
+
+Could the backtest pass or fail for the wrong reason? Yes, in three named ways: incumbent network growth, growth in the habit of running speed tests, and the capital dominating a small country. Each has a guard fixed in the precommitment (a Guinea placebo over the same window, outcomes defined on shares of national tests, results reported with and without the Bissau sector, and new tiles reported separately from growth). The guards were written before the test, which is the only time they are worth anything.
+
+## Gate decision
+
+No load bearing claim failed. Two claims needed correction (the session price anchor, and the density of the Ookla data), and both corrections were absorbed into the precommitment and the build plan without changing what the project is. The design stands, and building began the same day.

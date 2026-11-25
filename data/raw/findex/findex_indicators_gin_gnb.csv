@@ -1,0 +1,11 @@
+country_id,country_iso3,indicator_code,indicator_name,year,value_percent
+GIN,GIN,account.t.d,Account ownership (% age 15+),2011,3.68785001184746
+GIN,GIN,account.t.d,Account ownership (% age 15+),2014,6.96001725661614
+GIN,GIN,account.t.d,Account ownership (% age 15+),2017,23.4860350255293
+GIN,GIN,account.t.d,Account ownership (% age 15+),2021,30.4403355352872
+GIN,GIN,account.t.d,Account ownership (% age 15+),2024,36.0480250155865
+GIN,GIN,con1,Own a mobile phone (% age 15+),2024,82.2390498847387
+GIN,GIN,mobileaccount.t.d,Mobile money account (% age 15+),2014,1.47328565205696
+GIN,GIN,mobileaccount.t.d,Mobile money account (% age 15+),2017,13.780468730052
+GIN,GIN,mobileaccount.t.d,Mobile money account (% age 15+),2021,21.5100207943747
+GIN,GIN,mobileaccount.t.d,Mobile money account (% age 15+),2024,25.8219395095297
