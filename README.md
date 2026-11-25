@@ -24,4 +24,4 @@ First, every number traces to a named source, recorded in data/raw/SOURCES.md on
 
 ## Licences
 
-Ookla open data is published under CC BY-NC-SA 4.0: academic use with attribution, no commercial use. The population grids from Meta and CIESIN are published under CC BY 4.0. World Bank Findex data is published under CC BY 4.0. Boundary files from geoBoundaries are published under CC BY-SA 2.0. This project is academic and openly published under the same terms.
+Ookla open data is published under CC BY-NC-SA 4.0: academic use with attribution, no commercial use. The population grids from Meta and CIESIN are published under CC BY 4.0. World Bank Findex data is published under CC BY 4.0. Boundary files from geoBoundaries carry the licences recorded per file in data/raw/SOURCES.md (CC BY-SA 2.0 for Guinea, ODbL 1.0 for Guinea-Bissau). This project is academic and openly published under the same terms.
