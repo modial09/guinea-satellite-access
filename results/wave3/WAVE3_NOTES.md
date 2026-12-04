@@ -266,3 +266,17 @@ yields 23,790 subscribers on the loose pool (396,500), 17,322 on
 the central pool and 4,404 on the strict pool (73,400). The pool
 width, not the ramp, is the simulation's largest uncertainty, and
 Wave 4 should quote the range, not the central row.
+
+## 13. Loop W3-E: the ranking rewards power, and that cuts against unmet need
+
+ranking_power_check.csv joins the Guinea prefecture ranking to the
+HREA electricity reliability table. The ranking score correlates
+with prefecture electricity reliability at Spearman 0.681. Part of
+that is mechanical (the ranking rewards market size and measured
+presence, and Conakry has both power and people), but the direction
+matters for Wave 4: a ranking built on measured activity
+systematically ranks dark prefectures down, while the unmet need
+argument ranks them up. The ranking stays what it always was, a
+ground check queue, and this correlation is one more reason the
+ground check protocol starts with Gaoual, a dark prefecture the
+variants cannot place, rather than with the ranking's own top rows.
