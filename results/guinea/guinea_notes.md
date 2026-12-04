@@ -21,8 +21,8 @@ Six prefectures have no measured speed tests at all: Koubia, Koundara, Lelouma, 
 
 1. Conakry, score 0.823. First by a wide margin; the next score is 0.493. Conakry holds about 1.98 million people, 67.8 percent of them live in tiles with measured activity (the highest share in the country), and it has the second highest fixed activity per person. It is first under every one of the seven weight variants.
 2. Siguiri, score 0.493. The second largest population, about 1.02 million people, a high unmet need score of 0.849, and modest presence. It sits between rank 2 and rank 4 across all variants, so its place near the top does not depend on the weights.
-3. Faranah, score 0.448. Mid sized population, the second highest share of population in active tiles among the larger prefectures, and solid fixed activity. Its rank across variants runs from 3 to 8.
-4. Coyah, score 0.441. Close to Conakry, with the third highest presence share and a high unmet need score. It reaches the top 5 in six of the seven variants.
+3. Faranah, score 0.448. Mid sized population, a presence share of about 18.0 percent (third highest in the country, behind Conakry and Coyah), and solid fixed activity. Its rank across variants runs from 3 to 8.
+4. Coyah, score 0.441. Close to Conakry, with the second highest presence share in the country at about 18.2 percent and a high unmet need score. It reaches the top 5 in six of the seven variants.
 5. Kankan, score 0.440. A large population of about 614 thousand and a very high unmet need score of 0.912, held back by low fixed activity. Its rank across variants runs from 3 to 10.
 
 Dubreka (rank 6) and Nzerekore (rank 7) score 0.437 and 0.435, almost level with ranks 3 to 5. Places 2 to 10 all score between 0.40 and 0.49, so the order among them is soft and should not be quoted as precise.
@@ -38,7 +38,7 @@ The verdict, stated plainly: the top of the ranking is stable, the middle is not
 - Conakry is rank 1 under all seven variants. Siguiri is in the top 5 under all seven. Those two findings survive any reasonable weighting.
 - The rank correlation of each variant against the equal weight ranking (Spearman rho, where 1 means identical order and 0 means no relationship) runs from 0.87 to 0.99. The weakest match is the population plus presence only variant at 0.87, then unmet need excluded at 0.90 and unmet need heavy at 0.91. The ambiguous unmet need component is, as warned, the one that moves the ranking most.
 - Top 5 overlap with the equal weight top 5 is 3 to 4 places out of 5 in every variant. Top 10 overlap is 8 to 10 places out of 10. Eight different prefectures reach the top 5 under at least one variant, and 14 reach the top 10.
-- The average rank of a prefecture moves by about 1 to 4 places depending on the variant, and the largest single move is 16 places (under unmet need heavy).
+- The average rank of a prefecture moves by about 0.7 to 3.7 places depending on the variant, and the largest single move is 16 places (under unmet need heavy).
 
 So the honest claim is narrow: Conakry first and Siguiri near the top are findings. A shortlist of about ten places for ground checks is a finding. The exact order of places 3 to 10 is not a finding, and no single rank below the top two should be quoted on its own. Every prefecture row in guinea_ranking.csv carries its best and worst rank across variants so the uncertainty travels with the number.
 
