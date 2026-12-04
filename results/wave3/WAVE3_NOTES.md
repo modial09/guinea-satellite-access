@@ -299,3 +299,19 @@ money only pool (about 172,500 households, Loop O2) instead of the
 any account pool, the rental scenario's year 3 subscribers fall
 from 17,322 to about 10,350, because in Guinea the payment filter
 is a real filter, not a formality.
+
+## 15. Loop W3-H: Nigeria's gap is partly a payment basis artefact
+
+The central funnel counts payment access on any account ownership.
+Nigeria's mobile money ownership is 32.8 percent against 63.3
+percent for any account (Findex 2024), the widest split in the set.
+Recomputing the central case on the mobile money basis: Nigeria's
+pool falls to 1,461,423 and its conversion rises to 6.75 percent,
+near the reference band, while Kenya (3.44 to 3.54 percent) and
+Ghana (7.49 to 7.77) barely move. Which basis is right depends on
+which rails Starlink Nigeria actually accepts and completes on,
+which is a named empty slot (payment failures by method, RESULTS.md
+section 9). Until it is filled, Nigeria's conversion must be quoted
+as a range, 3.5 to 6.8 percent, with the basis printed. The
+continental sentence "the paused giants convert at about 3.5
+percent" survives for Kenya and becomes a range for Nigeria.
