@@ -244,3 +244,25 @@ prefecture pool allocation sums to 289,596 against the area build's
 two Loop P and Q builds, printed here rather than smoothed), and
 the uniform 6 percent ramp is a modelling choice, because no
 prefecture level conversion evidence exists.
+
+## 12. Loop W3-D: what the capacity lie was worth, in pools
+
+Old combined model pools (RESULTS.md, capacity held open in the
+tournament): Nigeria 2,058,054, Kenya 411,319, Ghana 211,147,
+Rwanda 13,979. Unified central pools: Nigeria 2,819,438 (higher,
+because the central case is looser than the old winner on other
+settings), Kenya 802,809, Ghana 303,288, Rwanda 43,821. The honest
+comparison is at the tight end: the unified grid's tightest survivor
+pools are Nigeria 1,086,705, Kenya 144,865, Ghana 40,570, Rwanda
+6,480 and Benin 10,952, each still above its country's subscribers.
+Ghana's tightest honest pool is a fifth of the old combined pool;
+most of that difference is the Accra pause the old model assumed
+away. The tightest variant is an edge of the grid, not a headline:
+the central case stays the quotable pool, and the grid exists to
+show how far the pool can honestly be pushed down before it breaks
+against reality. Guinea simulation sensitivity on the Loop O2 pool
+variants: at the same 6 percent year 3 ramp, the rental scenario
+yields 23,790 subscribers on the loose pool (396,500), 17,322 on
+the central pool and 4,404 on the strict pool (73,400). The pool
+width, not the ramp, is the simulation's largest uncertainty, and
+Wave 4 should quote the range, not the central row.
