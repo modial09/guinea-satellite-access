@@ -1,26 +1,45 @@
 country,iso3,date,subscribers,source,warning
-Nigeria,NGA,2023-12-31,23000,NCC via scope section 5.1 (2026-12-04),Approximate (about 23000)
-Nigeria,NGA,2024-09-30,65564,NCC via scope section 5.1 (2026-12-04),
-Nigeria,NGA,2025-03-31,59509,NCC via scope section 5.1 (2026-12-04),Fall matches the late 2024 nationwide sales halt
-Nigeria,NGA,2025-06-30,66523,NCC via scope section 5.1 (2026-12-04),
-Nigeria,NGA,2025-12-31,91991,NCC via scope section 5.1 (2026-12-04),
-Nigeria,NGA,2026-06-30,98642,NCC via scope section 5.1 (2026-12-04),Second largest internet provider in Nigeria at this date
+Benin,BEN,2025-06-30,1013,"ARCEP Benin, Observatoire de l'Internet, tableau de bord au 30 juin 2025 (via Wave 2 extension, 2026-12-04)",Starlink named as fixed internet operator; first quarter ARCEP reports Starlink
+Benin,BEN,2025-09-30,1593,"ARCEP Benin, Observatoire de l'Internet, tableau de bord au 30 septembre 2025 (via Wave 2 extension, 2026-12-04)",Starlink named as fixed internet operator
+Benin,BEN,2025-12-31,2215,"ARCEP Benin, Observatoire de l'Internet, tableau de bord au 30 septembre 2026 (back series table) (via Wave 2 extension, 2026-12-04)",Value read from the T3 2026 edition back series (T4 2025 column)
+Benin,BEN,2026-03-31,2550,"ARCEP Benin, Observatoire de l'Internet, tableau de bord au 30 septembre 2026 (back series table) (via Wave 2 extension, 2026-12-04)",Value read from the T3 2026 edition back series (T1 2026 column)
+Benin,BEN,2026-06-30,2783,"ARCEP Benin, Observatoire de l'Internet, tableau de bord au 30 juin 2026 (via Wave 2 extension, 2026-12-04)",Starlink named as fixed internet operator
+Benin,BEN,2026-09-30,3063,"ARCEP Benin, Observatoire de l'Internet, tableau de bord au 30 septembre 2026 (via Wave 2 extension, 2026-12-04)",Starlink named as fixed internet operator
+Botswana,BWA,2025-03-31,8075,"BOCRA data reported by Space in Africa (BTC Satellite article) (via Wave 2 extension, 2026-12-04)",Secondary report of regulator market data; stated as 3.89 percent of fixed broadband connections; verify against BOCRA or Statistics Botswana Q1 2025 release before quoting as primary
+Botswana,BWA,2026-09-30,25512,"BOCRA market statistics Q2 2026/27, reported by MEA Tech Watch and SAMENA (via Wave 2 extension, 2026-12-04)",Fixed broadband subscribers; 11 percent of 232372 total fixed broadband; up 12.6 percent on June 2026 (June value itself not published in the reporting found)
+Cabo Verde,CPV,2026-03-31,3275,"ARME, Report on Statistical Indicators for the Electronic Communications Market Q1 2026, via Lusa (via Wave 2 extension, 2026-12-04)","Derived count: ARME published Starlink share 0.64 percent and total internet access subscriptions 511702; 0.64 percent of 511702 is about 3275 (a secondary summary rounds this to about 3300). Regulator published the share, not the count"
+Cabo Verde,CPV,2026-06-30,4352,"ARME Q2 2026 market report, via Lusa reporting in 360 Mozambique and Africa News Hunt (via Wave 2 extension, 2026-12-04)","Derived count: ARME published Starlink share 0.87 percent and total internet access subscriptions 500263; 0.87 percent of 500263 is about 4352. Regulator published the share, not the count"
+Ghana,GHA,2024-12-31,7696,NCA via scope section 5.1 (2026-12-04),
+Ghana,GHA,2025-03-31,9316,NCA via scope section 5.1 (2026-12-04),
+Ghana,GHA,2025-06-30,12718,NCA via scope section 5.1 (2026-12-04),
+Ghana,GHA,2025-09-30,16435,NCA via scope section 5.1 (2026-12-04),
+Ghana,GHA,2025-12-31,22706,NCA via scope section 5.1 (2026-12-04),Plan mix at this date: about 93 percent household plans; Greater Accra about 40 percent
+Kenya,KEN,2023-06-30,405,"Communications Authority of Kenya (CA), Sector Statistics Report Q4 2023/24 (satellite subscriptions, June 2023 comparator) (via Wave 2 extension, 2026-12-04)",SATELLITE CATEGORY
+Kenya,KEN,2023-09-30,1354,"Communications Authority of Kenya (CA) quarterly sector statistics, reported by Business Daily and TechCabal (via Wave 2 extension, 2026-12-04)",SATELLITE CATEGORY TOTAL
+Kenya,KEN,2023-12-31,2933,"Communications Authority of Kenya (CA) quarterly sector statistics, reported by Business Daily (via Wave 2 extension, 2026-12-04)",SATELLITE CATEGORY TOTAL
+Kenya,KEN,2024-03-31,4808,"Communications Authority of Kenya (CA), Sector Statistics Report Q4 2023/24 (via Wave 2 extension, 2026-12-04)",SATELLITE CATEGORY TOTAL
+Kenya,KEN,2024-06-30,8324,"Communications Authority of Kenya (CA), Sector Statistics Report Q4 2023/24 (via Wave 2 extension, 2026-12-04)",SATELLITE CATEGORY TOTAL. Starlink only at the same date was 8063 (row below); the 261 difference is other satellite providers
+Kenya,KEN,2024-06-30,8063,"Communications Authority of Kenya (CA), fixed data subscriptions by operator, Q4 2023/24 (via Wave 2 extension, 2026-12-04)",Starlink only (Starlink Internet Services Kenya)
+Kenya,KEN,2024-09-30,16786,"Communications Authority of Kenya (CA), First Quarter Sector Statistics Report FY 2024/25 (July to September 2024) (via Wave 2 extension, 2026-12-04)",Starlink only
 Kenya,KEN,2024-12-31,19146,Communications Authority via scope section 5.1 (2026-12-04),
 Kenya,KEN,2025-03-31,17066,Communications Authority via scope section 5.1 (2026-12-04),Fall matches the Nairobi area sign up freeze of November 2024 to June 2025
 Kenya,KEN,2025-09-30,19470,Communications Authority via scope section 5.1 (2026-12-04),
 Kenya,KEN,2025-12-31,22282,Communications Authority via scope section 5.1 (2026-12-04),
 Kenya,KEN,2026-03-31,24999,Communications Authority via scope section 5.1 (2026-12-04),
 Kenya,KEN,2026-06-30,27616,Communications Authority via scope section 5.1 (2026-12-04),1.0 percent of the Kenyan fixed data market at this date
-Ghana,GHA,2024-12-31,7696,NCA via scope section 5.1 (2026-12-04),
-Ghana,GHA,2025-03-31,9316,NCA via scope section 5.1 (2026-12-04),
-Ghana,GHA,2025-06-30,12718,NCA via scope section 5.1 (2026-12-04),
-Ghana,GHA,2025-09-30,16435,NCA via scope section 5.1 (2026-12-04),
-Ghana,GHA,2025-12-31,22706,NCA via scope section 5.1 (2026-12-04),Plan mix at this date: about 93 percent household plans; Greater Accra about 40 percent
-Zimbabwe,ZWE,2024-12-31,23410,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only. Never quote as a pure Starlink count
-Zimbabwe,ZWE,2025-06-30,40146,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only
-Zimbabwe,ZWE,2025-12-31,67057,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only
-Zimbabwe,ZWE,2026-03-31,86488,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only
+Nigeria,NGA,2023-09-30,11207,"Nigerian Communications Commission (NCC) ISP subscriber data Q3 2023, reported by Broadcast Media Africa, Tekedia and Space in Africa (via Wave 2 extension, 2026-12-04)",Starlink only (Starlink Internet Services Nigeria Ltd)
+Nigeria,NGA,2023-12-31,23000,NCC via scope section 5.1 (2026-12-04),Approximate (about 23000)
+Nigeria,NGA,2024-09-30,65564,NCC via scope section 5.1 (2026-12-04),
+Nigeria,NGA,2025-03-31,59509,NCC via scope section 5.1 (2026-12-04),Fall matches the late 2024 nationwide sales halt
+Nigeria,NGA,2025-06-30,66523,NCC via scope section 5.1 (2026-12-04),
+Nigeria,NGA,2025-12-31,91991,NCC via scope section 5.1 (2026-12-04),
+Nigeria,NGA,2026-06-30,98642,NCC via scope section 5.1 (2026-12-04),Second largest internet provider in Nigeria at this date
 Rwanda,RWA,2023-12-31,3448,RURA via scope section 5.1 (2026-12-04),
 Rwanda,RWA,2025-03-31,4503,RURA via scope section 5.1 (2026-12-04),
 Rwanda,RWA,2025-06-30,4489,RURA via scope section 5.1 (2026-12-04),
 Rwanda,RWA,2026-06-30,4002,RURA via scope section 5.1 (2026-12-04),Labelled satellite subscriptions and not Starlink by name
+Tanzania,TZA,2026-09-30,308,"TCRA fixed internet subscriptions by technology, compiled in State of IT in Tanzania 2026 (via Wave 2 extension, 2026-12-04)",SATELLITE CATEGORY
+Zimbabwe,ZWE,2024-12-31,23410,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only. Never quote as a pure Starlink count
+Zimbabwe,ZWE,2025-06-30,40146,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only
+Zimbabwe,ZWE,2025-12-31,67057,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only
+Zimbabwe,ZWE,2026-03-31,86488,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only
