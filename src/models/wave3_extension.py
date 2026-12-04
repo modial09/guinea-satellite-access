@@ -47,12 +47,15 @@ def pool(country, case=None, kit=None, monthly=None, cap=None, row=None):
     The case passed is always a fresh dict, never funnel.LOW or
     funnel.HIGH themselves, because funnel.capacity_rate tests the
     case by identity for those two objects. With a copied case it
-    returns the documented share exactly as given, which is what
-    Wave 3 relied on. For Rwanda and Benin Wave 3 passed no
-    documented entry, so the funnel used the central case's
-    undocumented capacity value of 0.85 while the output file
-    printed an open share of 1.0. Here the effective share is
-    always passed explicitly and printed.
+    returns the documented share exactly as given. Loops T
+    correction, 5 December 2026: Wave 3 originally passed no
+    documented entry for Rwanda and Benin, so the funnel used the
+    undocumented capacity value of 0.85 while the central file
+    printed 1.0. wave3.py is fixed to pass the pause exposure open
+    share always, so the effective share here is CAP_OPEN itself
+    (1.0 for Rwanda and Benin) and the base conversions reproduce
+    the corrected central file (Rwanda 7.76, Benin 5.65). The
+    0.70 to 1.00 range is still run below as a sensitivity.
     """
     case = dict(F.CENTRAL) if case is None else dict(case)
     kit0, mon0 = W.PRICES[country]
@@ -60,7 +63,7 @@ def pool(country, case=None, kit=None, monthly=None, cap=None, row=None):
     monthly = mon0 if monthly is None else monthly
     row = W.row_for(country) if row is None else row
     if cap is None:
-        cap = W.CAP_OPEN[country] if W.CAP_OPEN[country] < 1.0 else 0.85
+        cap = W.CAP_OPEN[country]
     counts = F.run_funnel(country, row, case, {country: cap}, kit, monthly)
     return counts[F.STAGES[-1]]
 
@@ -116,8 +119,8 @@ def sensitivity():
         # Capacity: paused markets move a tenth either way, the same
         # step funnel.capacity_rate applies between its cases. The
         # two reference cases are tested on the undocumented range
-        # itself, 0.70 to 1.00, because that is the range their
-        # effective share is actually drawn from.
+        # itself, 0.70 to 1.00, as a stress on their corrected
+        # central share of 1.0 (Loops T correction).
         if W.CAP_OPEN[c] < 1.0:
             cap0 = W.CAP_OPEN[c]
             add(c, "capacity_open_share", round(max(0.0, cap0 - 0.10), 3),
@@ -127,7 +130,7 @@ def sensitivity():
         else:
             add(c, "capacity_open_share_effective", 0.70, 1.00,
                 {"cap": 0.70}, {"cap": 1.00},
-                "No documented pause: Wave 3 effectively used the central undocumented value 0.85 while printing 1.0; funnel.py undocumented range is 0.70 to 1.00")
+                "No documented pause: central share is the pause exposure open share 1.0 after the Loops T fix; the undocumented range 0.70 to 1.00 is run as a stress only")
         # Prices: the Wave 3 price response step.
         kit0, mon0 = W.PRICES[c]
         add(c, "kit_price_usd", "minus_25pct", "plus_25pct",

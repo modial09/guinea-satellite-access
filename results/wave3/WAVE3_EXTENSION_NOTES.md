@@ -286,3 +286,31 @@ Kenya only, as Wave 3 already ruled.
 5. The capacity share correction for Rwanda and Benin (effective
    0.85, printed 1.0) must be fixed or fenced wherever Wave 3's
    central file is quoted.
+
+## Correction, Loops T, 5 December 2026 (about 00:35 Cairo): the capacity discrepancy is fixed, not fenced
+
+The S1 correction above is now resolved in code. Root cause:
+wave3.py run_with_capacity passed an empty documented map whenever
+the pause exposure open share was 1.0, so funnel.capacity_rate fell
+back to the central case's undocumented capacity value of 0.85 for
+Rwanda and Benin. The fix passes the documented share always.
+Rerun results, exact: Rwanda final pool 43,821 to 51,554 and
+conversion 9.13 to 7.76 percent; Benin final pool 46,091 to 54,225
+and conversion 6.65 to 5.65 percent. Nigeria, Kenya and Ghana do
+not move. Zimbabwe keeps its labelled 0.85 and stays annexed.
+Consequences Wave 4 must carry: every quote of Rwanda 9.13 or
+Benin 6.65 from Wave 3 or from the first Loops S run is superseded;
+the corrected centrals are Rwanda 7.76 and Benin 5.65. The S1
+sensitivity tables are rerun on the corrected base
+(sensitivity_attack.csv, sensitivity_biggest_mover.csv): Rwanda's
+monthly threshold swing is now 7.76 to 32.03 and Benin's kit
+threshold swing is now 2.95 to 15.25 across the tested ranges; the
+fragility readings in S1 stand in direction. The old S1 sentence
+quoting Rwanda as about 7.8 to 9.1 and Benin as about 5.7 to 6.7
+on the capacity input alone is retired: 7.76 and 5.65 are now the
+centrals, and 0.70 capacity remains a stress (11.09 and 8.07).
+One side effect of the rerun: Ghana's pause aware diffusion
+ceilings moved in the fourth significant figure only (logistic
+6,632,190,765 to 6,633,516,739; bass 1,138,804 to 1,138,771), a
+fitting jitter, not a finding; those ceilings were already flagged
+never to quote bare.

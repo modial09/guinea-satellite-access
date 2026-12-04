@@ -315,3 +315,12 @@ section 9). Until it is filled, Nigeria's conversion must be quoted
 as a range, 3.5 to 6.8 percent, with the basis printed. The
 continental sentence "the paused giants convert at about 3.5
 percent" survives for Kenya and becomes a range for Nigeria.
+
+## Correction, Loops T, 5 December 2026: Rwanda and Benin capacity
+
+The central conversions printed earlier in these notes for Rwanda
+(9.13 percent) and Benin (6.65 percent) carried an undocumented
+capacity value of 0.85 while the central file printed an open share
+of 1.0. Fixed in src/models/wave3.py and rerun: Rwanda 7.76
+percent, Benin 5.65 percent. All other central conversions are
+unchanged. See WAVE3_EXTENSION_NOTES.md, Loops T correction.

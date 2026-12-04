@@ -114,7 +114,16 @@ CAP_OPEN["Zimbabwe"] = 0.85
 def run_with_capacity(country, case, kit, monthly):
     """Main funnel code, capacity filter replaced by the pause exposure share."""
     case = dict(case)
-    doc = {country: CAP_OPEN[country]} if CAP_OPEN[country] < 1.0 else {}
+    # Correction, Loops T, 5 December 2026: the documented map is passed
+    # always, including a share of 1.0. The earlier version passed an
+    # empty map when the share was 1.0, so funnel.capacity_rate fell
+    # back to the case's undocumented capacity value (0.85 central) for
+    # Rwanda and Benin while the central file printed 1.0. Their pools
+    # therefore carried an undocumented 15 percent haircut. With the
+    # fix, Rwanda and Benin use the pause exposure open share of 1.0
+    # exactly as printed, and their central conversions move to 7.76
+    # and 5.65 percent. Zimbabwe keeps its labelled 0.85 (see above).
+    doc = {country: CAP_OPEN[country]}
     # funnel.capacity_rate uses documented dict keyed by country with the
     # central share; low and high adjust by a tenth. To set the share
     # exactly, run central semantics: build a one country documented map
