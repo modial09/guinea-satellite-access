@@ -4,6 +4,10 @@ I am Mohamed Diallo. This repository holds my second research project: a design 
 
 The design document that this project implements sits in my application files as Second_Flagship_Design_2026-11-25.md. Three disciplines govern everything here, and they are not decoration.
 
+## The adoption study (December 2026 pivot)
+
+On 4 December 2026 the centre of this project moved, by my decision recorded in the pivot scope document, from designing shared access points to a harder question: why is Starlink adoption in Africa so far below the size of the market, and which fixes would buy the most subscribers, with Guinea as the worked market. Ookla data is demoted to a performance check in that study; it cannot say who buys or why. The overnight model build that followed is summarised in RESULTS.md at the root of this repository, with the data inventory in data/inventory/, the model code in src/models/, the outputs in results/, the skeptic review in docs/SKEPTIC_REVIEW.md, the reproducibility and leakage audit in docs/AUDIT.md, and the changes the tests forced in docs/SCOPE_CHANGES.md. The precommitment below and in docs/PRECOMMITMENT.md stands unedited: its Guinea-Bissau test was found underpowered under its own rule, and that verdict is part of the record, not an embarrassment to be removed.
+
 First, every number traces to a named source, recorded in data/raw/SOURCES.md on the day the data arrived. Second, the out of sample test of my demand model was specified before the model was fitted: docs/PRECOMMITMENT.md was the first file committed to this repository, and it states the data freeze, the test statistics, and the pass and fail lines in advance. Third, the result of that test will be published either way.
 
 ## Layout

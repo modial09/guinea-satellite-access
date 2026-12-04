@@ -94,7 +94,11 @@ def main():
             latest = s.iloc[-1]
             r["subscribers_latest"] = int(latest.subscribers)
             r["subscribers_latest_date"] = latest.date.date().isoformat()
-            pop_latest, _ = wdi_at(wdi, iso3, "population_total", latest.date.year)
+            pop_latest, pop_latest_year = wdi_at(wdi, iso3, "population_total", latest.date.year)
+            # Stored explicitly after the 4 Dec 2026 audit found the
+            # denominator year was recorded nowhere in the panel.
+            r["population_year_for_adoption"] = pop_latest_year
+            r["households_latest_est"] = pop_latest / r["household_size_est"] if pop_latest == pop_latest and r["household_size_est"] == r["household_size_est"] else np.nan
             r["adoption_per_million"] = latest.subscribers / pop_latest * 1e6 if pop_latest == pop_latest else np.nan
             r["adoption_per_100k_households"] = latest.subscribers / (pop_latest / r["household_size_est"]) * 1e5 if pop_latest == pop_latest and r["household_size_est"] == r["household_size_est"] else np.nan
             if launched:

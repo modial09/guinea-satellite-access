@@ -92,6 +92,15 @@ the Guinea-Bissau launch prices held in the panel for Guinea-Bissau
 Guinea and Guinea-Bissau are different countries and are never
 conflated in these outputs.
 
+One timing caution, added after the 4 December 2026 audit: the prices
+are a single snapshot from 2026-06-16, while the subscriber counts
+below are dated from 2025-12-31 to 2026-06-30. Ghana's count predates
+the price snapshot by about six months and Zimbabwe's by about three
+months, so affordability in those two countries is measured at prices
+recorded after the counts were taken. The direction of any error this
+creates is unknown, because prices moved in both directions across
+2025 and 2026 in the documented record.
+
 Subscriber counts are the latest regulator counts in the panel:
 Nigeria 98,642 at 2026-06-30; Kenya 27,616 at 2026-06-30; Ghana 22,706
 at 2025-12-31; Rwanda 4,002 at 2026-06-30; Zimbabwe 86,488 at
