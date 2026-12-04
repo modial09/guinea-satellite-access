@@ -43,3 +43,20 @@ electricity covary and because headcount calibration implies a national
 mean about 8 percent above the quintile derived mean; the script header
 prints both reasons, and a sigma sensitivity (area Gini 0.25 to 0.34)
 moves the rural and Conakry Mini pools by under 2 percent.
+
+## Guinea able pool by region and milieu (Loops P, 4 Dec 2026)
+data/processed/guinea_able_pool_regions.csv, built by
+src/build_guinea_able_pool_regions.py. The same Table 1 of the Poverty
+Assessment read one level down: poverty incidence by region and milieu
+for all eight regions, shares of the poor by region and milieu, and
+each region's urban population share. Fifteen cells (Conakry is urban
+only). Region population shares are derived from the printed shares of
+the poor and sum to 100.0 percent; method and fences otherwise identical
+to the area build above. Cross check: the fifteen cell Mini on Lite sum
+is 289,627 against the area build's 288,708, a 0.3 percent difference
+from Table 1's one decimal rounding, and the Conakry cell reproduces
+the area build exactly. Geography in one line: Conakry 107,903;
+Kankan region 50,012 (its rural cell alone, 24,055, is the largest
+rural cell in the country, on a rural poverty incidence of only 34.2
+percent); Kindia urban 29,320 against rural Kindia's 5,327, the widest
+urban rural split of any region.
