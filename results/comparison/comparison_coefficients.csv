@@ -1,0 +1,249 @@
+outcome,sample,spec,estimator,ridge_alpha,term,coefficient_standardised,n_countries,countries
+log_adoption_per_million,with_zimbabwe,time_only,ols,,intercept,6.566,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,time_only,ols,,months_since_launch_at_latest,-0.734,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,time_only,ridge,1.0,intercept,6.566,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,time_only,ridge,1.0,months_since_launch_at_latest,-0.612,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,time_only,ridge,10.0,intercept,6.566,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,time_only,ridge,10.0,months_since_launch_at_latest,-0.245,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_only,ols,,intercept,6.803,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_only,ols,,kit_months_of_gdp_per_person,-0.737,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_only,ridge,1.0,intercept,6.803,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_only,ridge,1.0,kit_months_of_gdp_per_person,-0.59,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_only,ridge,10.0,intercept,6.803,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_only,ridge,10.0,kit_months_of_gdp_per_person,-0.211,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,access_pair,ols,,intercept,6.566,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,access_pair,ols,,electricity_access_pct_at_launch,-0.744,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,access_pair,ols,,internet_use_pct_at_launch,0.753,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,access_pair,ridge,1.0,intercept,6.566,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,access_pair,ridge,1.0,electricity_access_pct_at_launch,-0.398,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,access_pair,ridge,1.0,internet_use_pct_at_launch,0.406,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,access_pair,ridge,10.0,intercept,6.566,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,access_pair,ridge,10.0,electricity_access_pct_at_launch,-0.076,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,access_pair,ridge,10.0,internet_use_pct_at_launch,0.08,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ols,,intercept,6.566,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ols,,electricity_access_pct_at_launch,-5.057,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ols,,internet_use_pct_at_launch,5.061,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ols,,urban_share_pct_at_launch,-2.545,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ols,,account_ownership_pct_15plus,2.164,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ridge,1.0,intercept,6.566,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ridge,1.0,electricity_access_pct_at_launch,-0.295,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ridge,1.0,internet_use_pct_at_launch,0.518,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ridge,1.0,urban_share_pct_at_launch,-0.206,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ridge,1.0,account_ownership_pct_15plus,-0.207,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ridge,10.0,intercept,6.566,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ridge,10.0,electricity_access_pct_at_launch,-0.05,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ridge,10.0,internet_use_pct_at_launch,0.088,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ridge,10.0,urban_share_pct_at_launch,-0.01,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,context_four,ridge,10.0,account_ownership_pct_15plus,-0.106,5,NGA RWA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_and_time,ols,,intercept,6.803,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_and_time,ols,,kit_months_of_gdp_per_person,-0.943,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_and_time,ols,,months_since_launch_at_latest,0.222,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_and_time,ridge,1.0,intercept,6.803,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_and_time,ridge,1.0,kit_months_of_gdp_per_person,-0.454,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_and_time,ridge,1.0,months_since_launch_at_latest,-0.183,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_and_time,ridge,10.0,intercept,6.803,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_and_time,ridge,10.0,kit_months_of_gdp_per_person,-0.174,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,price_and_time,ridge,10.0,months_since_launch_at_latest,-0.139,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,offer_pair,ols,,intercept,6.803,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,offer_pair,ols,,has_lite_plan,0.063,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,offer_pair,ols,,pause_days_country_specific,-0.666,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,offer_pair,ridge,1.0,intercept,6.803,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,offer_pair,ridge,1.0,has_lite_plan,0.125,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,offer_pair,ridge,1.0,pause_days_country_specific,-0.504,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,offer_pair,ridge,10.0,intercept,6.803,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,offer_pair,ridge,10.0,has_lite_plan,0.097,4,NGA KEN GHA ZWE
+log_adoption_per_million,with_zimbabwe,offer_pair,ridge,10.0,pause_days_country_specific,-0.185,4,NGA KEN GHA ZWE
+log_adoption_per_million,without_zimbabwe,time_only,ols,,intercept,6.073,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,time_only,ols,,months_since_launch_at_latest,-0.252,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,time_only,ridge,1.0,intercept,6.073,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,time_only,ridge,1.0,months_since_launch_at_latest,-0.202,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,time_only,ridge,10.0,intercept,6.073,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,time_only,ridge,10.0,months_since_launch_at_latest,-0.072,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_only,ols,,intercept,6.225,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_only,ols,,kit_months_of_gdp_per_person,-0.158,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_only,ridge,1.0,intercept,6.225,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_only,ridge,1.0,kit_months_of_gdp_per_person,-0.119,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_only,ridge,10.0,intercept,6.225,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_only,ridge,10.0,kit_months_of_gdp_per_person,-0.037,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,access_pair,ols,,intercept,6.073,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,access_pair,ols,,electricity_access_pct_at_launch,0.164,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,access_pair,ols,,internet_use_pct_at_launch,0.117,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,access_pair,ridge,1.0,intercept,6.073,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,access_pair,ridge,1.0,electricity_access_pct_at_launch,0.133,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,access_pair,ridge,1.0,internet_use_pct_at_launch,0.113,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,access_pair,ridge,10.0,intercept,6.073,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,access_pair,ridge,10.0,electricity_access_pct_at_launch,0.061,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,access_pair,ridge,10.0,internet_use_pct_at_launch,0.057,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ols,,intercept,6.073,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ols,,electricity_access_pct_at_launch,0.063,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ols,,internet_use_pct_at_launch,0.055,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ols,,urban_share_pct_at_launch,0.108,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ols,,account_ownership_pct_15plus,0.18,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ridge,1.0,intercept,6.073,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ridge,1.0,electricity_access_pct_at_launch,0.073,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ridge,1.0,internet_use_pct_at_launch,0.065,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ridge,1.0,urban_share_pct_at_launch,0.082,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ridge,1.0,account_ownership_pct_15plus,0.138,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ridge,10.0,intercept,6.073,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ridge,10.0,electricity_access_pct_at_launch,0.049,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ridge,10.0,internet_use_pct_at_launch,0.047,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ridge,10.0,urban_share_pct_at_launch,0.037,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,context_four,ridge,10.0,account_ownership_pct_15plus,0.057,4,NGA RWA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_and_time,ols,,intercept,6.225,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_and_time,ols,,kit_months_of_gdp_per_person,0.041,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_and_time,ols,,months_since_launch_at_latest,-0.221,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_and_time,ridge,1.0,intercept,6.225,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_and_time,ridge,1.0,kit_months_of_gdp_per_person,-0.047,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_and_time,ridge,1.0,months_since_launch_at_latest,-0.106,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_and_time,ridge,10.0,intercept,6.225,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_and_time,ridge,10.0,kit_months_of_gdp_per_person,-0.029,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,price_and_time,ridge,10.0,months_since_launch_at_latest,-0.036,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,offer_pair,ols,,intercept,6.225,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,offer_pair,ols,,has_lite_plan,0.068,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,offer_pair,ols,,pause_days_country_specific,-0.141,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,offer_pair,ridge,1.0,intercept,6.225,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,offer_pair,ridge,1.0,has_lite_plan,0.064,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,offer_pair,ridge,1.0,pause_days_country_specific,-0.108,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,offer_pair,ridge,10.0,intercept,6.225,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,offer_pair,ridge,10.0,has_lite_plan,0.028,3,NGA KEN GHA
+log_adoption_per_million,without_zimbabwe,offer_pair,ridge,10.0,pause_days_country_specific,-0.037,3,NGA KEN GHA
+log_adoption_per_100k_households,with_zimbabwe,time_only,ols,,intercept,5.698,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,time_only,ols,,months_since_launch_at_latest,-0.673,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,time_only,ridge,1.0,intercept,5.698,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,time_only,ridge,1.0,months_since_launch_at_latest,-0.56,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,time_only,ridge,10.0,intercept,5.698,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,time_only,ridge,10.0,months_since_launch_at_latest,-0.224,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_only,ols,,intercept,5.93,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_only,ols,,kit_months_of_gdp_per_person,-0.696,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_only,ridge,1.0,intercept,5.93,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_only,ridge,1.0,kit_months_of_gdp_per_person,-0.557,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_only,ridge,10.0,intercept,5.93,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_only,ridge,10.0,kit_months_of_gdp_per_person,-0.199,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,access_pair,ols,,intercept,5.698,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,access_pair,ols,,electricity_access_pct_at_launch,-0.819,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,access_pair,ols,,internet_use_pct_at_launch,0.794,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,access_pair,ridge,1.0,intercept,5.698,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,access_pair,ridge,1.0,electricity_access_pct_at_launch,-0.444,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,access_pair,ridge,1.0,internet_use_pct_at_launch,0.421,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,access_pair,ridge,10.0,intercept,5.698,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,access_pair,ridge,10.0,electricity_access_pct_at_launch,-0.09,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,access_pair,ridge,10.0,internet_use_pct_at_launch,0.078,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ols,,intercept,5.698,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ols,,electricity_access_pct_at_launch,-4.844,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ols,,internet_use_pct_at_launch,4.78,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ols,,urban_share_pct_at_launch,-2.338,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ols,,account_ownership_pct_15plus,2.04,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ridge,1.0,intercept,5.698,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ridge,1.0,electricity_access_pct_at_launch,-0.321,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ridge,1.0,internet_use_pct_at_launch,0.483,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ridge,1.0,urban_share_pct_at_launch,-0.139,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ridge,1.0,account_ownership_pct_15plus,-0.212,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ridge,10.0,intercept,5.698,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ridge,10.0,electricity_access_pct_at_launch,-0.063,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ridge,10.0,internet_use_pct_at_launch,0.082,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ridge,10.0,urban_share_pct_at_launch,0.009,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,context_four,ridge,10.0,account_ownership_pct_15plus,-0.111,5,NGA RWA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_and_time,ols,,intercept,5.93,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_and_time,ols,,kit_months_of_gdp_per_person,-1.114,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_and_time,ols,,months_since_launch_at_latest,0.452,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_and_time,ridge,1.0,intercept,5.93,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_and_time,ridge,1.0,kit_months_of_gdp_per_person,-0.475,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_and_time,ridge,1.0,months_since_launch_at_latest,-0.111,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_and_time,ridge,10.0,intercept,5.93,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_and_time,ridge,10.0,kit_months_of_gdp_per_person,-0.167,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,price_and_time,ridge,10.0,months_since_launch_at_latest,-0.121,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,offer_pair,ols,,intercept,5.93,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,offer_pair,ols,,has_lite_plan,-0.045,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,offer_pair,ols,,pause_days_country_specific,-0.672,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,offer_pair,ridge,1.0,intercept,5.93,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,offer_pair,ridge,1.0,has_lite_plan,0.045,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,offer_pair,ridge,1.0,pause_days_country_specific,-0.496,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,offer_pair,ridge,10.0,intercept,5.93,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,offer_pair,ridge,10.0,has_lite_plan,0.069,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,with_zimbabwe,offer_pair,ridge,10.0,pause_days_country_specific,-0.173,4,NGA KEN GHA ZWE
+log_adoption_per_100k_households,without_zimbabwe,time_only,ols,,intercept,5.224,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,time_only,ols,,months_since_launch_at_latest,-0.197,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,time_only,ridge,1.0,intercept,5.224,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,time_only,ridge,1.0,months_since_launch_at_latest,-0.158,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,time_only,ridge,10.0,intercept,5.224,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,time_only,ridge,10.0,months_since_launch_at_latest,-0.056,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_only,ols,,intercept,5.375,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_only,ols,,kit_months_of_gdp_per_person,-0.135,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_only,ridge,1.0,intercept,5.375,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_only,ridge,1.0,kit_months_of_gdp_per_person,-0.101,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_only,ridge,10.0,intercept,5.375,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_only,ridge,10.0,kit_months_of_gdp_per_person,-0.031,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,access_pair,ols,,intercept,5.224,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,access_pair,ols,,electricity_access_pct_at_launch,0.004,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,access_pair,ols,,internet_use_pct_at_launch,0.226,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,access_pair,ridge,1.0,intercept,5.224,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,access_pair,ridge,1.0,electricity_access_pct_at_launch,0.054,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,access_pair,ridge,1.0,internet_use_pct_at_launch,0.148,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,access_pair,ridge,10.0,intercept,5.224,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,access_pair,ridge,10.0,electricity_access_pct_at_launch,0.041,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,access_pair,ridge,10.0,internet_use_pct_at_launch,0.056,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ols,,intercept,5.224,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ols,,electricity_access_pct_at_launch,0.001,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ols,,internet_use_pct_at_launch,0.041,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ols,,urban_share_pct_at_launch,0.181,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ols,,account_ownership_pct_15plus,0.163,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ridge,1.0,intercept,5.224,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ridge,1.0,electricity_access_pct_at_launch,0.025,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ridge,1.0,internet_use_pct_at_launch,0.056,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ridge,1.0,urban_share_pct_at_launch,0.136,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ridge,1.0,account_ownership_pct_15plus,0.115,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ridge,10.0,intercept,5.224,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ridge,10.0,electricity_access_pct_at_launch,0.032,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ridge,10.0,internet_use_pct_at_launch,0.043,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ridge,10.0,urban_share_pct_at_launch,0.053,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,context_four,ridge,10.0,account_ownership_pct_15plus,0.043,4,NGA RWA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_and_time,ols,,intercept,5.375,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_and_time,ols,,kit_months_of_gdp_per_person,-0.163,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_and_time,ols,,months_since_launch_at_latest,0.031,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_and_time,ridge,1.0,intercept,5.375,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_and_time,ridge,1.0,kit_months_of_gdp_per_person,-0.078,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_and_time,ridge,1.0,months_since_launch_at_latest,-0.034,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_and_time,ridge,10.0,intercept,5.375,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_and_time,ridge,10.0,kit_months_of_gdp_per_person,-0.027,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,price_and_time,ridge,10.0,months_since_launch_at_latest,-0.021,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,offer_pair,ols,,intercept,5.375,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,offer_pair,ols,,has_lite_plan,-0.049,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,offer_pair,ols,,pause_days_country_specific,-0.153,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,offer_pair,ridge,1.0,intercept,5.375,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,offer_pair,ridge,1.0,has_lite_plan,-0.018,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,offer_pair,ridge,1.0,pause_days_country_specific,-0.103,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,offer_pair,ridge,10.0,intercept,5.375,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,offer_pair,ridge,10.0,has_lite_plan,0.003,3,NGA KEN GHA
+log_adoption_per_100k_households,without_zimbabwe,offer_pair,ridge,10.0,pause_days_country_specific,-0.029,3,NGA KEN GHA
+log_adoption_per_million,with_zimbabwe,single_predictor_rank,spearman,,kit_months_of_gdp_per_person,-0.8,4,
+log_adoption_per_million,with_zimbabwe,single_predictor_rank,spearman,,months_since_launch_at_latest,-0.8,5,
+log_adoption_per_million,with_zimbabwe,single_predictor_rank,spearman,,electricity_access_pct_at_launch,0.2,5,
+log_adoption_per_million,with_zimbabwe,single_predictor_rank,spearman,,internet_use_pct_at_launch,0.8,5,
+log_adoption_per_million,with_zimbabwe,single_predictor_rank,spearman,,urban_share_pct_at_launch,0.3,5,
+log_adoption_per_million,with_zimbabwe,single_predictor_rank,spearman,,account_ownership_pct_15plus,-0.1,5,
+log_adoption_per_million,with_zimbabwe,single_predictor_rank,spearman,,has_lite_plan,0.77,4,
+log_adoption_per_million,with_zimbabwe,single_predictor_rank,spearman,,pause_days_country_specific,-0.29,5,
+log_adoption_per_million,without_zimbabwe,single_predictor_rank,spearman,,kit_months_of_gdp_per_person,-0.5,3,
+log_adoption_per_million,without_zimbabwe,single_predictor_rank,spearman,,months_since_launch_at_latest,-0.8,4,
+log_adoption_per_million,without_zimbabwe,single_predictor_rank,spearman,,electricity_access_pct_at_launch,0.8,4,
+log_adoption_per_million,without_zimbabwe,single_predictor_rank,spearman,,internet_use_pct_at_launch,0.8,4,
+log_adoption_per_million,without_zimbabwe,single_predictor_rank,spearman,,urban_share_pct_at_launch,0.4,4,
+log_adoption_per_million,without_zimbabwe,single_predictor_rank,spearman,,account_ownership_pct_15plus,0.8,4,
+log_adoption_per_million,without_zimbabwe,single_predictor_rank,spearman,,has_lite_plan,0.87,3,
+log_adoption_per_million,without_zimbabwe,single_predictor_rank,spearman,,pause_days_country_specific,0.0,4,
+log_adoption_per_100k_households,with_zimbabwe,single_predictor_rank,spearman,,kit_months_of_gdp_per_person,-1.0,4,
+log_adoption_per_100k_households,with_zimbabwe,single_predictor_rank,spearman,,months_since_launch_at_latest,-0.6,5,
+log_adoption_per_100k_households,with_zimbabwe,single_predictor_rank,spearman,,electricity_access_pct_at_launch,-0.1,5,
+log_adoption_per_100k_households,with_zimbabwe,single_predictor_rank,spearman,,internet_use_pct_at_launch,0.9,5,
+log_adoption_per_100k_households,with_zimbabwe,single_predictor_rank,spearman,,urban_share_pct_at_launch,0.6,5,
+log_adoption_per_100k_households,with_zimbabwe,single_predictor_rank,spearman,,account_ownership_pct_15plus,-0.3,5,
+log_adoption_per_100k_households,with_zimbabwe,single_predictor_rank,spearman,,has_lite_plan,0.26,4,
+log_adoption_per_100k_households,with_zimbabwe,single_predictor_rank,spearman,,pause_days_country_specific,-0.29,5,
+log_adoption_per_100k_households,without_zimbabwe,single_predictor_rank,spearman,,kit_months_of_gdp_per_person,-1.0,3,
+log_adoption_per_100k_households,without_zimbabwe,single_predictor_rank,spearman,,months_since_launch_at_latest,-0.4,4,
+log_adoption_per_100k_households,without_zimbabwe,single_predictor_rank,spearman,,electricity_access_pct_at_launch,0.4,4,
+log_adoption_per_100k_households,without_zimbabwe,single_predictor_rank,spearman,,internet_use_pct_at_launch,1.0,4,
+log_adoption_per_100k_households,without_zimbabwe,single_predictor_rank,spearman,,urban_share_pct_at_launch,0.8,4,
+log_adoption_per_100k_households,without_zimbabwe,single_predictor_rank,spearman,,account_ownership_pct_15plus,0.4,4,
+log_adoption_per_100k_households,without_zimbabwe,single_predictor_rank,spearman,,has_lite_plan,0.0,3,
+log_adoption_per_100k_households,without_zimbabwe,single_predictor_rank,spearman,,pause_days_country_specific,0.0,4,
