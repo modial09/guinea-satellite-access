@@ -234,7 +234,7 @@ carries 6,474 of the 17,376 year 3 subscribers; the next prefectures
 magnitude smaller, which is the town sequencing shape Wave 4 needs.
 Power bundle revenue at the labelled attach shares (100 percent in
 full power prefectures, 50 percent hybrid, 25 percent grid first)
-totals about 15.2 billion GNF across the first three years of
+totals about 19.8 billion GNF across the first three years of
 buyers, against a year 3 subscription run rate of about 110.7
 billion GNF a year: the bundle is a real second product, roughly a
 seventh of subscription revenue on these assumptions, and in the 19
