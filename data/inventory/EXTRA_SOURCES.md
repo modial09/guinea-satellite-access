@@ -59,7 +59,7 @@ The question that matters for the funnel is which of the comparison countries ha
 | Zimbabwe | 50.3 in 2019 | Partly. One value only, from 2019. It is after 2015, but it is old and alone, so treat it as weak evidence. |
 | Guinea | 29.6 in 2018 | Partly. One value only, from 2018, the first year of the window. Guinea own distribution in the funnel rests on this single 2018 survey value. |
 
-So four of the six have a Gini from 2022 or 2023 (Nigeria, Kenya and Rwanda, with Rwanda the newest), Zimbabwe and Guinea have one old value each (2019 and 2018), and Ghana has none. Guinea and Guinea-Bissau are different countries and are never merged in this data: Guinea-Bissau (code GNB) separately has Gini values of 34.8 in 2018 and 33.4 in 2021, and none of those values describe Guinea (code GIN).
+So three of the six have a Gini from 2022 or 2023 (Nigeria, Kenya and Rwanda, with Rwanda the newest), Zimbabwe and Guinea have one old value each (2019 and 2018), and Ghana has none. Guinea and Guinea-Bissau are different countries and are never merged in this data: Guinea-Bissau (code GNB) separately has Gini values of 34.8 in 2018 and 33.4 in 2021, and none of those values describe Guinea (code GIN).
 
 ## Who each indicator excludes
 
