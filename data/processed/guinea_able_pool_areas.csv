@@ -1,0 +1,7 @@
+area,case,population_share_pct,poverty_incidence_pct,implied_mean_consumption_gnf_pc_year_2019,households,electricity_access_pct,binding_line_gnf_2019_per_month,affordability_pass_share,after_electricity_and_affordability,able_pool_any_account,able_pool_mobile_money_only
+conakry,mini_lite,15.87,15.7,9934752,390156,93.6,2625202,0.8208,299732,107903,77331
+conakry,standard_residential,15.87,15.7,9934752,390156,93.6,3798286,0.5913,215919,77731,55707
+other_urban,mini_lite,19.53,27.96,7915284,480376,93.6,2625202,0.6898,310166,111660,80023
+other_urban,standard_residential,19.53,27.96,7915284,480376,93.6,3798286,0.4238,190558,68601,49164
+rural,mini_lite,64.6,55.4,5376850,1588599,29.4,2625202,0.4112,192069,69145,49554
+rural,standard_residential,64.6,55.4,5376850,1588599,29.4,3798286,0.1809,84499,30420,21801

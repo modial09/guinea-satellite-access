@@ -24,3 +24,22 @@ CPI bridge of 1.74 (World Bank FP.CPI.TOTL.ZG for Guinea, mid 2019 to end
 thresholds; Findex any account 36.0 percent, mobile money 25.8 percent,
 2024). Seller access, capacity and installation confidence are not applied;
 the output is the able pool before those unmeasured filters.
+
+## Guinea able pool by area (Loops P, 4 Dec 2026)
+data/processed/guinea_able_pool_areas.csv, built by
+src/build_guinea_able_pool_areas.py. The national pool above split into
+Conakry, other urban and rural. Area anchors from the same Poverty
+Assessment, Table 1: poverty incidence Conakry 15.7 percent, urban 22.4,
+rural 55.4; urban population share 35.4 percent; Conakry population share
+15.9 percent and other urban poverty incidence 28.0 percent derived from
+the printed shares of the poor (5.7 and 12.5 percent). Each area keeps
+the national lognormal shape (Gini 29.6) with its mean solved to its
+published poverty incidence. Electricity by area from the Wave 2 WDI
+pull (urban 93.6 percent, rural 29.4 percent, 2024); payment rates stay
+national (Findex publishes no Guinea area split in the panel). Fences:
+the area pools sum above the national build (Mini on Lite 288,708
+against 240,716) because area electricity rates let income and
+electricity covary and because headcount calibration implies a national
+mean about 8 percent above the quintile derived mean; the script header
+prints both reasons, and a sigma sensitivity (area Gini 0.25 to 0.34)
+moves the rural and Conakry Mini pools by under 2 percent.
