@@ -280,3 +280,22 @@ argument ranks them up. The ranking stays what it always was, a
 ground check queue, and this correlation is one more reason the
 ground check protocol starts with Gaoual, a dark prefecture the
 variants cannot place, rather than with the ranking's own top rows.
+
+## 14. Loop W3-G: the rental variant's kill condition, priced
+
+The threshold table gives the rental variant an exact fence. The
+operator carries about 2,860,000 GNF of kit cost per rental
+subscriber (legal Mini landed cost on the sea freight restatement,
+minus the activation fee). At a 20 percent gross margin the
+contribution needs 26.9 months to recover it, beyond a 24 month
+horizon; at 30 percent it recovers in 18.0 months; at 50 percent in
+10.8. So the rental led scenario, the only one that makes day one
+genuinely small, is viable exactly when the true margin is at or
+above about 30 percent, and the margin is an empty slot only
+Starlink can fill. That is the sharpest form Wave 3 can give the
+question: the strategy's lead variant and its kill condition are
+the same number. A second fence on the simulation: on the mobile
+money only pool (about 172,500 households, Loop O2) instead of the
+any account pool, the rental scenario's year 3 subscribers fall
+from 17,322 to about 10,350, because in Guinea the payment filter
+is a real filter, not a formality.
