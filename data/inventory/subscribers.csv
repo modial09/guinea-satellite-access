@@ -1,5 +1,5 @@
 country,iso3,date,subscribers,source,warning
-Nigeria,NGA,2023-12-31,23000,NCC via scope section 5.1 (2026-12-04),Approximate ("about 23,000")
+Nigeria,NGA,2023-12-31,23000,NCC via scope section 5.1 (2026-12-04),Approximate (about 23000)
 Nigeria,NGA,2024-09-30,65564,NCC via scope section 5.1 (2026-12-04),
 Nigeria,NGA,2025-03-31,59509,NCC via scope section 5.1 (2026-12-04),Fall matches the late 2024 nationwide sales halt
 Nigeria,NGA,2025-06-30,66523,NCC via scope section 5.1 (2026-12-04),
@@ -23,4 +23,4 @@ Zimbabwe,ZWE,2026-03-31,86488,POTRAZ via scope section 5.1 (2026-12-04),VSAT cat
 Rwanda,RWA,2023-12-31,3448,RURA via scope section 5.1 (2026-12-04),
 Rwanda,RWA,2025-03-31,4503,RURA via scope section 5.1 (2026-12-04),
 Rwanda,RWA,2025-06-30,4489,RURA via scope section 5.1 (2026-12-04),
-Rwanda,RWA,2026-06-30,4002,RURA via scope section 5.1 (2026-12-04),Labelled satellite subscriptions, not Starlink by name
+Rwanda,RWA,2026-06-30,4002,RURA via scope section 5.1 (2026-12-04),Labelled satellite subscriptions and not Starlink by name
