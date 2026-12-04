@@ -1,0 +1,13 @@
+country,iso3,has_subscriber_series,series_points,launch_date,series_first_obs,series_last_obs,months_in_window,pause_months_capacity,pause_months_regulatory,pause_months_restriction,pause_months_any,pause_exposure_any,pause_exposure_capacity,open_ended_upper_bound,notes
+Benin,BEN,yes,6,2023-11,2025-06-30,2026-09-30,35,0,0,0,0,0.0,0.0,no,"Launch month from work log evidence: Launch November 2023, Ecofin Agency launch reporting (work log Loops I1, I5, K1)."
+Botswana,BWA,yes,2,2024-08,2025-03-31,2026-09-30,26,20,0,0,20,0.769,0.769,yes,"Launch month from work log evidence: Launch August 2024 (work log Loop I1, Mmegi reporting of the February 2025 distributor announcement). Open ended events counted to the window end, so their months are an upper bound: Gaborone and Phakalane capacity_pause from 2025-02."
+Cabo Verde,CPV,yes,2,2024-12-31,2026-03-31,2026-06-30,19,0,0,0,0,0.0,0.0,no,
+Ghana,GHA,yes,5,2024-08-31,2024-12-31,2025-12-31,17,9,0,0,9,0.529,0.529,no,
+Kenya,KEN,yes,13,2023-07-31,2023-06-30,2026-06-30,36,8,0,0,8,0.222,0.222,no,"Events after the last observation: Seven counties including Nairobi, Kiambu and Mombasa waitlist from 2026-07 (after last subscriber observation; no months counted)."
+Mozambique,MOZ,no,0,2023-06-30,,,,,,,,,,no,
+Malawi,MWI,no,0,2023-07-31,,,,,,,,,,yes,"Open ended events counted to the window end, so their months are an upper bound: National regulatory_hold from 2024-11."
+Nigeria,NGA,yes,7,2023-01-31,2023-09-30,2026-06-30,42,9,0,5,14,0.333,0.214,yes,"Benin City sold_out_report from 2024-11: point report with no documented end, counted as its start month only. Open ended events counted to the window end, so their months are an upper bound: Lagos, Abuja and Port Harcourt capacity_restriction_business_only from 2026-02-14."
+Rwanda,RWA,yes,4,2023-02-28,2023-12-31,2026-06-30,41,0,0,0,0,0.0,0.0,no,
+Senegal,SEN,no,0,2026-02-04,,,,,,,,,,yes,"Open ended events counted to the window end, so their months are an upper bound: National regulatory_pause from 2026-09-07."
+Zambia,ZMB,no,0,2023-10-31,,,,,,,,,,no,"Licence event 2026-11 (National): not a sales pause, no months counted."
+Zimbabwe,ZWE,yes,4,2024-09-30,2024-12-31,2026-03-31,19,18,0,0,18,0.947,0.947,yes,"Open ended events counted to the window end, so their months are an upper bound: Harare capacity_pause from 2024-10. Events after the last observation: Bulawayo waitlist from 2026-06 (after last subscriber observation; no months counted)."
