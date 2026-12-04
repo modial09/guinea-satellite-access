@@ -1,0 +1,54 @@
+country,parameter,range_tested,conversion_at_low_pct,conversion_at_high_pct,central_conversion_pct,swing_points,swing_ratio_high_over_low,basis
+Nigeria,kit_threshold,0.1 to 0.25,6.08,2.83,3.5,3.25,2.15,"funnel.py sensitivity range, kit cost spread over 12 months plus monthly plan as a share of monthly income"
+Nigeria,monthly_threshold,0.05 to 0.15,6.85,3.5,3.5,3.35,1.96,"funnel.py sensitivity range, monthly plan as a share of monthly income"
+Nigeria,income_adjustment,0.6 to 0.8,4.21,3.05,3.5,1.16,1.38,"funnel.py range, share of GDP per person treated as household income"
+Nigeria,gini,0.35 to 0.45,3.23,3.79,3.5,0.56,1.17,funnel.py assumed Gini range where no sourced Gini is held
+Nigeria,seller_access,0.4 to 0.8,5.25,2.62,3.5,2.62,2.0,"funnel.py labelled range, no public source"
+Nigeria,installation_confidence,0.5 to 0.9,4.9,2.72,3.5,2.18,1.8,"funnel.py labelled range, no public source"
+Nigeria,payment_basis,mobile_money_only to any_account,6.75,3.5,3.5,3.25,1.93,"Findex 2024 account ownership against mobile money ownership, panel.csv"
+Nigeria,capacity_open_share,0.686 to 0.886,4.01,3.1,3.5,0.9,1.29,"pause_exposure.csv capacity share, plus or minus the funnel's own case step of a tenth"
+Nigeria,kit_price_usd,minus_25pct to plus_25pct,3.08,3.98,3.5,0.9,1.29,"Wave 3 price response step, panel snapshot prices of 16 June 2026"
+Nigeria,monthly_price_usd,minus_25pct to plus_25pct,3.02,4.06,3.5,1.05,1.35,"Wave 3 price response step, panel snapshot prices of 16 June 2026"
+Kenya,kit_threshold,0.1 to 0.25,7.72,2.97,3.44,4.75,2.6,"funnel.py sensitivity range, kit cost spread over 12 months plus monthly plan as a share of monthly income"
+Kenya,monthly_threshold,0.05 to 0.15,12.55,3.44,3.44,9.11,3.65,"funnel.py sensitivity range, monthly plan as a share of monthly income"
+Kenya,income_adjustment,0.6 to 0.8,4.55,2.77,3.44,1.78,1.64,"funnel.py range, share of GDP per person treated as household income"
+Kenya,gini,0.35 to 0.45,3.42,3.51,3.44,0.08,1.02,funnel.py assumed Gini range where no sourced Gini is held
+Kenya,seller_access,0.4 to 0.8,5.16,2.58,3.44,2.58,2.0,"funnel.py labelled range, no public source"
+Kenya,installation_confidence,0.5 to 0.9,4.82,2.68,3.44,2.14,1.8,"funnel.py labelled range, no public source"
+Kenya,payment_basis,mobile_money_only to any_account,3.54,3.44,3.44,0.1,1.03,"Findex 2024 account ownership against mobile money ownership, panel.csv"
+Kenya,capacity_open_share,0.678 to 0.878,3.95,3.05,3.44,0.9,1.29,"pause_exposure.csv capacity share, plus or minus the funnel's own case step of a tenth"
+Kenya,kit_price_usd,minus_25pct to plus_25pct,2.97,4.06,3.44,1.09,1.37,"Wave 3 price response step, panel snapshot prices of 16 June 2026"
+Kenya,monthly_price_usd,minus_25pct to plus_25pct,2.64,4.44,3.44,1.8,1.68,"Wave 3 price response step, panel snapshot prices of 16 June 2026"
+Ghana,kit_threshold,0.1 to 0.25,15.68,7.49,7.49,8.2,2.09,"funnel.py sensitivity range, kit cost spread over 12 months plus monthly plan as a share of monthly income"
+Ghana,monthly_threshold,0.05 to 0.15,35.77,7.01,7.49,28.76,5.1,"funnel.py sensitivity range, monthly plan as a share of monthly income"
+Ghana,income_adjustment,0.6 to 0.8,9.97,6.0,7.49,3.97,1.66,"funnel.py range, share of GDP per person treated as household income"
+Ghana,gini,0.35 to 0.45,7.52,7.59,7.49,0.07,1.01,funnel.py assumed Gini range where no sourced Gini is held
+Ghana,seller_access,0.4 to 0.8,11.23,5.61,7.49,5.61,2.0,"funnel.py labelled range, no public source"
+Ghana,installation_confidence,0.5 to 0.9,10.48,5.82,7.49,4.66,1.8,"funnel.py labelled range, no public source"
+Ghana,payment_basis,mobile_money_only to any_account,7.77,7.49,7.49,0.28,1.04,"Findex 2024 account ownership against mobile money ownership, panel.csv"
+Ghana,capacity_open_share,0.371 to 0.571,9.5,6.18,7.49,3.33,1.54,"pause_exposure.csv capacity share, plus or minus the funnel's own case step of a tenth"
+Ghana,kit_price_usd,minus_25pct to plus_25pct,7.49,7.98,7.49,0.49,1.07,"Wave 3 price response step, panel snapshot prices of 16 June 2026"
+Ghana,monthly_price_usd,minus_25pct to plus_25pct,5.2,11.46,7.49,6.26,2.2,"Wave 3 price response step, panel snapshot prices of 16 June 2026"
+Rwanda,kit_threshold,0.1 to 0.25,25.85,6.47,9.13,19.38,4.0,"funnel.py sensitivity range, kit cost spread over 12 months plus monthly plan as a share of monthly income"
+Rwanda,monthly_threshold,0.05 to 0.15,37.68,9.13,9.13,28.55,4.13,"funnel.py sensitivity range, monthly plan as a share of monthly income"
+Rwanda,income_adjustment,0.6 to 0.8,13.17,6.85,9.13,6.32,1.92,"funnel.py range, share of GDP per person treated as household income"
+Rwanda,gini,0.35 to 0.45,10.41,8.44,9.13,1.97,1.23,funnel.py assumed Gini range where no sourced Gini is held
+Rwanda,seller_access,0.4 to 0.8,13.7,6.85,9.13,6.85,2.0,"funnel.py labelled range, no public source"
+Rwanda,installation_confidence,0.5 to 0.9,12.79,7.1,9.13,5.68,1.8,"funnel.py labelled range, no public source"
+Rwanda,payment_basis,mobile_money_only to any_account,14.68,9.13,9.13,5.55,1.61,"Findex 2024 account ownership against mobile money ownership, panel.csv"
+Rwanda,capacity_open_share_effective,0.7 to 1.0,11.09,7.76,9.13,3.33,1.43,No documented pause: Wave 3 effectively used the central undocumented value 0.85 while printing 1.0; funnel.py undocumented range is 0.70 to 1.00
+Rwanda,kit_price_usd,minus_25pct to plus_25pct,7.12,11.61,9.13,4.48,1.63,"Wave 3 price response step, panel snapshot prices of 16 June 2026"
+Rwanda,monthly_price_usd,minus_25pct to plus_25pct,6.58,12.48,9.13,5.91,1.9,"Wave 3 price response step, panel snapshot prices of 16 June 2026"
+Benin,kit_threshold,0.1 to 0.25,17.94,3.47,6.65,14.46,5.16,"funnel.py sensitivity range, kit cost spread over 12 months plus monthly plan as a share of monthly income"
+Benin,monthly_threshold,0.05 to 0.15,15.48,6.65,6.65,8.84,2.33,"funnel.py sensitivity range, monthly plan as a share of monthly income"
+Benin,income_adjustment,0.6 to 0.8,9.41,5.06,6.65,4.36,1.86,"funnel.py range, share of GDP per person treated as household income"
+Benin,gini,0.35 to 0.45,7.33,6.29,6.65,1.04,1.17,funnel.py assumed Gini range where no sourced Gini is held
+Benin,seller_access,0.4 to 0.8,9.97,4.98,6.65,4.98,2.0,"funnel.py labelled range, no public source"
+Benin,installation_confidence,0.5 to 0.9,9.3,5.17,6.65,4.14,1.8,"funnel.py labelled range, no public source"
+Benin,payment_basis,mobile_money_only to any_account,7.68,6.65,6.65,1.03,1.16,"Findex 2024 account ownership against mobile money ownership, panel.csv"
+Benin,capacity_open_share_effective,0.7 to 1.0,8.07,5.65,6.65,2.42,1.43,No documented pause: Wave 3 effectively used the central undocumented value 0.85 while printing 1.0; funnel.py undocumented range is 0.70 to 1.00
+Benin,kit_price_usd,minus_25pct to plus_25pct,4.98,8.76,6.65,3.78,1.76,"Wave 3 price response step, panel snapshot prices of 16 June 2026"
+Benin,monthly_price_usd,minus_25pct to plus_25pct,5.13,8.53,6.65,3.39,1.66,"Wave 3 price response step, panel snapshot prices of 16 June 2026"
+Benin,household_size_estimate,"4.5 to 5.2 (central 4.8, estimate flagged in wave3.py)",7.18,6.09,6.65,1.08,1.18,Household size is an estimate in wave3.py; it moves both the household count and mean household income
+Benin,exchange_rate_on_local_prices,550 to 650 per USD,8.05,5.62,6.65,2.43,1.43,Ecofin November 2023 launch prices in CFA francs at the flagged exchange range Wave 3 printed; conversion_at_low is the high local price end and conversion_at_high the low local price end
+Rwanda,exchange_rate_on_local_prices,1300 to 1600 per USD,11.79,7.37,9.13,4.42,1.6,Real June 2026 prices in Rwandan francs (Wave 1 Loop B) at the flagged exchange range Wave 3 printed; conversion_at_low is the high local price end and conversion_at_high the low local price end

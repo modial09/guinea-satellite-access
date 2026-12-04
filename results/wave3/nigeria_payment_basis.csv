@@ -1,0 +1,7 @@
+effective_payment_access_rate,pool,conversion_pct,basis
+0.3279,1461421,6.75,"Pool scales in proportion to the payment rate because the payment filter is a single multiplication after affordability; rates are Findex 2024 (mobile money 32.8 percent, any account 63.3 percent)"
+0.4,1782724,5.53,"Pool scales in proportion to the payment rate because the payment filter is a single multiplication after affordability; rates are Findex 2024 (mobile money 32.8 percent, any account 63.3 percent)"
+0.45,2005564,4.92,"Pool scales in proportion to the payment rate because the payment filter is a single multiplication after affordability; rates are Findex 2024 (mobile money 32.8 percent, any account 63.3 percent)"
+0.5,2228405,4.43,"Pool scales in proportion to the payment rate because the payment filter is a single multiplication after affordability; rates are Findex 2024 (mobile money 32.8 percent, any account 63.3 percent)"
+0.55,2451245,4.02,"Pool scales in proportion to the payment rate because the payment filter is a single multiplication after affordability; rates are Findex 2024 (mobile money 32.8 percent, any account 63.3 percent)"
+0.6326,2819438,3.5,"Pool scales in proportion to the payment rate because the payment filter is a single multiplication after affordability; rates are Findex 2024 (mobile money 32.8 percent, any account 63.3 percent)"
