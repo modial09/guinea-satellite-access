@@ -1,0 +1,10 @@
+scenario,year,subscribers_end_of_year,conakry,other_urban,rural,day_one_payment_gnf,monthly_gnf,subscription_revenue_gnf_bn,state_take_3p25pct_gnf_bn,stress_printed_vsat_spectrum_gnf_bn,cumulative_revenue_gnf_bn
+S1 rental led Mini (Kenya pattern: activation plus kit rent),1,4331,1619,1675,1037,2240000,530831,13.79,0.45,4.33,13.79
+S1 rental led Mini (Kenya pattern: activation plus kit rent),2,10105,3777,3908,2420,2240000,530831,45.98,1.49,10.1,59.77
+S1 rental led Mini (Kenya pattern: activation plus kit rent),3,17322,6474,6700,4149,2240000,530831,87.36,2.84,17.32,147.12
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",1,2887,1079,1117,691,2400000,425000,7.36,0.24,2.89,7.36
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",2,7218,2698,2792,1729,2400000,425000,25.77,0.84,7.22,33.13
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",3,11548,4316,4466,2766,2400000,425000,47.85,1.56,11.55,80.98
+"S3 outright only, institutional first",1,2310,863,893,553,3595000,442000,6.13,0.2,2.31,6.13
+"S3 outright only, institutional first",2,5197,1942,2010,1245,3595000,442000,19.91,0.65,5.2,26.03
+"S3 outright only, institutional first",3,8084,3021,3126,1936,3595000,442000,35.22,1.14,8.08,61.25

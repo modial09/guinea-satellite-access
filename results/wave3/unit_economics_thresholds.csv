@@ -1,0 +1,21 @@
+variant,operator_subsidy_gnf,monthly_price_gnf,gross_margin_assumed,months_of_contribution_to_recover_subsidy,verdict_at_24_months
+"Mini outright, no subsidy (reference)",0,397831,0.2,0.0,recovers
+"Mini outright, no subsidy (reference)",0,397831,0.3,0.0,recovers
+"Mini outright, no subsidy (reference)",0,397831,0.4,0.0,recovers
+"Mini outright, no subsidy (reference)",0,397831,0.5,0.0,recovers
+"Mini instalment, Ghana EasyBuy shape, 40 percent down, loss rate 28.5 percent on the financed balance",520866,397831,0.2,6.5,recovers
+"Mini instalment, Ghana EasyBuy shape, 40 percent down, loss rate 28.5 percent on the financed balance",520866,397831,0.3,4.4,recovers
+"Mini instalment, Ghana EasyBuy shape, 40 percent down, loss rate 28.5 percent on the financed balance",520866,397831,0.4,3.3,recovers
+"Mini instalment, Ghana EasyBuy shape, 40 percent down, loss rate 28.5 percent on the financed balance",520866,397831,0.5,2.6,recovers
+"Standard instalment, same shape and loss rate",854145,486238,0.2,8.8,recovers
+"Standard instalment, same shape and loss rate",854145,486238,0.3,5.9,recovers
+"Standard instalment, same shape and loss rate",854145,486238,0.4,4.4,recovers
+"Standard instalment, same shape and loss rate",854145,486238,0.5,3.5,recovers
+"Mini rental, kit cost borne by operator, activation credited",2860000,530831,0.2,26.9,does not recover
+"Mini rental, kit cost borne by operator, activation credited",2860000,530831,0.3,18.0,recovers
+"Mini rental, kit cost borne by operator, activation credited",2860000,530831,0.4,13.5,recovers
+"Mini rental, kit cost borne by operator, activation credited",2860000,530831,0.5,10.8,recovers
+"Standard, targeted kit cut of 1,000,000 GNF",1000000,486238,0.2,10.3,recovers
+"Standard, targeted kit cut of 1,000,000 GNF",1000000,486238,0.3,6.9,recovers
+"Standard, targeted kit cut of 1,000,000 GNF",1000000,486238,0.4,5.1,recovers
+"Standard, targeted kit cut of 1,000,000 GNF",1000000,486238,0.5,4.1,recovers

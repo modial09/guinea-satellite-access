@@ -1,0 +1,11 @@
+country,curve,fit_basis,n_points,n_open,ceiling_fitted,ceiling_warning,mape_open_points_pct,backtest_last2_mape_pct,time_basis
+Kenya,logistic,open points only,8,6,64098,"fitted ceiling is where the formula levels off, not a measured market size; never quote bare",11.9,6.7,time from launch
+Kenya,bass,open points only,8,6,51330,"fitted ceiling is where the formula levels off, not a measured market size; never quote bare",11.8,6.1,time from launch
+Nigeria,logistic,all points (fewer than 4 open),7,3,107671,"fitted ceiling is where the formula levels off, not a measured market size; never quote bare",32.9,4.6,time from launch
+Nigeria,bass,all points (fewer than 4 open),7,3,126650,"fitted ceiling is where the formula levels off, not a measured market size; never quote bare",30.3,3.8,time from launch
+Ghana,logistic,all points (fewer than 4 open),5,2,6632190765,"fitted ceiling is where the formula levels off, not a measured market size; never quote bare",1.9,2.8,time from launch
+Ghana,bass,all points (fewer than 4 open),5,2,1138804,"fitted ceiling is where the formula levels off, not a measured market size; never quote bare",5.9,12.0,time from launch
+Rwanda,logistic,open points only,4,4,4728,"fitted ceiling is where the formula levels off, not a measured market size; never quote bare",6.5,9.1,time from launch
+Rwanda,bass,open points only,4,4,4728,"fitted ceiling is where the formula levels off, not a measured market size; never quote bare",7.0,11.2,time from launch
+Benin,logistic,open points only,6,6,3216,"fitted ceiling is where the formula levels off, not a measured market size; never quote bare",1.9,1.9,time from first published count (2025-06-30); launch Nov 2023 is unobserved in the regulator tables
+Benin,bass,open points only,6,6,4987,"fitted ceiling is where the formula levels off, not a measured market size; never quote bare",29.1,14.1,time from first published count (2025-06-30); launch Nov 2023 is unobserved in the regulator tables

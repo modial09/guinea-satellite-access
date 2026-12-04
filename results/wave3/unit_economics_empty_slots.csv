@@ -1,0 +1,7 @@
+slot,status,note
+gross margin on a Guinea subscription,EMPTY,Starlink only. The 50 percent figure in the strategy file is unverified and is not used anywhere in Wave 3
+monthly churn in Guinea,EMPTY,"Starlink only. PAYGo loss rate of 28 to 29 percent (MAF Lab and Acumen, Apr 2026; GOGLA) is the instalment proxy actually used"
+customer acquisition cost per subscriber in Guinea,EMPTY,"No public source. Ground check protocol (Loop F3) measures seller presence, not acquisition cost"
+support and repair cost per subscriber per year,EMPTY,No public source. Carlcare town list is the service footprint benchmark only
+spectrum charge per terminal under a negotiated Guinea licence heading,"EMPTY, negotiation item","Printed VSAT table reads 1,000,000 GNF per station per year above 500 stations (Journal Officiel scan); no consumer service can carry it as printed"
+ARPT homologation classification for a two way terminal,"EMPTY, negotiation item","Reception kit line is trivial per kit; the per unit VSAT line would add about 3,000,000 GNF per kit (Loop F1)"
