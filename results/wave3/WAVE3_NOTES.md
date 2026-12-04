@@ -200,3 +200,27 @@ paused giant band toward the reference band; the filter belongs in
 the funnel before any capital city pool is quoted, and building it
 properly needs a city level pool split that public data does not
 publish. Named slot.
+
+## 10. Second attack round
+
+Reproducibility: both Wave 3 scripts and the Guinea ranking script
+were rerun end to end; git status showed no changed file, so every
+Wave 3 output regenerates byte for byte from the committed inputs.
+
+Simulation attack: halving every scenario ramp halves cumulative
+revenue (147.1 to 73.6 billion GNF in the rental scenario) and every
+scenario still covers the 500,000,000 GNF licence counterpart inside
+year 1 revenue. The printed VSAT spectrum stress reaches 19.8 to
+24.1 percent of year 3 subscription revenue in all three scenarios,
+so the stress conclusion does not depend on which strategy is
+chosen: the negotiated heading is a launch condition under all of
+them.
+
+Low case falsification, rerun on rebuilt inputs: the funnel low case
+still falls below actual subscribers in Ghana (19,489 against
+22,706) and in Rwanda (2,328 against 4,002, now on real prices, so
+the falsification is stronger than the one in RESULTS.md, which ran
+on borrowed prices). It clears Nigeria, Kenya and Benin. Verdict
+unchanged and widened: the low case as a whole is too harsh, most
+likely in its combined affordability assumptions, and no low case
+range may be quoted for Ghana or Rwanda.
