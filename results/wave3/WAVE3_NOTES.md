@@ -173,3 +173,30 @@ is a launch condition.
   Replacement: threshold tables plus named empty slots.
 - Diffusion ceilings as numbers: still dead, reconfirmed by the
   Ghana fit at 6.6 billion.
+
+## 9. Continuation loops after the first Wave 3 build
+
+Loop W3-A, comparison rerun on Wave 2 data (comparison_wave3_loocv.csv).
+Eight countries now carry counts (Benin, Botswana and Cabo Verde
+added; Zimbabwe both ways). Adding pause exposure to the access pair
+does not improve the leave one country out error; without Zimbabwe
+it makes it worse (mean absolute error 0.905 log points for the
+access pair against 1.219 with pause added, ridge alpha 1). Pause
+exposure is a within country timing and level fact, not a cross
+country predictor, and the synthesis must not use it as one. Two
+outliers are printed, not smoothed: Cabo Verde at about 8,291
+subscribers per million (derived from a published share, small
+island market) and Botswana at about 3,203 per million on its March
+2025 point (secondary). Both sit far above the five original
+countries and neither is explained by the access pair.
+
+Loop W3-B, fibre served filter prototype for Ghana
+(ghana_fibre_filter_prototype.csv). Removing 70 to 100 percent of a
+Greater Accra sized slice (40 percent of the pool, flagged share)
+lifts Ghana's conversion from 7.49 percent to 10.4 to 12.5 percent,
+inside the reference case band. The capital city fibre overlap is
+therefore large enough, on its own bounds, to move Ghana from the
+paused giant band toward the reference band; the filter belongs in
+the funnel before any capital city pool is quoted, and building it
+properly needs a city level pool split that public data does not
+publish. Named slot.

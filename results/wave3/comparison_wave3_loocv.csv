@@ -1,0 +1,13 @@
+sample,n,predictors,ridge_alpha,loocv_mae_log_points,basis
+with_zimbabwe,8,access_pair,1.0,1.309,"pattern description on 7 to 8 countries, not proof"
+with_zimbabwe,8,access_pair,10.0,1.339,"pattern description on 7 to 8 countries, not proof"
+with_zimbabwe,8,access_pair_plus_pause,1.0,1.349,"pattern description on 7 to 8 countries, not proof"
+with_zimbabwe,8,access_pair_plus_pause,10.0,1.324,"pattern description on 7 to 8 countries, not proof"
+with_zimbabwe,8,pause_only,1.0,1.289,"pattern description on 7 to 8 countries, not proof"
+with_zimbabwe,8,pause_only,10.0,1.357,"pattern description on 7 to 8 countries, not proof"
+without_zimbabwe,7,access_pair,1.0,0.905,"pattern description on 7 to 8 countries, not proof"
+without_zimbabwe,7,access_pair,10.0,1.052,"pattern description on 7 to 8 countries, not proof"
+without_zimbabwe,7,access_pair_plus_pause,1.0,1.219,"pattern description on 7 to 8 countries, not proof"
+without_zimbabwe,7,access_pair_plus_pause,10.0,1.136,"pattern description on 7 to 8 countries, not proof"
+without_zimbabwe,7,pause_only,1.0,1.389,"pattern description on 7 to 8 countries, not proof"
+without_zimbabwe,7,pause_only,10.0,1.302,"pattern description on 7 to 8 countries, not proof"

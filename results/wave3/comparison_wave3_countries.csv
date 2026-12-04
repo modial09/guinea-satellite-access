@@ -1,0 +1,9 @@
+country,iso3,adoption_per_million,electricity,internet,pause_exposure_any,count_basis,log_adoption
+Nigeria,NGA,415.2861579787749,61.2,40.06399918,0.333,"regulator, original panel",6.028967819907335
+Kenya,KEN,480.00701099463913,76.2,32.07040024,0.222,"regulator, original panel",6.173800710034098
+Ghana,GHA,647.5537264826146,91.9,72.17569733,0.529,"regulator, original panel",6.473201765394161
+Rwanda,RWA,274.6864116915103,63.9,28.80579948,0.0,"regulator, original panel",5.615630125883971
+Zimbabwe,ZWE,5102.297561854769,62.0,41.64279938,0.947,"regulator, original panel",8.537446219591176
+Benin,BEN,211.78582955741948,59.0,33.98379898,0.0,ARCEP primary,5.35557552610103
+Botswana,BWA,3202.9174115350243,80.2,57.45950036,0.769,"secondary, BOCRA via Space in Africa",8.0718173645546
+Cabo Verde,CPV,8291.46638164751,98.4,74.73519897,0.0,derived from ARME published share,9.022982118089763
