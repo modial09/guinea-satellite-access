@@ -1,0 +1,6 @@
+country,iso3,start_date,end_date,scope_of_pause,source,notes
+Multi,XXX,2024-10-25,2024-10-25,"Terminals sold out in Harare, Lusaka, Nairobi, Abuja, Lagos, Kano, Port Harcourt and Warri",Scope section 5.4 (2026-12-04),Point in time snapshot about two months after Zimbabwe launch
+Kenya,KEN,2024-11-01,2025-06-30,New sign ups frozen in Nairobi and neighbouring counties,Scope section 5.4 (2026-12-04),About eight months. Subscribers fell from 19146 to 17066 in the window
+Nigeria,NGA,2024-11-01,2025-06-30,Sales suspended nationwide then resumed mid 2025,Scope section 5.4 (2026-12-04),Exact start and end months are approximate; the fall in the subscriber series is the hard evidence
+Nigeria,NGA,2025-10-01,,Lagos and Abuja at capacity again; still sold out at checks on 12 January 2026,Scope section 5.4 (2026-12-04),Deposit based waitlists in place. End date unknown
+Multi,XXX,2026-07-23,,Capacity constraints identified across 11 African markets,Space in Africa 23 July 2026 via scope section 5.4,Second wave. First wave pauses cut the subscriber base by about 10 percent in both Kenya and Nigeria, with rebound when capacity returned

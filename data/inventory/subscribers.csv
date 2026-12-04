@@ -1,0 +1,26 @@
+country,iso3,date,subscribers,source,warning
+Nigeria,NGA,2023-12-31,23000,NCC via scope section 5.1 (2026-12-04),Approximate ("about 23,000")
+Nigeria,NGA,2024-09-30,65564,NCC via scope section 5.1 (2026-12-04),
+Nigeria,NGA,2025-03-31,59509,NCC via scope section 5.1 (2026-12-04),Fall matches the late 2024 nationwide sales halt
+Nigeria,NGA,2025-06-30,66523,NCC via scope section 5.1 (2026-12-04),
+Nigeria,NGA,2025-12-31,91991,NCC via scope section 5.1 (2026-12-04),
+Nigeria,NGA,2026-06-30,98642,NCC via scope section 5.1 (2026-12-04),Second largest internet provider in Nigeria at this date
+Kenya,KEN,2024-12-31,19146,Communications Authority via scope section 5.1 (2026-12-04),
+Kenya,KEN,2025-03-31,17066,Communications Authority via scope section 5.1 (2026-12-04),Fall matches the Nairobi area sign up freeze of November 2024 to June 2025
+Kenya,KEN,2025-09-30,19470,Communications Authority via scope section 5.1 (2026-12-04),
+Kenya,KEN,2025-12-31,22282,Communications Authority via scope section 5.1 (2026-12-04),
+Kenya,KEN,2026-03-31,24999,Communications Authority via scope section 5.1 (2026-12-04),
+Kenya,KEN,2026-06-30,27616,Communications Authority via scope section 5.1 (2026-12-04),1.0 percent of the Kenyan fixed data market at this date
+Ghana,GHA,2024-12-31,7696,NCA via scope section 5.1 (2026-12-04),
+Ghana,GHA,2025-03-31,9316,NCA via scope section 5.1 (2026-12-04),
+Ghana,GHA,2025-06-30,12718,NCA via scope section 5.1 (2026-12-04),
+Ghana,GHA,2025-09-30,16435,NCA via scope section 5.1 (2026-12-04),
+Ghana,GHA,2025-12-31,22706,NCA via scope section 5.1 (2026-12-04),Plan mix at this date: about 93 percent household plans; Greater Accra about 40 percent
+Zimbabwe,ZWE,2024-12-31,23410,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only. Never quote as a pure Starlink count
+Zimbabwe,ZWE,2025-06-30,40146,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only
+Zimbabwe,ZWE,2025-12-31,67057,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only
+Zimbabwe,ZWE,2026-03-31,86488,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only
+Rwanda,RWA,2023-12-31,3448,RURA via scope section 5.1 (2026-12-04),
+Rwanda,RWA,2025-03-31,4503,RURA via scope section 5.1 (2026-12-04),
+Rwanda,RWA,2025-06-30,4489,RURA via scope section 5.1 (2026-12-04),
+Rwanda,RWA,2026-06-30,4002,RURA via scope section 5.1 (2026-12-04),Labelled satellite subscriptions, not Starlink by name

@@ -1,3 +1,4 @@
 data/raw/population/*.csv
 *.parquet
 __pycache__/
+.venv/

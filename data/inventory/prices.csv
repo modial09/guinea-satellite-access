@@ -1,0 +1,8 @@
+country,iso3,currency,monthly_standard,monthly_lite,kit_standard,kit_mini,snapshot_date,source,notes
+Nigeria,NGA,NGN,57000,,590000,318000,2026-06-16,Starlink order pages checked by Tech.Africa, cited in scope section 5.2,Kit is about 8.4 months of the NGN 70000 monthly minimum wage; monthly plan about 81 percent of one month of minimum wage
+Kenya,KEN,KES,6500,4000,49900,27000,2026-06-16,Starlink order pages checked by Tech.Africa, cited in scope section 5.2,Kit roughly halved from the 2023 entry price of about KES 89000 to 92000. Instalment offer from January 2026: Mini KES 6750 upfront plus KES 16250 activation plus KES 3010 shipping, then KES 4500 a month for six months plus service fee
+Ghana,GHA,GHS,770,500,4100,2200,2026-06-16,Starlink order pages checked by Tech.Africa, cited in scope section 5.2,
+Senegal,SEN,XOF,30000,22000,146000,117000,2026-06-16,Starlink order pages checked by Tech.Africa, cited in scope section 5.2,
+Zimbabwe,ZWE,USD,50,30,389,200,2026-06-16,Starlink order pages checked by Tech.Africa, cited in scope section 5.2,Shipping of USD 23 documented on top of kit price
+Liberia,LBR,USD,55,45,390,200,2026-06-16,Starlink order pages checked by Tech.Africa, cited in scope section 5.2,
+Guinea-Bissau,GNB,XOF,36000,18000,228000,117000,2025-06-19,Launch prices June 2025, cited in scope section 5.2,Lite column here is a 250 GB plan at FCFA 18000, not a product named Lite. Closest dated anchor to Guinea. Guinea-Bissau prices are never used as Guinea prices

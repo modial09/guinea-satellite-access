@@ -1,0 +1,23 @@
+country,iso3,launch_date,status,source,notes
+Nigeria,NGA,2023-01-31,launched,Scope section 5 and 5.4 (2026-12-04); NCC reports,First African launch market
+Rwanda,RWA,2023-02-28,launched,Scope section 5.1 (2026-12-04),Second African launch market; licence February 2023; first school connected March 2023
+Mozambique,MOZ,2023-06-30,launched,Parent research log 2026-12-04 (launch date list),Date is month precision only
+Kenya,KEN,2023-07-31,launched,Scope section 5.1 and 5.2 (2026-12-04),Date is month precision only
+Malawi,MWI,2023-07-31,launched,Parent research log 2026-12-04 (launch date list),Date is month precision only
+Zambia,ZMB,2023-10-31,launched,Parent research log 2026-12-04 (launch date list),No published ZICTA Starlink count found as of 2026-12-04
+Sierra Leone,SLE,2024-06-30,launched,Scope section 7.2 (2026-12-04),Comparison country in the scope design
+Ghana,GHA,2024-08-31,launched,Scope section 5.1 (2026-12-04),Date is month precision only
+Zimbabwe,ZWE,2024-09-30,launched,Scope section 5.1 (2026-12-04),Launch September 2024
+Cabo Verde,CPV,2024-12-31,launched,Parent research log 2026-12-04 (launch date list),Date is month precision only
+Guinea-Bissau,GNB,2025-06-19,launched,docs/PRECOMMITMENT.md (committed 2026-11-25),Commercial service began 19 June 2025 after April 2025 final approval. Guinea-Bissau is a separate country from Guinea and is never used as Guinea data
+Senegal,SEN,2026-02-04,launched,Scope corrections log 2026-12-04,Licence later provisionally suspended by the Supreme Court on 7 September 2026 per parent research log
+Benin,BEN,,launched_unverified_date,Space in Africa market list as cited in scope section 5,Launch date not verified in this build; excluded from time sensitive models
+Botswana,BWA,,launched_unverified_date,Space in Africa market list as cited in scope section 5,Launch date not verified in this build; excluded from time sensitive models
+Liberia,LBR,,launched_unverified_date,Scope section 5.2 price table (2026-12-04),Prices published; launch date not verified in this build
+Madagascar,MDG,,launched_unverified_date,Space in Africa market list as cited in scope section 5,Launch date not verified in this build; excluded from time sensitive models
+Niger,NER,,launched_unverified_date,Scope section 5.7 (terminals sold out by end 2025),Launch date not verified in this build; excluded from time sensitive models
+Chad,TCD,,launched_unverified_date,Scope section 5.7 (terminals sold out by end 2025),Launch date not verified in this build; excluded from time sensitive models
+South Sudan,SSD,,launched_unverified_date,Scope section 5.7 (terminals sold out by end 2025),Launch date not verified in this build; excluded from time sensitive models
+Guinea,GIN,,not_launched,Scope section 4 (ARPT) and section 5.5 (2026-12-04),The worked market. No licence as of December 2026; all existing use is grey and uncounted
+South Africa,ZAF,,not_launched,Scope section 5.5 (2026-12-04),Never licensed; ICASA non compliance notice 14 October 2026
+Namibia,NAM,,not_launched,Scope section 5.7 (2026-12-04),Licence application formally rejected March 2026 on local ownership grounds per secondary reporting
