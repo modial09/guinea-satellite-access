@@ -1,0 +1,7 @@
+case,variant,binding_line_gnf_2019_per_month,binding_test,affordability_pass_share,after_electricity,after_affordability,able_pool_any_account,able_pool_mobile_money_only
+mini_lite,central,2625202,kit,0.5054,1323012,668655,240716,172513
+standard_residential,central,3798286,kit,0.2502,1323012,330978,119152,85392
+mini_lite,loose_thresholds,1575121,kit,0.8325,1323012,1101469,396529,284179
+mini_lite,strict_thresholds,4572770,monthly,0.154,1323012,203774,73359,52574
+mini_lite,cpi_bridge_1.85,2469109,kit,0.5508,1323012,728690,262329,188002
+mini_lite,connected_households_32pct,2625202,kit,0.5054,786922,397713,143177,102610
