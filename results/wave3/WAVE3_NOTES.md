@@ -224,3 +224,23 @@ on borrowed prices). It clears Nigeria, Kenya and Benin. Verdict
 unchanged and widened: the low case as a whole is too harsh, most
 likely in its combined affordability assumptions, and no low case
 range may be quoted for Ghana or Rwanda.
+
+## 11. Loop W3-C: the simulation at prefecture level
+
+guinea_simulation_prefectures.csv rebuilds the rental led scenario
+per prefecture from the Loops Q pool and power file. Conakry alone
+carries 6,474 of the 17,376 year 3 subscribers; the next prefectures
+(Siguiri 1,146, Kankan 687, Boke 621, Dubreka 570) are an order of
+magnitude smaller, which is the town sequencing shape Wave 4 needs.
+Power bundle revenue at the labelled attach shares (100 percent in
+full power prefectures, 50 percent hybrid, 25 percent grid first)
+totals about 15.2 billion GNF across the first three years of
+buyers, against a year 3 subscription run rate of about 110.7
+billion GNF a year: the bundle is a real second product, roughly a
+seventh of subscription revenue on these assumptions, and in the 19
+full power prefectures it is not optional. Two fences: the
+prefecture pool allocation sums to 289,596 against the area build's
+288,708 (a rounding and allocation difference of 0.3 percent between
+two Loop P and Q builds, printed here rather than smoothed), and
+the uniform 6 percent ramp is a modelling choice, because no
+prefecture level conversion evidence exists.
