@@ -5,6 +5,12 @@ final before the 08:12 gate. Code: src/models/wave3.py, rerunnable end
 to end from the repo root. Every number below is dated 5 December 2026
 and carries its basis.
 
+SUPERSESSION, Loops T, 5 December 2026: the Rwanda and Benin
+central conversions printed in the body of this note (9.13 and
+6.65 percent) are superseded. The corrected centrals are Rwanda
+7.76 and Benin 5.65 percent. See the correction section at the
+end of this note before quoting any number from it.
+
 ## 1. One funnel now, with the capacity filter honestly set
 
 The old tournament held the capacity filter at 1.0 (always open) in

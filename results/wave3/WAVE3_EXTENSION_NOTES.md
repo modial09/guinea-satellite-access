@@ -3,6 +3,13 @@
 Working paper under the overnight programme charter. Nothing here is
 final before the 08:12 gate. These loops attack Wave 3; they do not
 repeat it. Code: src/models/wave3_extension.py, rerunnable end to end.
+
+SUPERSESSION, Loops T, 5 December 2026: the S1 tables in this
+note were rerun on the corrected capacity base. Rwanda's central
+is 7.76 percent (not 9.13) and Benin's is 5.65 percent (not
+6.65); the rerun tables are in sensitivity_attack.csv and
+sensitivity_biggest_mover.csv, and the correction section at the
+end of this note governs over the S1 text where they differ.
 Every number is dated 5 December 2026 and carries its basis. Terms:
 a conversion is actual subscribers divided by the funnel's final
 pool of households that clear every filter. A burden threshold is
