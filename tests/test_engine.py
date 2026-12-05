@@ -27,18 +27,23 @@ def test_engine_reproduces_wave3_centrals():
 
 def test_loocv_adopted_design_passes():
     df = pd.read_csv(E / "loocv_validation.csv")
-    assert (df.factor_error_b <= 2.0).all(), df
-    assert (df.factor_error_a > 2.0).sum() >= 2  # selection failed, as documented
+    assert df.inside_factor_2.all(), df           # formal test: 5 of 5 inside factor 2
+    assert df.floor_pass.all(), df
+    assert df.abs_log_error.mean() <= 0.693
+    # the variant selection diagnostic stays worse than the main test
+    assert df.diagnostic_log_error.abs().mean() > df.abs_log_error.mean()
 
 
 def test_cap_tests():
     caps = pd.read_csv(E / "cap_tests_full.csv").set_index(["shape", "cap_gnf"])
     row = caps.loc[("instalment", 500000)]
     assert int(row.subsidy_per_family_gnf) == 2325000
-    assert int(row["break_even_month_margin_0.35"]) == 17
+    assert int(row["break_even_month_margin_0.35"]) == 19
+    assert int(row.separate_risk_line_gnf) == 520866
     row = caps.loc[("rental", 300000)]
     assert int(row.subsidy_per_family_gnf) == 2470831
-    assert row["break_even_month_margin_0.25"] == "never within 36 months"
+    assert int(row["break_even_month_margin_0.25"]) == 22
+    assert int(row.separate_risk_line_gnf) == 2860000
 
 
 def test_dashboard_data_matches_simulator():

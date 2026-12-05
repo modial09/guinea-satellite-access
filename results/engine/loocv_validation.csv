@@ -1,6 +1,6 @@
-held_out_country,actual_subscribers,selected_variant,pool_held_out,train_mean_conversion_pct,predicted_a,log_error_a,factor_error_a,predicted_b_central,log_error_b,factor_error_b
-Nigeria,98642,b0.1_m0.05_a0.6_g0.35,1086720,37.72,409876,1.424,4.16,171097,0.551,1.73
-Kenya,27616,b0.1_m0.05_a0.6_g0.35,144846,35.22,51014,0.614,1.85,48834,0.57,1.77
-Ghana,22706,b0.1_m0.05_a0.6_g0.35,40572,25.99,10547,-0.767,2.15,15382,-0.389,1.48
-Rwanda,3969,b0.1_m0.05_a0.6_g0.35,7623,26.97,2056,-0.658,1.93,2587,-0.428,1.53
-Benin,3063,b0.1_m0.05_a0.6_g0.35,12885,34.04,4387,0.359,1.43,2999,-0.021,1.02
+held_out_country,count_date,actual_subscribers,central_pool,floor_pass,fold_scalar_pct,predicted_subscribers,log_error,abs_log_error,ratio,inside_factor_2,diagnostic_variant,diagnostic_predicted,diagnostic_log_error
+Nigeria,2026-06-30,98642,2819435,True,5.78,163104,0.503,0.503,1.653,True,b0.1_m0.05_a0.6_g0.35,368393,1.318
+Kenya,2026-06-30,27616,802773,True,5.81,46637,0.524,0.524,1.689,True,b0.1_m0.05_a0.6_g0.35,40787,0.39
+Ghana,2025-12-31,22706,303298,True,4.78,14507,-0.448,0.448,0.639,True,b0.1_m0.05_a0.6_g0.35,8728,-0.956
+Rwanda,2026-06-30,3969,51554,True,4.75,2449,-0.483,0.483,0.617,True,b0.1_m0.05_a0.6_g0.35,1670,-0.866
+Benin,2026-09-30,3063,54224,True,5.13,2783,-0.096,0.096,0.909,True,b0.1_m0.05_a0.6_g0.35,3434,0.114

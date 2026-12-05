@@ -1,42 +1,34 @@
-# Leave one out validation of the filter funnel
+# Leave one out validation of the filter funnel: formal test
 
-Run 5 December 2026, src/engine/validate_loocv.py. The pass rule was
-written into the script before the first run: under variant selection,
-at least four of five held out countries predicted inside a factor of
-2, and none off by more than a factor of 3.
+Run 5 December 2026, src/engine/validate_loocv.py, under the design
+in docs/FUNNEL_LOOCV_DESIGN.md. One number is learned per fold: the
+geometric mean of the other four countries' central case conversions.
+Each count is predicted at its own latest date (Ghana 31 December
+2025, Benin 30 September 2026, the others 30 June 2026).
 
-Verdict: FAIL. Countries inside a factor of 2: 3 of 5.
-Worst factor error: 4.16. Mean absolute log error: 0.7644
-(variant selection) against 0.3918 (central case, no selection).
+Verdict: PASS, condition by condition:
+- floor all five: met
+- at least 4 of 5 inside factor 2: met
+- mean abs log error at most 0.693: met
+- no fold beyond factor 3: met
 
-What this test does and does not show. It tests whether the funnel,
-calibrated only on the other four measured markets, lands near the
-fifth market's real count. It does not test the funnel's stage sizes,
-which remain labelled assumptions, and it does not use the ridge
-regression leave one out in results/comparison, which is a different
-model (a regression on adoption rates) and is not evidence for or
-against this funnel.
+Mean absolute log error 0.411; mean log error (bias) +0.000
+(inside the 0.35 reporting duty, no tilt statement required).
+Worst fold: Kenya,
+ratio 1.69.
 
-The funnel FAILS the pre committed rule under variant selection. Until the design is revised, engine pools may be quoted only as ranges across surviving variants, never as single numbers. The failure is a result, not a defect to hide.
+Diagnostic, no verdict attached: variant selection from the 108
+variant grid, recomputed on training countries only, has a mean
+absolute log error of 0.729 against the main test's
+0.411. It is worse than the frozen central case, so threshold selection is not adopted; an earlier manager run of the same diagnostic with an arithmetic mean conversion missed Nigeria by a factor of 4.16, and that result stands in the git history of this file.
 
-## Design revision, made on this evidence and documented here
-
-Variant selection is DISCARDED. It failed for a named reason: picking
-the tightest variant on the training countries rewards the smallest
-pools, which inflates the training conversions (26 to 38 percent,
-against 3.4 to 7.7 percent at the central case) and transfers badly,
-missing Nigeria by a factor of 4.16.
-
-The second predictor declared in the same script before the run, the
-fixed central case with mean conversion transfer, is ADOPTED as the
-validated design. Under the same pre stated band it predicts
-5 of 5 held out countries inside a factor of 2, with a worst
-factor error of 1.77 and a mean absolute log error of
-0.3918. Verdict for the adopted design:
-PASS.
-
-The rule that follows: engine pools are quoted at the central case,
-with this validation error printed beside them. Variant grid pools
-remain a sensitivity range, never a selection device.
+What a pass means, and no more: on these five countries, at their own
+count dates, one shared take up rate applied to the central funnel
+pool predicted held out counts inside the stated band. It does not
+validate the funnel's stage sizes, any single labelled assumption, or
+Guinea, whose capacity, seller and installation stages are unmeasured
+rather than measured. Applied to Guinea, the method is a tested
+method on an untested market, and its Guinea output is quoted as a
+range, never a point.
 
 Full table: results/engine/loocv_validation.csv.

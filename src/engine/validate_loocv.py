@@ -1,37 +1,44 @@
-"""Leave one out backtest of the filter funnel, five measured markets.
+"""Leave one out backtest of the filter funnel: the formal test.
 
-Question: if the funnel had never seen one measured country, could it
-have predicted that country's subscriber count?
+Design: docs/FUNNEL_LOOCV_DESIGN.md, written by a checker lane and
+committed before this code was run in this form. The design's rules
+govern; this docstring only summarises them.
 
-Method, fixed before the run:
-- The funnel's 108 variant grid (kit burden, monthly threshold, income
-  adjustment, Gini) is the design space, exactly as in
-  results/wave3/unified_funnel_grid.csv. Pools are recomputed here from
-  the engine inputs so the test runs on the engine, not on a stale file.
-- For each held out country, two predictors run:
-  (a) Variant selection: among variants whose pool exceeds actual
-      subscribers in all four training countries, pick the variant with
-      the smallest mean log(pool / subscribers) on the training
-      countries (the tightest honest fit). Predicted subscribers for
-      the held out country are its pool under that variant times the
-      mean conversion (subscribers / pool) of the four training
-      countries under the same variant.
-  (b) Central case: the funnel central case for every country, with
-      predicted subscribers equal to pool times the mean conversion of
-      the other four countries at the central case. No selection.
-- Error is the log ratio, log(predicted / actual). A factor of 2 is
-  0.693 log points; a factor of 3 is 1.099.
+Main test. Hide one of the five measured countries (Nigeria, Kenya,
+Ghana, Rwanda, Benin). Learn exactly one number from the other four:
+the geometric mean of their central case conversions (actual
+subscribers divided by the funnel central pool). Predict the held out
+country's subscribers as that number times its central pool. The
+geometric mean is used because the scoring metric is log error: it is
+the value that makes mean log error on the training countries zero,
+and it weights countries equally instead of letting Nigeria's pool
+dominate a pooled ratio.
 
-Pass rule, stated in advance of reading the results (written into this
-file before the first run): the design passes as a bounded estimator
-if, under method (a), at least four of five countries are predicted
-inside a factor of 2 and no country is off by more than a factor of 3.
-If it fails, the failure is printed in VALIDATION.md and the engine's
-pools may be used only as ranges across surviving variants, never as
-single numbers, until the design is revised.
+Pass rule, all four conditions or the test fails:
+1. Floor: the central pool is above actual subscribers in all five.
+2. Band: at least four of five predictions inside a factor of 2.
+3. Average accuracy: mean absolute log error at most 0.693.
+4. No catastrophe: no prediction off by more than a factor of 3.
+The bias (mean log error) is printed with the verdict; above 0.35 in
+either direction it must be carried as a stated tilt in any later use.
+
+Diagnostic only, no verdict: variant selection from the 108 variant
+grid, tightness and the killed flag recomputed on the four training
+countries only (the grid's printed tightness column uses all five
+countries and using it inside a fold would leak the held out country;
+it is banned by name in the design). An earlier manager run of this
+diagnostic, with an arithmetic mean conversion, missed Nigeria by a
+factor of 4.16; the diagnostic is kept so that result stays visible.
+
+Counts and dates are each country's own latest: Nigeria 98,642 at
+30 June 2026, Kenya 27,616 at 30 June 2026, Ghana 22,706 at
+31 December 2025, Rwanda 3,969 (regulator named) at 30 June 2026,
+Benin 3,063 at 30 September 2026. The test predicts each count at its
+own date. It does not validate a forecast for a country whose pause
+exposure is unknown, and it does not validate Guinea.
 
 Run: .venv/bin/python src/engine/validate_loocv.py
-Outputs: results/engine/loocv_validation.csv and
+Outputs: results/engine/loocv_validation.csv,
 results/engine/VALIDATION.md
 """
 
@@ -51,6 +58,9 @@ import funnel as F  # noqa: E402
 from engine.country_engine import load_inputs, run_country  # noqa: E402
 
 MEASURED = ["Nigeria", "Kenya", "Ghana", "Rwanda", "Benin"]
+COUNT_DATES = {"Nigeria": "2026-06-30", "Kenya": "2026-06-30",
+               "Ghana": "2025-12-31", "Rwanda": "2026-06-30",
+               "Benin": "2026-09-30"}
 OUT = ROOT / "results" / "engine"
 
 
@@ -68,99 +78,92 @@ def variant_grid():
 def main() -> None:
     inputs = load_inputs()
     actual = {c: float(inputs.loc[c, "subscribers_latest"]) for c in MEASURED}
+    central_pools = {c: run_country(c, inputs)[F.STAGES[-1]] for c in MEASURED}
+    central_conv = {c: actual[c] / central_pools[c] for c in MEASURED}
 
-    # Pools for every variant and country, computed once.
     pools: dict[str, dict[str, float]] = {}
     for name, case in variant_grid():
-        pools[name] = {}
-        for c in MEASURED:
-            counts = run_country(c, inputs, case=dict(case))
-            pools[name][c] = counts[F.STAGES[-1]]
-
-    central_pools = {c: pools["b0.15_m0.1_a0.7_g0.4"][c] for c in MEASURED}
+        pools[name] = {c: run_country(c, inputs, case=dict(case))[F.STAGES[-1]]
+                       for c in MEASURED}
 
     rows = []
     for held in MEASURED:
         train = [c for c in MEASURED if c != held]
-        # (a) variant selection on the training countries only
+        scalar = math.exp(float(np.mean([math.log(central_conv[c]) for c in train])))
+        pred = central_pools[held] * scalar
+        # Diagnostic: variant selection, training countries only.
         best, best_score = None, None
-        for name, country_pools in pools.items():
-            if any(country_pools[c] <= actual[c] for c in train):
-                continue  # a pool below the real count is not an upper bound
-            score = float(np.mean([math.log(country_pools[c] / actual[c]) for c in train]))
+        for name, cp in pools.items():
+            if any(cp[c] <= actual[c] for c in train):
+                continue
+            score = float(np.mean([math.log(cp[c] / actual[c]) for c in train]))
             if best_score is None or score < best_score:
                 best, best_score = name, score
-        train_conv = np.mean([actual[c] / pools[best][c] for c in train])
-        pred_a = pools[best][held] * train_conv
-        # (b) central case, no selection
-        train_conv_b = np.mean([actual[c] / central_pools[c] for c in train])
-        pred_b = central_pools[held] * train_conv_b
+        diag_conv = math.exp(float(np.mean(
+            [math.log(actual[c] / pools[best][c]) for c in train])))
+        pred_diag = pools[best][held] * diag_conv
         rows.append({
             "held_out_country": held,
+            "count_date": COUNT_DATES[held],
             "actual_subscribers": int(actual[held]),
-            "selected_variant": best,
-            "pool_held_out": round(pools[best][held]),
-            "train_mean_conversion_pct": round(100 * train_conv, 2),
-            "predicted_a": round(pred_a),
-            "log_error_a": round(math.log(pred_a / actual[held]), 3),
-            "factor_error_a": round(math.exp(abs(math.log(pred_a / actual[held]))), 2),
-            "predicted_b_central": round(pred_b),
-            "log_error_b": round(math.log(pred_b / actual[held]), 3),
-            "factor_error_b": round(math.exp(abs(math.log(pred_b / actual[held]))), 2),
+            "central_pool": round(central_pools[held]),
+            "floor_pass": central_pools[held] > actual[held],
+            "fold_scalar_pct": round(100 * scalar, 2),
+            "predicted_subscribers": round(pred),
+            "log_error": round(math.log(pred / actual[held]), 3),
+            "abs_log_error": round(abs(math.log(pred / actual[held])), 3),
+            "ratio": round(pred / actual[held], 3),
+            "inside_factor_2": abs(math.log(pred / actual[held])) <= math.log(2),
+            "diagnostic_variant": best,
+            "diagnostic_predicted": round(pred_diag),
+            "diagnostic_log_error": round(math.log(pred_diag / actual[held]), 3),
         })
     df = pd.DataFrame(rows)
     OUT.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT / "loocv_validation.csv", index=False)
 
-    inside2 = int((df.factor_error_a <= 2.0).sum())
-    worst = float(df.factor_error_a.max())
-    passed = inside2 >= 4 and worst <= 3.0
-    mae_log_a = float(df.log_error_a.abs().mean())
-    mae_log_b = float(df.log_error_b.abs().mean())
-    inside2_b = int((df.factor_error_b <= 2.0).sum())
-    worst_b = float(df.factor_error_b.max())
-    passed_b = inside2_b >= 4 and worst_b <= 3.0
-    verdict = "PASS" if passed else "FAIL"
-    note = f"""# Leave one out validation of the filter funnel
+    male = float(df.abs_log_error.mean())
+    mle = float(df.log_error.mean())
+    inside = int(df.inside_factor_2.sum())
+    worst_ratio = float(max(df.ratio.max(), 1.0 / df.ratio.min()))
+    cond = {"floor_all_five": bool(df.floor_pass.all()),
+            "at_least_4_of_5_inside_factor_2": inside >= 4,
+            "mean_abs_log_error_at_most_0.693": male <= 0.693,
+            "no_fold_beyond_factor_3": worst_ratio <= 3.0}
+    passed = all(cond.values())
+    diag_male = float(df.diagnostic_log_error.abs().mean())
+    tilt = abs(mle) > 0.35
+    cond_lines = "\n".join(f"- {k.replace('_', ' ')}: {'met' if v else 'NOT MET'}"
+                           for k, v in cond.items())
+    note = f"""# Leave one out validation of the filter funnel: formal test
 
-Run 5 December 2026, src/engine/validate_loocv.py. The pass rule was
-written into the script before the first run: under variant selection,
-at least four of five held out countries predicted inside a factor of
-2, and none off by more than a factor of 3.
+Run 5 December 2026, src/engine/validate_loocv.py, under the design
+in docs/FUNNEL_LOOCV_DESIGN.md. One number is learned per fold: the
+geometric mean of the other four countries' central case conversions.
+Each count is predicted at its own latest date (Ghana 31 December
+2025, Benin 30 September 2026, the others 30 June 2026).
 
-Verdict: {verdict}. Countries inside a factor of 2: {inside2} of 5.
-Worst factor error: {worst}. Mean absolute log error: {mae_log_a}
-(variant selection) against {mae_log_b} (central case, no selection).
+Verdict: {"PASS" if passed else "FAIL"}, condition by condition:
+{cond_lines}
 
-What this test does and does not show. It tests whether the funnel,
-calibrated only on the other four measured markets, lands near the
-fifth market's real count. It does not test the funnel's stage sizes,
-which remain labelled assumptions, and it does not use the ridge
-regression leave one out in results/comparison, which is a different
-model (a regression on adoption rates) and is not evidence for or
-against this funnel.
+Mean absolute log error {male:.3f}; mean log error (bias) {mle:+.3f}
+{"(a tilt above the 0.35 reporting duty: any later use of the scalar must state it)" if tilt else "(inside the 0.35 reporting duty, no tilt statement required)"}.
+Worst fold: {df.loc[df.abs_log_error.idxmax(), 'held_out_country']},
+ratio {df.ratio[df.abs_log_error.idxmax()]:.2f}.
 
-{"The funnel passes as a bounded estimator: its pools may be quoted as single central numbers with the validation error printed beside them." if passed else "The funnel FAILS the pre committed rule under variant selection. Until the design is revised, engine pools may be quoted only as ranges across surviving variants, never as single numbers. The failure is a result, not a defect to hide."}
+Diagnostic, no verdict attached: variant selection from the 108
+variant grid, recomputed on training countries only, has a mean
+absolute log error of {diag_male:.3f} against the main test's
+{male:.3f}. {"It is worse than the frozen central case, so threshold selection is not adopted; an earlier manager run of the same diagnostic with an arithmetic mean conversion missed Nigeria by a factor of 4.16, and that result stands in the git history of this file." if diag_male >= male else "It beats the main test here; under the design this triggers a future version treating threshold selection as part of the model with fresh validation data. It does not change this verdict."}
 
-## Design revision, made on this evidence and documented here
-
-Variant selection is DISCARDED. It failed for a named reason: picking
-the tightest variant on the training countries rewards the smallest
-pools, which inflates the training conversions (26 to 38 percent,
-against 3.4 to 7.7 percent at the central case) and transfers badly,
-missing Nigeria by a factor of 4.16.
-
-The second predictor declared in the same script before the run, the
-fixed central case with mean conversion transfer, is ADOPTED as the
-validated design. Under the same pre stated band it predicts
-{inside2_b} of 5 held out countries inside a factor of 2, with a worst
-factor error of {worst_b} and a mean absolute log error of
-{mae_log_b}. Verdict for the adopted design:
-{"PASS" if passed_b else "FAIL"}.
-
-The rule that follows: engine pools are quoted at the central case,
-with this validation error printed beside them. Variant grid pools
-remain a sensitivity range, never a selection device.
+What a pass means, and no more: on these five countries, at their own
+count dates, one shared take up rate applied to the central funnel
+pool predicted held out counts inside the stated band. It does not
+validate the funnel's stage sizes, any single labelled assumption, or
+Guinea, whose capacity, seller and installation stages are unmeasured
+rather than measured. Applied to Guinea, the method is a tested
+method on an untested market, and its Guinea output is quoted as a
+range, never a point.
 
 Full table: results/engine/loocv_validation.csv.
 """
