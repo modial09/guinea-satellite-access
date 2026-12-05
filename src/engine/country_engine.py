@@ -38,8 +38,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "models"))
 import funnel as F  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import capacity as CAP  # noqa: E402
 
 INPUTS = ROOT / "data" / "engine" / "country_inputs.csv"
+CAPACITY_INPUTS = ROOT / "data" / "engine" / "capacity_inputs.csv"
 OUT = ROOT / "results" / "engine"
 BASELINE_CAP = 0.25  # labelled assumption, see module docstring
 BASELINE_YEARS = (1, 2, 3)
@@ -89,8 +92,15 @@ def baseline_path(country: str, inputs: pd.DataFrame) -> dict:
     return {y: round(base * (1.0 + growth) ** y) for y in BASELINE_YEARS}
 
 
+def load_capacity() -> pd.DataFrame:
+    if CAPACITY_INPUTS.exists():
+        return pd.read_csv(CAPACITY_INPUTS).set_index("country")
+    return pd.DataFrame()
+
+
 def main() -> None:
     inputs = load_inputs()
+    capacity_inputs = load_capacity()
     rows, base_rows = [], []
     for country in inputs.index:
         r = inputs.loc[country]
@@ -100,6 +110,20 @@ def main() -> None:
             pool = counts[F.STAGES[-1]]
             entry.update({s: round(counts[s]) for s in F.STAGES})
             entry["able_pool"] = round(pool)
+            # Capacity stage (src/engine/capacity.py): an estimate
+            # only, added after the funnel pool. It never changes
+            # able_pool or conversion_pct; it reports the pool after
+            # the capacity ceiling and, where a count exists, the
+            # conversion against that smaller pool.
+            if country in capacity_inputs.index and pd.notna(
+                    capacity_inputs.loc[country, "land_area_km2"]):
+                stage = CAP.apply_capacity_stage(
+                    pool, float(capacity_inputs.loc[country, "land_area_km2"]))
+                entry.update(stage)
+                if pd.notna(r["subscribers_latest"]):
+                    entry["conversion_pct_after_capacity_stage"] = round(
+                        100.0 * float(r["subscribers_latest"])
+                        / stage["pool_after_capacity_stage_central"], 2)
             if pd.notna(r["subscribers_latest"]):
                 entry["actual_subscribers"] = int(r["subscribers_latest"])
                 entry["subscribers_date"] = r["subscribers_date"]
