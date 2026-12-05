@@ -1,8 +1,9 @@
 # Decision Engine dashboard
 
 A reader with no help should be able to open this page and answer
-three questions: which markets are open, which offer makes entry
-pay, and what a capped first month costs the operator in Guinea.
+three questions: which markets are open, which offer could pay,
+and what the first month would cost a family in Guinea if the
+total were capped.
 
 ## How to open it
 
@@ -22,8 +23,8 @@ Snapshot (no server needed):
 
 This writes dashboard/dist/index.html, one self contained file with
 the current engine payload inlined. Open that file in any browser.
-A snapshot is frozen at the moment it was built; the header line on
-the page prints the data date it carries. A snapshot is already
+A snapshot is frozen at the moment it was built; a provenance line
+below the introduction on the page prints the data date it carries. A snapshot is already
 committed at dashboard/dist/index.html so a reader can open the
 dashboard before running anything at all.
 
@@ -39,7 +40,8 @@ The page opens on view 1. A nav bar at the top moves between views.
 card per row, grouped by stage of entry (already selling, the Guinea
 entry case, not launched). Each card shows the headline reading from
 the country engine: the able pool (households left after the engine
-filters), real subscribers and conversion where a count exists. The
+filters), real subscribers, and conversion where a count exists.
+Conversion means the share of the able pool that actually subscribes. The
 page reads whatever rows the inputs file contains; add a market row
 and rerun the engine and it appears here with no page edit.
 
@@ -52,7 +54,11 @@ reverse. Below it, a second sortable table holds the Guinea lever
 grid at a 35 percent margin: shape, monthly price, power bundle,
 distribution spend, year 3 subscribers, gain over the outright
 baseline, and break even month, so a reader can see which lever
-moves the answer.
+moves the answer. Shape means how the kit is paid for: outright,
+rental or instalments. Power bundle means a battery added to the
+kit for homes with unreliable power. Distribution spend means money
+spent on sellers and sign up points. The outright baseline means
+buying the kit in full with no help.
 
 3. Worked cases. Three cases, given equal weight, chosen by what
 the data carries. Guinea is the entry case, with the full
@@ -61,10 +67,10 @@ margin, distribution spend) and gains printed over the outright
 baseline, because Guinea's do nothing baseline is zero legal
 subscribers. Ghana is a live market with its own computed cap rows,
 so its first payment, monthly price, subsidy per family and break
-even months are Ghana's own. Kenya is the pattern market: the
-simulator's rental shape follows the Kenya pattern and the engine's
-churn figure comes from the Kenya freeze analogue, and Kenya has a
-complete measured row (prices, count, pool, baseline). Nigeria has a
+even months are Ghana's own. Kenya is the pattern market: Kenya is the model for two choices in the simulator, how
+rental is structured, and how many subscribers leave each month,
+which is taken from the period when Kenya froze new sign ups. Kenya
+also has a complete measured row (prices, count, pool, baseline). Nigeria has a
 larger pool and sits in the map and the comparison, but no cap test
 and no pattern role, so it is not a worked case. Where a figure has
 not been computed for a case, the slot says not computed; nothing is
@@ -102,27 +108,24 @@ header and in results/engine/SIMULATOR.md.
 - Every figure is a model output on stated assumptions, not a
   measurement. The page says so at the top and means it.
 - The lever grid (shape, price, power bundle, distribution spend)
-  exists only for Guinea. Ghana has cap test rows only. Kenya and
-  every other market have pool, count and baseline figures only,
-  and the page marks the rest not computed rather than filling it.
-- Markets whose inputs are incomplete in the file (Botswana and
-  Cabo Verde among them, each missing different fields) show the
-  gap in words. The engine never invents the
-  missing inputs and neither does this page.
+  exists only for Guinea. Ghana has cap test rows only. Kenya has
+  pool, count and baseline figures only, and the page marks the
+  rest not computed rather than filling it.
+- Most markets on the map are mapped, not measured: 27 of the 35
+  rows have incomplete inputs, so they show no pool and no
+  conversion, and the gap is shown in words. Only the five measured
+  markets, the three annex markets and Senegal carry a computed
+  pool. The engine never invents the missing inputs and neither
+  does this page.
 - Guinea's pool is printed from the cross country funnel (GDP income
   method). The Guinea survey build gives a different pool; the two
   builds are never mixed inside one figure, and the Guinea case
   prints the note that travels with the engine output.
-- Ghana's cap rows use an exchange rate dated about six months
-  apart from Guinea's, so the Ghana rows are a contrast at mixed
-  dates, not a same day comparison. The source file states this.
+- Ghana and Guinea use exchange rates from dates about six months
+  apart. Compare the Ghana rows as a rough contrast only, not as
+  same day prices. The source file states this.
 - Guinea and Guinea Bissau are two different countries. Guinea
   Bissau has its own card and its own comparison row, and nothing
   about Guinea is concluded from it.
 - The snapshot route is only as fresh as its last export. The live
   server is the route that always shows the current engine outputs.
-
-An earlier prototype built by a checker lane (in /tmp during the
-build) explored a wider lever set with placeholder data; it was not
-adopted, because this dashboard reads only engine computed rows and
-carries no placeholder figures.

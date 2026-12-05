@@ -88,9 +88,9 @@ more gateways, or lower busy hour demand per subscriber.
 
 Guinea is the one computed market where the central ceiling does not
 bind, and it only just does not bind: a pool of 85,253 against a
-ceiling estimate of 86,712. Any reader using the Guinea pool should
-read it as sitting at the edge of the estimated national ceiling,
-not comfortably below it.
+ceiling estimate of 86,712. That closeness is an artefact of the two
+estimated central inputs, not a measured fact, and no conclusion
+should rest on the small gap between the two numbers.
 
 ## The sensitivity range, and a failure inside it
 
@@ -102,9 +102,16 @@ against 22,706 actual) and Rwanda (1,537 against 3,969 actual),
 which is impossible for a true ceiling. The low case is therefore
 falsified as a ceiling for those two markets: the true fleet and
 demand combination cannot be as harsh as the low case there. That
-failure is printed here rather than hidden, and it is the strongest
-evidence in this layer that the central case, not the low case, is
-the right planning case.
+failure is printed here rather than hidden. It rules out that one
+harsh corner of the range and nothing more. It does not certify
+the central case, which stays what it is: an illustrative middle
+scenario built on two estimated inputs, not the right planning
+case by proof. The falsified markets are both small land area
+countries, so the failure is also consistent with the land area
+method itself understating capacity for small countries, where
+gateways, inter satellite links and cross border capacity matter
+most. The central ceilings for Ghana and Rwanda should be read
+with that warning attached.
 
 ## Limits
 
@@ -113,6 +120,18 @@ serve one market, inter satellite links move some capacity across
 borders, and demand inside a country is not even: a sold out city
 cell can bind while the national estimate does not, as the sold out
 city record in data/inventory/sold_out_cities.csv shows for Lagos,
-Abuja and Nairobi. This layer is a national ceiling estimate built
-from public sources. It is not a service promise for any city, and
-it is not Starlink data.
+Abuja and Nairobi. Three further breaks are named here because the
+method cannot see them. First, the constellation flies inclined
+orbits, so satellite density is thinner near the equator and denser
+toward the inclination limit; every measured market in this study
+sits at low latitude, and the even spread assumption may misallocate
+capacity in exactly that region. Second, capacity over a country is
+only deliverable if traffic can reach a gateway or a point of
+presence, in country or across inter satellite links; this layer
+prints the gateway facts but does not use them, so a market with a
+gateway and a market with none are treated alike per square
+kilometre. Third, usable capacity also depends on spectrum reuse
+across cells and on coordination limits, which the per satellite
+figures bundle only in part. This layer is a national ceiling
+estimate built from public sources. It is not a service promise for
+any city, and it is not Starlink data.
