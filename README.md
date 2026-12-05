@@ -10,6 +10,10 @@ On 4 December 2026 the centre of this project moved, by my decision recorded in 
 
 First, every number traces to a named source, recorded in data/raw/SOURCES.md on the day the data arrived. Second, the out of sample test of my demand model was specified before the model was fitted: docs/PRECOMMITMENT.md was the first file committed to this repository, and it states the data freeze, the test statistics, and the pass and fail lines in advance. Third, the result of that test will be published either way.
 
+## The Decision Engine (5 December 2026)
+
+The adoption study is now a parameterised engine. Any African market enters as data in data/engine/country_inputs.csv (households, income, electricity, payment rates, prices, licence and pause facts, each with its source class printed) and src/engine/country_engine.py returns its able pool on the unified filter funnel, its conversion against a real count where one exists, and a do nothing baseline path. Around the engine sit four checked parts: a leave one out validation (results/engine/VALIDATION.md: the variant selection design failed its pre committed band and was discarded; the fixed central case passed, 5 of 5 held out countries inside a factor of 2), a gradient boosting cross check (results/engine/ML_CHECK.md: no clean win on five countries, and the annex shows mixed count classes breaking trait learning), mirror country borrowing for Guinea computed from trait distances (results/engine/mirror_borrowing.csv: Benin and Rwanda are the nearest measured markets), and a strategy simulator with a local dashboard (dashboard/, run .venv/bin/python dashboard/server.py) whose headline use is the first month cap tests (results/engine/SIMULATOR.md). Entry files for unlaunched markets live in docs/lawmaker/. Rebuild everything with ./run_engine.sh; tests/test_engine.py checks the printed numbers against the outputs.
+
 ## Layout
 
 - docs/PRECOMMITMENT.md: the test specified in advance, committed before any model output existed.
