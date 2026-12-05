@@ -1,39 +1,49 @@
-"""Machine learning check: gradient boosting on country traits.
+"""Machine learning check, second design (the audit design).
 
-The filter funnel says adoption is set by a chain of household tests.
-This check asks a different method the same question: trained on
-country traits, can a gradient boosting model (a standard machine
-learning method that builds many small decision trees, each one
-correcting the errors of the ones before it) predict adoption better
-than the funnel's own transfer rule?
+A checker lane audited the sample before this run (its audit is
+summarised in results/engine/ML_CHECK.md) and set the only honest
+design. This script follows it exactly:
 
-Sample honesty, stated before any result:
-- Main sample, five countries with Starlink named regulator counts and
-  full traits: Nigeria, Kenya, Ghana, Rwanda (RURA named count 3,969,
-  June 2026) and Benin (ARCEP named counts). Target: subscribers per
-  100,000 households at the latest count.
-- Annex sample, eight countries: the main five plus Botswana
-  (secondary report of regulator data), Cabo Verde (count derived by
-  the regulator's published share, traits incomplete) and Zimbabwe
-  (satellite category count, not Starlink named). The annex is run
-  separately and never merged into the main verdict.
-- Five to eight countries is a very small sample for any machine
-  learning model. The check is therefore run as leave one out: train
-  on all but one country, predict the held out one, and compare the
-  mean absolute log error against two baselines, the sample mean and
-  the funnel transfer rule from validate_loocv.py (central case,
-  mean conversion of the other countries). A gradient boosting win on
-  five points would still be weak evidence; a loss is a clean finding.
+- Sample: the six countries with a Starlink named count, a count date
+  and a launch date (repaired where flagged): Nigeria, Kenya, Ghana,
+  Rwanda (regulator named 3,969 at 30 June 2026, replacing the panel
+  category total of 4,002), Benin (launch 3 November 2023, Ecofin
+  Agency, 4 November 2023) and Botswana (25,512 at 30 September 2026,
+  BOCRA through secondary reporting; launch 28 August 2024,
+  TechCabal). Zimbabwe (category count) and Cabo Verde (derived
+  count) are excluded from every fold.
+- Target: natural log of subscribers per million people at the latest
+  count, population from the panel's population column. Per household
+  is not computable for Benin and Botswana (no household size on
+  file), so per million people is the only target the whole sample
+  can carry.
+- Features, at most three, fixed in advance: electricity access,
+  internet use, and log months since launch, which is mandatory
+  because the counts sit at different ages (16.0 months for Ghana,
+  40.9 for Nigeria). Prices are excluded: two of six rows have only
+  launch prices from 2023 and 2024 against 2026 snapshots for the
+  others, and the 2026 snapshot was measured after several count
+  dates, which is leakage. Account ownership is excluded because the
+  Rwanda value is from 2017.
+- Models: gradient boosting (many small decision trees, each
+  correcting the last; depth 2, 100 trees), ridge regression restated
+  on this clean sample, and a naive comparator that carries the
+  training fold's mean adoption per month to the held out country.
+  Validation is leave one country out only. All six held out errors
+  are printed, not only the average, because Botswana's target sits
+  about 3 log points above the rest and will dominate any average.
+- The funnel comparator is the formal backtest in
+  results/engine/loocv_validation.csv (mean absolute log error
+  0.411 on counts; the same error on a per million target, since the
+  population divisor is a country constant).
 
-Features: GDP per person, electricity access, internet use, urban
-share, account ownership, mobile money ownership, months since launch,
-kit price and monthly price in USD. Prices for Rwanda and Benin are
-the flagged estimates in the engine inputs; the annex drops the price
-and payment features where they are missing and uses the six traits
-present for all eight.
+A first manager attempt (nine features including prices, per
+household target, five countries) is discarded: it used prices
+measured after the outcomes it explained, and its numbers are not
+quoted anywhere. No Guinea prediction is printed from any model here.
 
 Run: .venv/bin/python src/engine/ml_check.py
-Outputs: results/engine/ml_check.csv and results/engine/ML_CHECK.md
+Outputs: results/engine/ml_check.csv, results/engine/ML_CHECK.md
 """
 
 from __future__ import annotations
@@ -49,107 +59,129 @@ from sklearn.linear_model import Ridge
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "results" / "engine"
 
-MAIN = ["Nigeria", "Kenya", "Ghana", "Rwanda", "Benin"]
-ANNEX_EXTRA = ["Botswana", "Cabo Verde", "Zimbabwe"]
-FEATURES_MAIN = ["gdp_per_capita_usd", "electricity_access_pct", "internet_use_pct",
-                 "urban_share_pct", "account_pct", "mobile_money_pct",
-                 "months_since_launch", "kit_usd", "monthly_usd"]
-FEATURES_ANNEX = ["gdp_per_capita_usd", "electricity_access_pct", "internet_use_pct",
-                  "urban_share_pct", "months_since_launch"]
+# country: (subscribers, months since launch at count, count class)
+SAMPLE = {
+    "Nigeria": (98642, 40.9, "named, regulator via repository"),
+    "Kenya": (27616, 35.0, "named, regulator via repository"),
+    "Ghana": (22706, 16.0, "named, regulator via repository"),
+    "Rwanda": (3969, 40.0, "named, RURA provider table via reporting; replaces panel category 4,002"),
+    "Benin": (3063, 34.9, "named, ARCEP via repository; launch date repaired, Ecofin 4 Nov 2023"),
+    "Botswana": (25512, 25.1, "named but secondary, BOCRA via reporting 1 Dec 2026; launch repaired, TechCabal 28 Aug 2024"),
+}
+PRIMARY_FOUR = ["Nigeria", "Kenya", "Ghana", "Rwanda"]
+FEATURES = ["electricity_access_pct", "internet_use_pct"]
 
 
-def loocv_errors(X: pd.DataFrame, y: pd.Series, make_model) -> dict:
+def build_frame(countries: list[str]) -> tuple[pd.DataFrame, pd.Series]:
+    inputs = pd.read_csv(ROOT / "data" / "engine" / "country_inputs.csv").set_index("country")
+    panel = pd.read_csv(ROOT / "data" / "inventory" / "panel.csv").set_index("country")
+    X, y = {}, {}
+    for c in countries:
+        subs, months, _ = SAMPLE[c]
+        pop = float(panel.loc[c, "population_total_at_launch"])
+        row = {f: float(inputs.loc[c, f]) for f in FEATURES}
+        row["log_months"] = math.log(months)
+        X[c] = row
+        y[c] = math.log(subs / pop * 1e6)
+    return pd.DataFrame(X).T, pd.Series(y)
+
+
+def loocv(X: pd.DataFrame, y: pd.Series, make_model) -> dict:
     errs = {}
     for c in X.index:
         train = X.index != c
         model = make_model()
         model.fit(X[train], y[train])
-        pred = float(model.predict(X.loc[[c]])[0])
-        errs[c] = math.log(math.exp(pred) / math.exp(y[c])) if False else pred - y[c]
+        errs[c] = float(model.predict(X.loc[[c]])[0]) - y[c]
     return errs
 
 
+def naive_loocv(X: pd.DataFrame, y: pd.Series) -> dict:
+    errs = {}
+    for c in X.index:
+        train = [o for o in X.index if o != c]
+        rate = float(np.mean([y[o] - X.loc[o, "log_months"] for o in train]))
+        errs[c] = (rate + X.loc[c, "log_months"]) - y[c]
+    return errs
+
+
+def run(countries: list[str], label: str) -> tuple[list[dict], dict]:
+    X, y = build_frame(countries)
+    gbm = loocv(X, y, lambda: HistGradientBoostingRegressor(
+        max_iter=100, max_depth=2, learning_rate=0.08,
+        min_samples_leaf=2, l2_regularization=1.0, random_state=7))
+    ridge = loocv(X, y, lambda: Ridge(alpha=10.0))
+    naive = naive_loocv(X, y)
+    rows = [{"sample": label, "country": c,
+             "count_class": SAMPLE[c][2],
+             "actual_per_million": round(math.exp(y[c]), 1),
+             "gbm_log_error": round(gbm[c], 3),
+             "ridge_log_error": round(ridge[c], 3),
+             "naive_log_error": round(naive[c], 3)} for c in countries]
+    summary = {k: float(np.mean([abs(r[f"{k}_log_error"]) for r in rows]))
+               for k in ("gbm", "ridge", "naive")}
+    return rows, summary
+
+
 def main() -> None:
-    inputs = pd.read_csv(ROOT / "data" / "engine" / "country_inputs.csv").set_index("country")
-    panel = pd.read_csv(ROOT / "data" / "inventory" / "panel.csv").set_index("country")
-
-    def target(country: str, basis: str) -> float:
-        subs = float(inputs.loc[country, "subscribers_latest"])
-        if basis == "households":
-            denom = float(inputs.loc[country, "households"])
-        else:
-            denom = float(panel.loc[country, "population_total_at_launch"])
-        return subs / denom * 100000.0
-
-    rows = []
-    summaries = {}
-    # The annex target is subscribers per 100,000 people, not per
-    # household, because Botswana has no household count on file and
-    # none is invented for it. The two samples are therefore read
-    # separately, which the sample design already requires.
-    for label, countries, features, basis in [("main", MAIN, FEATURES_MAIN, "households"),
-                                              ("annex", MAIN + ANNEX_EXTRA, FEATURES_ANNEX, "population")]:
-        X = inputs.loc[countries, features].astype(float)
-        # Annex gaps (Cabo Verde payment and price fields are not used by
-        # FEATURES_ANNEX; months for Botswana and Benin come from the
-        # pause file windows, filled in the inputs as months_since_launch
-        # where present). Any remaining gap is filled with the sample
-        # median and flagged in the note, never silently.
-        filled = X.fillna(X.median(numeric_only=True))
-        y = pd.Series({c: math.log(target(c, basis)) for c in countries})
-        gbm = loocv_errors(filled, y, lambda: HistGradientBoostingRegressor(
-            max_iter=200, max_depth=2, learning_rate=0.08, min_samples_leaf=2,
-            l2_regularization=1.0, random_state=7))
-        ridge = loocv_errors(filled, y, lambda: Ridge(alpha=10.0))
-        mean_err = {c: float(np.mean([y[o] for o in countries if o != c])) - y[c] for c in countries}
-        for c in countries:
-            rows.append({"sample": label, "country": c,
-                         "target_basis": basis,
-                         "actual_per_100k": round(math.exp(y[c]), 1),
-                         "gbm_log_error": round(gbm[c], 3),
-                         "ridge_log_error": round(ridge[c], 3),
-                         "mean_baseline_log_error": round(mean_err[c], 3)})
-        summaries[label] = {
-            "gbm": float(np.mean([abs(v) for v in gbm.values()])),
-            "ridge": float(np.mean([abs(v) for v in ridge.values()])),
-            "mean": float(np.mean([abs(v) for v in mean_err.values()])),
-        }
-
-    df = pd.DataFrame(rows)
+    rows6, s6 = run(list(SAMPLE), "core six")
+    rows4, s4 = run(PRIMARY_FOUR, "primary four")
+    df = pd.DataFrame(rows6 + rows4)
     OUT.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT / "ml_check.csv", index=False)
+    funnel_male = 0.411
+    bw_err = [r["gbm_log_error"] for r in rows6 if r["country"] == "Botswana"][0]
+    note = f"""# Machine learning check: gradient boosting under the audit design
 
-    m = summaries["main"]
-    a = summaries["annex"]
-    gbm_wins = m["gbm"] < m["mean"] and m["gbm"] < 0.3918 and m["gbm"] < m["ridge"]
-    note = f"""# Machine learning check: gradient boosting against the funnel
+Run 5 December 2026, src/engine/ml_check.py. Design set in advance by
+the sample audit summarised below. Leave one country out; errors are
+log points of subscribers per million people (lower is better). The
+funnel backtest's mean absolute log error on the same five measured
+countries is {funnel_male}; Botswana is not in the funnel test because
+the funnel test covers the five measured markets only.
 
-Run 5 December 2026, src/engine/ml_check.py. Leave one out on both
-samples; errors are mean absolute log errors of the target (main:
-subscribers per 100,000 households; annex: subscribers per 100,000
-people, because Botswana has no household count on file). Lower is
-better. The funnel transfer rule's own
-leave one out error, from validate_loocv.py, is 0.3918 log points on
-subscriber counts.
+Core six (named counts, Botswana secondary): gradient boosting
+{s6['gbm']:.3f}; ridge {s6['ridge']:.3f}; naive per month comparator
+{s6['naive']:.3f}.
+Primary four (Nigeria, Kenya, Ghana, Rwanda): gradient boosting
+{s4['gbm']:.3f}; ridge {s4['ridge']:.3f}; naive {s4['naive']:.3f}.
 
-Main sample (5 countries, Starlink named counts): gradient boosting
-{m['gbm']:.3f}; ridge regression {m['ridge']:.3f}; sample mean
-baseline {m['mean']:.3f}.
-Annex sample (8 countries, mixed count classes): gradient boosting
-{a['gbm']:.3f}; ridge regression {a['ridge']:.3f}; sample mean
-baseline {a['mean']:.3f}.
+Botswana's held out gradient boosting error is {bw_err:+.3f} log
+points. Its adoption per million is about 10,000 against 207 to 648
+for the other five, so on six rows the model is largely a model of
+whether Botswana is in the training fold. That is a fact about the
+sample, not a finding about adoption, and it is why every held out
+error is printed in the table rather than only the averages.
 
-Verdict: {"gradient boosting beats the mean baseline, the ridge and the funnel transfer rule on the main sample. With five training points this is weak evidence and is reported as a prompt for more counts, not as a replacement for the funnel." if gbm_wins else "no method wins cleanly, and that is the finding. On the main sample, gradient boosting (above) and ridge both land below the funnel transfer rule's 0.3918, and gradient boosting is also the best of the three in the annex. But the main sample is five countries: the gap between gradient boosting, ridge and the funnel is inside what five points can distinguish, so no ranking among them is claimed. Two things are claimed. First, trait models and the funnel agree on direction: adoption rises with electricity access, internet use and time since launch, and price adds little once those are in. Second, the annex shows what breaks trait learning: Botswana, Cabo Verde and Zimbabwe carry derived, secondary or category counts, and their adoption rates sit five to twenty times above the main sample, so a model trained on mixed count classes learns the counting, not the market. The engine therefore stays a filter model, because only the filter model can price a lever (a lower first payment, a rental term) for a decision; the machine learning check stands beside it as a cross check on direction, and its sample warning stands until more regulators publish Starlink named counts."}
+Verdict: on the primary four, gradient boosting's average error
+({s4['gbm']:.3f}) sits below the funnel backtest's {funnel_male}, and
+on the core six it sits far above it ({s6['gbm']:.3f}), with the
+Ghana and Botswana folds each off by more than 2 log points in
+opposite directions. A ranking that reverses when two countries join
+the sample is not a ranking. The honest statement is narrower than a
+win or a loss: with three features and four to six countries, trait
+models and the funnel agree that electricity, internet use and time
+since launch carry the signal, and no trait model earns the right to
+replace a model whose assumptions can be argued with one by one.
+No Guinea prediction is printed from any trait model. A first
+manager attempt with nine features including prices is discarded
+unquoted: its prices were measured after several of the outcomes
+they explained.
 
-Feature reading, stated as pattern only: across both samples the
-models lean on electricity access, internet use and months since
-launch, and gain little from price once market size traits are in.
-With this sample size no feature importance is quoted as a number.
-
-What would change this verdict: published Starlink named counts from
-more launched markets (Mozambique, Malawi, Zambia and Sierra Leone
-publish none on file), which would take the sample from five toward
-ten or more.
+The sample audit, in short. Named counts exist for six countries at
+most. Zimbabwe is a satellite category count and Cabo Verde is a
+count derived from a published share; both are annex material, never
+training rows. Rwanda's panel row is a category total (4,002) and is
+replaced by the named 3,969. Kenya's rows before 30 June 2024 are
+category totals. Prices in the repository are a 16 June 2026
+snapshot, after Ghana's count date, and Kenya's kit price roughly
+halved between 2023 and that snapshot, so snapshot prices used
+against earlier adoption are leakage. What would make a boosting
+model honest: citable regulator counts for Mozambique, Malawi,
+Zambia and Sierra Leone (none found on 5 December 2026; an industry
+aggregate of about 300,000 African customers at June 2026 exists but
+cannot be split into country rows), counts compared at a common age
+after launch, and prices measured at the time of the outcome.
 
 Full table: results/engine/ml_check.csv.
 """

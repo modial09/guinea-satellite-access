@@ -1,14 +1,11 @@
-sample,country,target_basis,actual_per_100k,gbm_log_error,ridge_log_error,mean_baseline_log_error
-main,Nigeria,households,216.4,-0.049,0.001,-0.309
-main,Kenya,households,194.6,0.3,0.03,-0.176
-main,Ghana,households,263.8,-0.306,-0.031,-0.556
-main,Rwanda,households,122.3,-0.07,-0.118,0.405
-main,Benin,households,101.7,0.322,0.351,0.636
-annex,Nigeria,population,43.3,-0.08,-2.029,1.146
-annex,Kenya,population,49.9,0.13,-0.216,0.983
-annex,Ghana,population,66.0,2.041,2.815,0.664
-annex,Rwanda,population,28.4,0.552,0.08,1.625
-annex,Benin,population,21.2,0.658,2.643,1.963
-annex,Botswana,population,1011.9,-0.432,4.907,-2.456
-annex,Cabo Verde,population,829.1,0.158,-2.117,-2.229
-annex,Zimbabwe,population,519.9,-2.459,-3.198,-1.695
+sample,country,count_class,actual_per_million,gbm_log_error,ridge_log_error,naive_log_error
+core six,Nigeria,"named, regulator via repository",432.9,-0.575,0.103,0.869
+core six,Kenya,"named, regulator via repository",499.0,1.041,0.095,0.511
+core six,Ghana,"named, regulator via repository",659.5,2.285,4.753,-0.763
+core six,Rwanda,"named, RURA provider table via reporting; replaces panel category 4,002",284.4,-0.093,0.296,1.346
+core six,Benin,"named, ARCEP via repository; launch date repaired, Ecofin 4 Nov 2023",211.8,0.394,0.894,1.536
+core six,Botswana,"named but secondary, BOCRA via reporting 1 Dec 2026; launch repaired, TechCabal 28 Aug 2024",10119.2,-2.768,-2.988,-3.499
+primary four,Nigeria,"named, regulator via repository",432.9,0.048,-0.578,0.42
+primary four,Kenya,"named, regulator via repository",499.0,-0.142,-0.619,0.023
+primary four,Ghana,"named, regulator via repository",659.5,-0.514,1.645,-1.393
+primary four,Rwanda,"named, RURA provider table via reporting; replaces panel category 4,002",284.4,0.608,0.421,0.95
