@@ -1,0 +1,95 @@
+market,measure,shape,cap,margin,value
+Guinea,first month cash outlay GNF,outright,cap 500000,,3392685
+Guinea,subsidy to cap GNF,outright,cap 500000,,2892685
+Guinea,subsidy to cap USD,outright,cap 500000,,327.2
+Guinea,"break even month, subsidy only, churn central",outright,cap 500000,0.25,34
+Guinea,"break even month, subsidy only, no churn",outright,cap 500000,0.25,30
+Guinea,"break even month, subsidy only, churn central",outright,cap 500000,0.35,24
+Guinea,"break even month, subsidy only, no churn",outright,cap 500000,0.35,21
+Guinea,"break even month, subsidy only, churn central",outright,cap 500000,0.5,16
+Guinea,"break even month, subsidy only, no churn",outright,cap 500000,0.5,15
+Guinea,first month cash outlay GNF,outright,cap 300000,,3392685
+Guinea,subsidy to cap GNF,outright,cap 300000,,3092685
+Guinea,subsidy to cap USD,outright,cap 300000,,349.82
+Guinea,"break even month, subsidy only, churn central",outright,cap 300000,0.25,never within 36 months
+Guinea,"break even month, subsidy only, no churn",outright,cap 300000,0.25,32
+Guinea,"break even month, subsidy only, churn central",outright,cap 300000,0.35,25
+Guinea,"break even month, subsidy only, no churn",outright,cap 300000,0.35,23
+Guinea,"break even month, subsidy only, churn central",outright,cap 300000,0.5,17
+Guinea,"break even month, subsidy only, no churn",outright,cap 300000,0.5,16
+Guinea,first month cash outlay GNF,rental led,cap 500000,,2770831
+Guinea,subsidy to cap GNF,rental led,cap 500000,,2270831
+Guinea,subsidy to cap USD,rental led,cap 500000,,256.86
+Guinea,"break even month, subsidy only, churn central",rental led,cap 500000,0.25,19
+Guinea,"break even month, subsidy only, no churn",rental led,cap 500000,0.25,18
+Guinea,"break even month, subsidy only, churn central",rental led,cap 500000,0.35,13
+Guinea,"break even month, subsidy only, no churn",rental led,cap 500000,0.35,13
+Guinea,"break even month, subsidy only, churn central",rental led,cap 500000,0.5,9
+Guinea,"break even month, subsidy only, no churn",rental led,cap 500000,0.5,9
+Guinea,"amount to recover, kit + subsidy GNF",rental led,cap 500000,,5130831
+Guinea,"break even month, kit + subsidy, churn central",rental led,cap 500000,0.25,never within 36 months
+Guinea,"break even month, kit + subsidy, churn central",rental led,cap 500000,0.35,32
+Guinea,"break even month, kit + subsidy, churn central",rental led,cap 500000,0.5,22
+Guinea,first month cash outlay GNF,rental led,cap 300000,,2770831
+Guinea,subsidy to cap GNF,rental led,cap 300000,,2470831
+Guinea,subsidy to cap USD,rental led,cap 300000,,279.48
+Guinea,"break even month, subsidy only, churn central",rental led,cap 300000,0.25,21
+Guinea,"break even month, subsidy only, no churn",rental led,cap 300000,0.25,19
+Guinea,"break even month, subsidy only, churn central",rental led,cap 300000,0.35,15
+Guinea,"break even month, subsidy only, no churn",rental led,cap 300000,0.35,14
+Guinea,"break even month, subsidy only, churn central",rental led,cap 300000,0.5,10
+Guinea,"break even month, subsidy only, no churn",rental led,cap 300000,0.5,10
+Guinea,"amount to recover, kit + subsidy GNF",rental led,cap 300000,,5330831
+Guinea,"break even month, kit + subsidy, churn central",rental led,cap 300000,0.25,never within 36 months
+Guinea,"break even month, kit + subsidy, churn central",rental led,cap 300000,0.35,34
+Guinea,"break even month, kit + subsidy, churn central",rental led,cap 300000,0.5,23
+Guinea,first month cash outlay GNF,instalment led,cap 500000,,2825000
+Guinea,subsidy to cap GNF,instalment led,cap 500000,,2325000
+Guinea,subsidy to cap USD,instalment led,cap 500000,,262.99
+Guinea,"break even month, subsidy only, churn central",instalment led,cap 500000,0.25,25
+Guinea,"break even month, subsidy only, no churn",instalment led,cap 500000,0.25,22
+Guinea,"break even month, subsidy only, churn central",instalment led,cap 500000,0.35,17
+Guinea,"break even month, subsidy only, no churn",instalment led,cap 500000,0.35,16
+Guinea,"break even month, subsidy only, churn central",instalment led,cap 500000,0.5,12
+Guinea,"break even month, subsidy only, no churn",instalment led,cap 500000,0.5,11
+Guinea,"amount to recover, kit + subsidy GNF",instalment led,cap 500000,,5185000
+Guinea,"break even month, kit + subsidy, churn central",instalment led,cap 500000,0.25,never within 36 months
+Guinea,"break even month, kit + subsidy, churn central",instalment led,cap 500000,0.35,never within 36 months
+Guinea,"break even month, kit + subsidy, churn central",instalment led,cap 500000,0.5,28
+Guinea,first month cash outlay GNF,instalment led,cap 300000,,2825000
+Guinea,subsidy to cap GNF,instalment led,cap 300000,,2525000
+Guinea,subsidy to cap USD,instalment led,cap 300000,,285.61
+Guinea,"break even month, subsidy only, churn central",instalment led,cap 300000,0.25,27
+Guinea,"break even month, subsidy only, no churn",instalment led,cap 300000,0.25,24
+Guinea,"break even month, subsidy only, churn central",instalment led,cap 300000,0.35,19
+Guinea,"break even month, subsidy only, no churn",instalment led,cap 300000,0.35,17
+Guinea,"break even month, subsidy only, churn central",instalment led,cap 300000,0.5,13
+Guinea,"break even month, subsidy only, no churn",instalment led,cap 300000,0.5,12
+Guinea,"amount to recover, kit + subsidy GNF",instalment led,cap 300000,,5385000
+Guinea,"break even month, kit + subsidy, churn central",instalment led,cap 300000,0.25,never within 36 months
+Guinea,"break even month, kit + subsidy, churn central",instalment led,cap 300000,0.35,never within 36 months
+Guinea,"break even month, kit + subsidy, churn central",instalment led,cap 300000,0.5,29
+Ghana,first month cash outlay GHS,outright,cap 500000 GNF equiv,,2700
+Ghana,subsidy to cap GHS,outright,cap 500000 GNF equiv,,2063
+Ghana,subsidy to cap USD,outright,cap 500000 GNF equiv,,183.21
+Ghana,"break even month, subsidy only, churn central",outright,cap 500000 GNF equiv,0.25,18
+Ghana,"break even month, subsidy only, churn central",outright,cap 500000 GNF equiv,0.35,13
+Ghana,"break even month, subsidy only, churn central",outright,cap 500000 GNF equiv,0.5,9
+Ghana,first month cash outlay GHS,outright,cap 300000 GNF equiv,,2700
+Ghana,subsidy to cap GHS,outright,cap 300000 GNF equiv,,2318
+Ghana,subsidy to cap USD,outright,cap 300000 GNF equiv,,205.86
+Ghana,"break even month, subsidy only, churn central",outright,cap 300000 GNF equiv,0.25,21
+Ghana,"break even month, subsidy only, churn central",outright,cap 300000 GNF equiv,0.35,15
+Ghana,"break even month, subsidy only, churn central",outright,cap 300000 GNF equiv,0.5,10
+Ghana,first month cash outlay GHS,instalment led,cap 500000 GNF equiv,,966.67
+Ghana,subsidy to cap GHS,instalment led,cap 500000 GNF equiv,,330
+Ghana,subsidy to cap USD,instalment led,cap 500000 GNF equiv,,29.31
+Ghana,"break even month, subsidy only, churn central",instalment led,cap 500000 GNF equiv,0.25,3
+Ghana,"break even month, subsidy only, churn central",instalment led,cap 500000 GNF equiv,0.35,2
+Ghana,"break even month, subsidy only, churn central",instalment led,cap 500000 GNF equiv,0.5,2
+Ghana,first month cash outlay GHS,instalment led,cap 300000 GNF equiv,,966.67
+Ghana,subsidy to cap GHS,instalment led,cap 300000 GNF equiv,,585
+Ghana,subsidy to cap USD,instalment led,cap 300000 GNF equiv,,51.95
+Ghana,"break even month, subsidy only, churn central",instalment led,cap 300000 GNF equiv,0.25,5
+Ghana,"break even month, subsidy only, churn central",instalment led,cap 300000 GNF equiv,0.35,4
+Ghana,"break even month, subsidy only, churn central",instalment led,cap 300000 GNF equiv,0.5,3
