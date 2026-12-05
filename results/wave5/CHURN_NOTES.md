@@ -81,7 +81,17 @@ who joined during that year, while the simulation's endpoints are end
 of year counts whose increases arrive through the year. The variant's
 figures are recorded here so Wave 5 can see the model's soft edge: the
 year 3 rental count under the Kenyan central rate is 15,800 on the
-model convention and 14,078 on the harshest convention.
+model convention and 14,078 on the harshest convention, with a middle
+convention (the year's additions given half a year of churn exposure)
+at 14,939. The convention band is therefore roughly 14,100 to 15,800,
+and the paper prints the model convention figure with the rerun named,
+not the band, because the ordering and the gate conclusions are the
+same at every point in the band. The recovery arithmetic was also
+recomputed by an independent monthly brute force summation: at the
+Kenyan central hazard, expected 24 month contribution is 2,572,043
+francs at a 22.5 percent margin (fails), 2,857,825 at 25.0 percent
+(fails by about 2,175 francs) and 2,860,112 at 25.02 percent (passes),
+confirming the break even line in the table above.
 
 ## Rental recovery with early exit inside the window
 
