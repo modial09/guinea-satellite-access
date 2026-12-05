@@ -1,0 +1,18 @@
+country,role,households_start,after_electricity,after_kit_affordability,after_monthly_affordability,after_payment_access,after_seller_access,after_capacity_availability,after_installation_confidence_final_pool,able_pool,actual_subscribers,subscribers_date,conversion_pct,status_note,pool_note
+Nigeria,measured,45576589.0,27892872.0,13500559.0,13500559.0,8540636.0,5124382.0,4027764.0,2819435.0,2819435.0,98642.0,2026-06-30,3.5,computed,
+Kenya,measured,14189488.0,10812390.0,2726108.0,2726108.0,2456766.0,1474060.0,1146818.0,802773.0,802773.0,27616.0,2026-06-30,3.44,computed,
+Ghana,measured,8606854.0,7909699.0,2015836.0,1887182.0,1533204.0,919922.0,433283.0,303298.0,303298.0,22706.0,2025-12-31,7.49,computed,
+Rwanda,measured,3245226.0,2073699.0,245396.0,245396.0,122747.0,73648.0,73648.0,51554.0,51554.0,3969.0,2026-06-30,7.7,computed,
+Benin,measured,3013068.0,1777710.0,249031.0,249031.0,129106.0,77463.0,77463.0,54224.0,54224.0,3063.0,2026-09-30,5.65,computed,
+Zimbabwe,annex_category_count,4265224.0,2644439.0,983977.0,983977.0,487281.0,292369.0,248513.0,173959.0,173959.0,86488.0,2026-03-31,49.72,computed,
+Botswana,annex_secondary_count,,,,,,,,,,,,,"inputs incomplete; named in the build report, never filled by invention",
+Cabo Verde,annex_derived_count,,,,,,,,,,,,,"inputs incomplete; named in the build report, never filled by invention",
+Guinea,entry_case,2459131.0,1323012.0,726622.0,662462.0,238804.0,143283.0,121790.0,85253.0,85253.0,,,,computed,"GDP funnel pool, for cross country comparison on one method. The Guinea survey build (EHCVM) pool is 240,716 households national and 288,708 by area; the simulator uses the survey build, and the two builds are never mixed inside one figure."
+Senegal,launched_no_count,2280960.0,1890916.0,1312891.0,1253522.0,958454.0,575073.0,488812.0,342168.0,342168.0,,,,computed,
+Mozambique,launched_no_count,,,,,,,,,,,,,"inputs incomplete; named in the build report, never filled by invention",
+Malawi,launched_no_count,,,,,,,,,,,,,"inputs incomplete; named in the build report, never filled by invention",
+Zambia,launched_no_count,,,,,,,,,,,,,"inputs incomplete; named in the build report, never filled by invention",
+Sierra Leone,launched_no_count,,,,,,,,,,,,,"inputs incomplete; named in the build report, never filled by invention",
+Guinea-Bissau,launched_no_count,,,,,,,,,,,,,"inputs incomplete; named in the build report, never filled by invention",
+South Africa,not_launched,,,,,,,,,,,,,"inputs incomplete; named in the build report, never filled by invention",
+Namibia,not_launched,,,,,,,,,,,,,"inputs incomplete; named in the build report, never filled by invention",

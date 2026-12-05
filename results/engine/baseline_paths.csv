@@ -1,0 +1,18 @@
+country,role,baseline_year_1,baseline_year_2,baseline_year_3,growth_used
+Nigeria,measured,123302.0,154128.0,192660.0,capped observed CAGR
+Kenya,measured,34520.0,43150.0,53938.0,capped observed CAGR
+Ghana,measured,28382.0,35478.0,44348.0,capped observed CAGR
+Rwanda,measured,4211.0,4468.0,4741.0,capped observed CAGR
+Benin,measured,3829.0,4786.0,5982.0,capped observed CAGR
+Zimbabwe,annex_category_count,108110.0,135138.0,168922.0,capped observed CAGR
+Botswana,annex_secondary_count,31890.0,39862.0,49828.0,capped observed CAGR
+Cabo Verde,annex_derived_count,5440.0,6800.0,8500.0,capped observed CAGR
+Guinea,entry_case,,,,
+Senegal,launched_no_count,,,,
+Mozambique,launched_no_count,,,,
+Malawi,launched_no_count,,,,
+Zambia,launched_no_count,,,,
+Sierra Leone,launched_no_count,,,,
+Guinea-Bissau,launched_no_count,,,,
+South Africa,not_launched,,,,
+Namibia,not_launched,,,,
