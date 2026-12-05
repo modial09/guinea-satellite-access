@@ -7,10 +7,10 @@ year capped at 50 percent, exposure per subscriber by shape).
 
 ## The cap tests in full
 
-- instalment, cap 500,000 GNF: subsidy 2,325,000 GNF (262.99 USD) per family; year 3 subscribers 11,548 (gain +3,464 over the outright baseline); break even at margin 0.25: 25, 0.35: 17, 0.50: 12.
-- instalment, cap 300,000 GNF: subsidy 2,525,000 GNF (285.61 USD) per family; year 3 subscribers 11,548 (gain +3,464 over the outright baseline); break even at margin 0.25: 27, 0.35: 19, 0.50: 13.
-- rental, cap 500,000 GNF: subsidy 2,270,831 GNF (256.86 USD) per family; year 3 subscribers 17,322 (gain +9,238 over the outright baseline); break even at margin 0.25: never within 36 months, 0.35: 32, 0.50: 22.
-- rental, cap 300,000 GNF: subsidy 2,470,831 GNF (279.48 USD) per family; year 3 subscribers 17,322 (gain +9,238 over the outright baseline); break even at margin 0.25: never within 36 months, 0.35: 34, 0.50: 23.
+- instalment, cap 500,000 GNF: subsidy 2,325,000 GNF (262.99 USD) per family; year 3 subscribers 11,548 (gain +3,464 over the outright baseline); break even at margin 0.25: 26, 0.35: 19, 0.50: 13.
+- instalment, cap 300,000 GNF: subsidy 2,525,000 GNF (285.61 USD) per family; year 3 subscribers 11,548 (gain +3,464 over the outright baseline); break even at margin 0.25: 29, 0.35: 20, 0.50: 14.
+- rental, cap 500,000 GNF: subsidy 2,270,831 GNF (256.86 USD) per family; year 3 subscribers 17,322 (gain +9,238 over the outright baseline); break even at margin 0.25: 20, 0.35: 15, 0.50: 10.
+- rental, cap 300,000 GNF: subsidy 2,470,831 GNF (279.48 USD) per family; year 3 subscribers 17,322 (gain +9,238 over the outright baseline); break even at margin 0.25: 22, 0.35: 16, 0.50: 11.
 
 Reading rule: the cap does not create the subscribers. The financing
 shape creates them; the cap sets how much subsidy each family needs

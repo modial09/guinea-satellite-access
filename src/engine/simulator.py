@@ -84,24 +84,26 @@ EXPOSURE = {"rental": KIT_PLACED_COST, "instalment": INSTALMENT_LOSS, "outright"
 
 
 def months_to_recover(amount: float, monthly_charge: float, margin: float,
-                      hazard: float = HAZARD) -> int | None:
-    """Survival weighted months to recover an amount, or None."""
-    contrib = monthly_charge * margin
+                      hazard: float = HAZARD, start_month: int = 2,
+                      collection: float = 1.0) -> int | None:
+    """Survival weighted months to recover an amount, or None.
+
+    The recovery stream starts in month 2: the amount recovered in the
+    cap tests is the first month shortfall (the subsidy), so the first
+    month charge cannot also repay it. This convention was set by the
+    checker attack on the first cap test (5 December 2026). The
+    collection factor, where used, is the pay as you go collection
+    benchmark of 71.5 percent of billed value from
+    results/wave5/rental_recovery_churn.csv.
+    """
     if amount <= 0:
         return 0
-    if hazard == 0:
-        need = amount / contrib
-        return math.ceil(need) if need <= HORIZON else None
-    ratio = amount * hazard / contrib
-    if ratio >= 1.0:
-        return None
-    month = math.ceil(math.log(1.0 - ratio) / math.log(1.0 - hazard))
+    contrib = monthly_charge * margin * collection
     cum = 0.0
-    for m in range(1, HORIZON + 1):
+    for m in range(start_month, HORIZON + 1):
         cum += contrib * (1.0 - hazard) ** (m - 1)
         if cum >= amount:
-            assert m == month, (m, month)
-            return month
+            return m
     return None
 
 
@@ -180,7 +182,13 @@ def cap_tests(sim: pd.DataFrame, inputs: pd.DataFrame) -> pd.DataFrame:
             pool_cap = run_country("Guinea", inputs, kit_usd=kit_eff_usd)[F.STAGES[-1]]
             ratio = pool_cap / pool_full
             subs_cap = y3 * ratio
-            recover = subsidy + (KIT_PLACED_COST if shape == "rental" else 0)
+            # Recovery is the subsidy only. The first version of this
+            # test added the rental figure of 2,860,000 GNF on top; a
+            # checker attack withdrew that line, because 2,860,000 GNF
+            # is the rental shape's own net operator subsidy at
+            # original terms, not a cost to stack a shortfall on, and
+            # the instalment shape's at risk figure is 520,866 GNF,
+            # printed here as its own line and never summed.
             row = {"shape": shape, "cap_gnf": cap,
                    "full_first_month_gnf": round(full_first_month),
                    "subsidy_per_family_gnf": round(subsidy),
@@ -191,10 +199,19 @@ def cap_tests(sim: pd.DataFrame, inputs: pd.DataFrame) -> pd.DataFrame:
                    "subscribers_year_3_at_cap": round(subs_cap),
                    "gain_over_outright_baseline_year_3": round(subs_cap - baseline_y3),
                    "gain_over_same_shape_no_cap_year_3": round(subs_cap - y3),
-                   "amount_to_recover_gnf": round(recover)}
+                   "amount_to_recover_gnf": round(subsidy),
+                   "separate_risk_line_gnf": (INSTALMENT_LOSS if shape == "instalment"
+                                              else KIT_PLACED_COST),
+                   "separate_risk_line_meaning": ("expected instalment loss per subscriber, "
+                                                  "not summed with the subsidy" if shape == "instalment"
+                                                  else "rental net operator subsidy at original terms, "
+                                                  "recovered under the Wave 5 rental test, not summed here")}
             for margin in MARGINS:
-                be = months_to_recover(recover, monthly, margin)
+                be = months_to_recover(subsidy, monthly, margin)
                 row[f"break_even_month_margin_{margin}"] = be if be is not None else "never within 36 months"
+            be_coll = months_to_recover(subsidy, monthly, 0.35, collection=0.715)
+            row["break_even_month_margin_0.35_collection_stress"] = (
+                be_coll if be_coll is not None else "never within 36 months")
             rows.append(row)
     return pd.DataFrame(rows)
 

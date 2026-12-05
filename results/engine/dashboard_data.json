@@ -1025,9 +1025,12 @@
    "gain_over_outright_baseline_year_3": 3464,
    "gain_over_same_shape_no_cap_year_3": 0,
    "amount_to_recover_gnf": 2325000,
-   "break_even_month_margin_0.25": 25,
-   "break_even_month_margin_0.35": 17,
-   "break_even_month_margin_0.5": 12
+   "separate_risk_line_gnf": 520866,
+   "separate_risk_line_meaning": "expected instalment loss per subscriber, not summed with the subsidy",
+   "break_even_month_margin_0.25": 26,
+   "break_even_month_margin_0.35": 19,
+   "break_even_month_margin_0.5": 13,
+   "break_even_month_margin_0.35_collection_stress": 26
   },
   {
    "shape": "instalment",
@@ -1042,9 +1045,12 @@
    "gain_over_outright_baseline_year_3": 3464,
    "gain_over_same_shape_no_cap_year_3": 0,
    "amount_to_recover_gnf": 2525000,
-   "break_even_month_margin_0.25": 27,
-   "break_even_month_margin_0.35": 19,
-   "break_even_month_margin_0.5": 13
+   "separate_risk_line_gnf": 520866,
+   "separate_risk_line_meaning": "expected instalment loss per subscriber, not summed with the subsidy",
+   "break_even_month_margin_0.25": 29,
+   "break_even_month_margin_0.35": 20,
+   "break_even_month_margin_0.5": 14,
+   "break_even_month_margin_0.35_collection_stress": 29
   },
   {
    "shape": "rental",
@@ -1058,10 +1064,13 @@
    "subscribers_year_3_at_cap": 17322,
    "gain_over_outright_baseline_year_3": 9238,
    "gain_over_same_shape_no_cap_year_3": 0,
-   "amount_to_recover_gnf": 5130831,
-   "break_even_month_margin_0.25": "never within 36 months",
-   "break_even_month_margin_0.35": 32,
-   "break_even_month_margin_0.5": 22
+   "amount_to_recover_gnf": 2270831,
+   "separate_risk_line_gnf": 2860000,
+   "separate_risk_line_meaning": "rental net operator subsidy at original terms, recovered under the Wave 5 rental test, not summed here",
+   "break_even_month_margin_0.25": 20,
+   "break_even_month_margin_0.35": 15,
+   "break_even_month_margin_0.5": 10,
+   "break_even_month_margin_0.35_collection_stress": 20
   },
   {
    "shape": "rental",
@@ -1075,10 +1084,13 @@
    "subscribers_year_3_at_cap": 17322,
    "gain_over_outright_baseline_year_3": 9238,
    "gain_over_same_shape_no_cap_year_3": 0,
-   "amount_to_recover_gnf": 5330831,
-   "break_even_month_margin_0.25": "never within 36 months",
-   "break_even_month_margin_0.35": 34,
-   "break_even_month_margin_0.5": 23
+   "amount_to_recover_gnf": 2470831,
+   "separate_risk_line_gnf": 2860000,
+   "separate_risk_line_meaning": "rental net operator subsidy at original terms, recovered under the Wave 5 rental test, not summed here",
+   "break_even_month_margin_0.25": 22,
+   "break_even_month_margin_0.35": 16,
+   "break_even_month_margin_0.5": 11,
+   "break_even_month_margin_0.35_collection_stress": 22
   }
  ],
  "guinea_prices": {
