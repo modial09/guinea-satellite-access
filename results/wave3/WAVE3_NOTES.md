@@ -11,6 +11,18 @@ central conversions printed in the body of this note (9.13 and
 7.76 and Benin 5.65 percent. See the correction section at the
 end of this note before quoting any number from it.
 
+SECOND SUPERSESSION, bridge loops into Wave 5, 5 December 2026:
+the Rwanda central of 7.76 percent in the Loops T correction is
+itself superseded. It was computed on 4,002 subscribers, the June
+2026 point the source file labels satellite subscriptions, not
+Starlink by name. RURA's own June 2026 count names 3,969 Starlink
+subscriptions, and on the pool of 51,554 that gives 7.70 percent.
+The correction now lives in the model input (an override in
+src/models/wave3.py), not only in the output file, and the
+regenerated unified_funnel_central.csv carries 3,969 and
+7.70 percent. The only quotable Rwanda central is 7.70 percent.
+Benin 5.65 percent is unchanged.
+
 ## 1. One funnel now, with the capacity filter honestly set
 
 The old tournament held the capacity filter at 1.0 (always open) in

@@ -10,6 +10,18 @@ is 7.76 percent (not 9.13) and Benin's is 5.65 percent (not
 6.65); the rerun tables are in sensitivity_attack.csv and
 sensitivity_biggest_mover.csv, and the correction section at the
 end of this note governs over the S1 text where they differ.
+
+SECOND SUPERSESSION, bridge loops into Wave 5, 5 December 2026:
+the Rwanda central of 7.76 percent and the monthly threshold
+swing of 7.76 to 32.03 in the Loops T correction are superseded.
+Both were computed on 4,002 subscribers, the June 2026 point the
+source file labels satellite subscriptions, not Starlink by name.
+On RURA's Starlink named count of 3,969 (June 2026) the central
+is 7.70 percent and the monthly threshold swing is 7.70 to
+31.76. The correction now lives in the model input (an override
+in src/models/wave3.py), and sensitivity_attack.csv and
+sensitivity_biggest_mover.csv have been regenerated from it.
+The only quotable Rwanda central is 7.70 percent.
 Every number is dated 5 December 2026 and carries its basis. Terms:
 a conversion is actual subscribers divided by the funnel's final
 pool of households that clear every filter. A burden threshold is

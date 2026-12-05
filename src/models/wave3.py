@@ -92,6 +92,18 @@ def row_for(country):
 def latest_subs(country):
     if country == "Benin":
         return 3063.0
+    if country == "Rwanda":
+        # Ruling, bridge loops into Wave 5, 5 December 2026. The panel
+        # carries 4,002 for Rwanda at June 2026, but that point is labelled
+        # in data/inventory/subscribers.csv as satellite subscriptions, not
+        # Starlink by name. RURA's own June 2026 count names 3,969 Starlink
+        # subscriptions (Wave 1 Loop B). The programme cites the Starlink
+        # named count, so the funnel uses 3,969: conversion 7.70 percent on
+        # the pool of 51,554, not the 7.76 percent the 4,002 category point
+        # produces. An earlier repair edited the output CSV only; this
+        # override puts the correction in the model input so a rerun
+        # reproduces 7.70.
+        return 3969.0
     return float(panel.loc[country, "subscribers_latest"])
 
 
