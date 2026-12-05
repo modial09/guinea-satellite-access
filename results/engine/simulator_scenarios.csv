@@ -1,0 +1,10 @@
+shape,monthly_price_gnf,power_bundle,distribution_bn_per_year,margin,subscribers_year_1,subscribers_year_2,subscribers_year_3,cash_in_36m_gnf_bn,exposure_36m_gnf_bn,contribution_36m_gnf_bn,break_even_month
+rental,530831,False,0.0,0.35,4331,10105,17322,185.93,49.54,51.49,35
+rental,530831,True,0.0,0.35,4331,10105,17322,185.93,57.34,51.49,never within 36 months
+rental,398123,False,0.0,0.35,4331,10105,17322,149.15,49.54,38.62,never within 36 months
+instalment,425000,False,0.0,0.35,2887,7218,11548,108.7,6.01,28.34,8
+instalment,425000,True,0.0,0.35,2887,7218,11548,108.7,11.21,28.34,14
+instalment,318750,False,0.0,0.35,2887,7218,11548,88.45,6.01,21.26,10
+outright,442000,False,0.0,0.35,2310,5197,8084,90.32,0.0,21.44,"not applicable, no operator exposure in this shape"
+outright,442000,True,0.0,0.35,2310,5197,8084,90.32,3.64,21.44,6
+outright,331500,False,0.0,0.35,2310,5197,8084,75.0,0.0,16.08,"not applicable, no operator exposure in this shape"
