@@ -2,44 +2,153 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Starlink Africa Decision Engine: Guinea dashboard</title>
+<title>Starlink Africa Decision Engine</title>
 <style>
-  body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 960px; padding: 0 1rem; color: #1a1a2e; }
-  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+  body { font-family: Arial, sans-serif; margin: 0 auto; max-width: 1100px; padding: 1rem 1rem 3rem; color: #1a1a2e; }
+  h1 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+  h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+  h3 { font-size: 1.02rem; margin: 1rem 0 0.4rem; }
+  nav { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+  nav button { font-size: 1rem; padding: 0.5rem 0.9rem; border: 1px solid #2251a5; background: #fff; color: #2251a5; border-radius: 6px; cursor: pointer; }
+  nav button.active { background: #2251a5; color: #fff; }
+  .view { display: none; } .view.active { display: block; }
   .card { border: 1px solid #c9c9d4; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  .mapgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.8rem; }
+  .market { border: 1px solid #c9c9d4; border-radius: 8px; padding: 0.8rem; }
+  .market h3 { margin-top: 0; }
+  .stage { display: inline-block; font-size: 0.82rem; padding: 0.15rem 0.5rem; border-radius: 10px; background: #eef2fb; color: #2251a5; }
+  .stage.entry { background: #fdf3e0; color: #7a4d00; }
+  .stage.notyet { background: #f3f3f6; color: #555; }
   label { display: block; margin: 0.6rem 0 0.2rem; font-weight: bold; }
   select { font-size: 1rem; padding: 0.3rem; width: 100%; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
   table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
   th, td { border: 1px solid #c9c9d4; padding: 0.4rem 0.6rem; text-align: right; }
   th:first-child, td:first-child { text-align: left; }
-  .big { font-size: 1.3rem; font-weight: bold; }
+  th.sortable { cursor: pointer; background: #f3f5fa; }
+  th.sortable:hover { background: #e6ebf7; }
+  .big { font-size: 1.25rem; font-weight: bold; }
   .note { color: #444; font-size: 0.92rem; }
+  .missing { color: #777; font-style: italic; }
+  .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.8rem 0; }
+  .tabs button { font-size: 0.95rem; padding: 0.4rem 0.8rem; border: 1px solid #888; background: #fff; border-radius: 6px; cursor: pointer; }
+  .tabs button.active { background: #1a1a2e; color: #fff; }
+  .case { display: none; } .case.active { display: block; }
 </style>
 </head>
 <body>
-<h1>Starlink Africa Decision Engine: Guinea dashboard</h1>
-<p>This page reads the engine's own computed results. The Python simulator
-(src/engine/simulator.py) is the source of record; this page only displays it.
-Every number is a model output on stated assumptions, not a measurement.</p>
+<h1>Starlink Africa Decision Engine</h1>
+<p>One question runs through this page: where should satellite internet
+entry go next, and which offer makes it pay? Every number here is read
+live from the programme engine when the page loads. Nothing is typed
+into the page by hand. Every number is a model output on stated
+assumptions, not a measurement.</p>
+<p class="note" id="provenance"></p>
 
 <h2>Words used on this page</h2>
-<p><strong>Shape</strong> means how the household pays for the kit: outright
-(pays in full), instalments (pays over months), or rental (never buys the kit
-and pays rent on top of the service price). <strong>Margin after support
-cost</strong> means what is left from each month's price after the direct cost
-of serving and supporting the customer. <strong>Exposure</strong> means money
-the operator puts at risk per subscriber and must recover. <strong>Break even
-month</strong> means the first month in which total contribution covers total
-exposure plus distribution spend. <strong>Subsidy per family</strong> means
-the money the operator must add so a family's first month costs no more than
-the cap. GNF means Guinean francs.</p>
+<p><strong>Stage of entry</strong> means where a market stands today:
+already selling, or not yet selling. <strong>Able pool</strong> means
+the households left after the engine filters for electricity, being
+able to pay for the kit, being able to pay each month, having a way to
+pay, a seller being reachable, spare network capacity and confidence
+to install. <strong>Conversion</strong> means real subscribers divided
+by the able pool, as a percent. <strong>Do nothing baseline</strong>
+means what happens with no new entry move: for markets already
+selling, the latest subscriber count carried forward three years at
+the market's own growth rate, capped at 25 percent a year; for Guinea,
+which has no legal service yet, it is zero. <strong>Shape</strong>
+means how the household pays for the kit: outright (pays in full),
+instalments (pays over months), or rental (never buys the kit and pays
+rent on top of the service price). <strong>First payment</strong>
+means everything a family pays in month one, kit, install and first
+month included. <strong>Margin after support cost</strong> means what
+is left from each month's price after the direct cost of serving and
+supporting the customer. <strong>Break even month</strong> means the
+first month in which total contribution covers total money put at
+risk plus distribution spend. <strong>Subsidy per family</strong>
+means the money the operator must add so a family's first month costs
+no more than a set cap. <strong>Distribution spend</strong> means
+money spent each year on sellers and reach. <strong>Power bundle</strong>
+means a battery kit sold with the dish so service survives power cuts.
+GNF means Guinean francs. GHS means Ghanaian cedis. USD means United
+States dollars.</p>
 
+<nav>
+  <button data-view="map" class="active">1. Market map</button>
+  <button data-view="compare">2. Compare markets and levers</button>
+  <button data-view="cases">3. Worked cases</button>
+  <button data-view="caps">4. First month cap tests</button>
+</nav>
+
+<section id="view-map" class="view active">
+<h2>Market map: every market in the engine, on one screen</h2>
+<p>Each card is one row of the engine inputs file, joined to the
+country engine output for the same market. Markets are grouped by
+stage of entry. A card that says the engine could not compute the
+pool means the inputs for that market are incomplete in the file;
+the gap is shown, never filled.</p>
+<div id="mapgroups"></div>
+</section>
+
+<section id="view-compare" class="view">
+<h2>Compare: which market, which lever, which break even</h2>
+<p>This is the core of the product. The first table puts every market
+on the same lines so a reader can rank markets. Click any column
+heading to sort by it; click again to reverse the order. The second
+table does the same job inside Guinea, across the offer levers the
+simulator computed: shape, monthly price, power bundle and
+distribution spend, with the break even month for each.</p>
+<h3>Markets side by side</h3>
+<table id="compare-markets"><thead><tr>
+<th class="sortable" data-key="country">Market</th>
+<th class="sortable" data-key="stage">Stage</th>
+<th class="sortable" data-key="able_pool">Able pool (households)</th>
+<th class="sortable" data-key="actual">Subscribers now</th>
+<th class="sortable" data-key="conversion">Conversion (percent)</th>
+<th class="sortable" data-key="kit">Kit price (USD)</th>
+<th class="sortable" data-key="monthly">Monthly price (USD)</th>
+<th class="sortable" data-key="base3">Do nothing, year 3 subscribers</th>
+<th class="sortable" data-key="bestbe">Fastest computed break even (month)</th>
+</tr></thead><tbody></tbody></table>
+<p class="note">Fastest computed break even is filled only where a
+cap test was computed for that market (Guinea and Ghana). A blank
+cell with the words not computed means the engine has not run that
+test there yet.</p>
+<h3>Guinea levers side by side (simulator grid, margin 35 percent)</h3>
+<table id="compare-levers"><thead><tr>
+<th class="sortable" data-key="shape">Shape</th>
+<th class="sortable" data-key="price">Monthly price (GNF)</th>
+<th class="sortable" data-key="power">Power bundle</th>
+<th class="sortable" data-key="dist">Distribution spend (billion GNF a year)</th>
+<th class="sortable" data-key="y3">Subscribers, year 3</th>
+<th class="sortable" data-key="gain">Gain over outright baseline, year 3</th>
+<th class="sortable" data-key="be">Break even month</th>
+</tr></thead><tbody></tbody></table>
+</section>
+
+<section id="view-cases" class="view">
+<h2>Three worked cases, given equal weight</h2>
+<p>Guinea is the entry case this programme was built for. Ghana is a
+live market with its own cap test rows, so its subsidy and break even
+figures are computed, not borrowed. Kenya is the pattern market: the
+rental shape in the simulator follows the Kenya pattern, and the
+engine's churn figure (the rate at which customers leave) comes from
+the Kenya freeze analogue, so Kenya is shown with its real market
+numbers even though no cap test has been computed for it. Nigeria is
+in the map and the comparison with a larger pool, but it carries no
+cap test and no pattern role, so it is not a worked case.</p>
+<div class="tabs">
+  <button data-case="guinea" class="active">Guinea (entry case)</button>
+  <button data-case="ghana">Ghana (live market)</button>
+  <button data-case="kenya">Kenya (pattern market)</button>
+</div>
+
+<div class="case active" id="case-guinea">
 <div class="card">
-<h2>Levers</h2>
+<h3>Guinea: move the levers</h3>
 <div class="grid">
 <div>
-<label for="shape">Shape</label>
+<label for="shape">Shape (how the household pays for the kit)</label>
 <select id="shape">
   <option value="rental">Rental</option>
   <option value="instalment">Instalments</option>
@@ -47,8 +156,8 @@ the cap. GNF means Guinean francs.</p>
 </select>
 <label for="mult">Monthly price</label>
 <select id="mult">
-  <option value="530831">Full price</option>
-  <option value="398123">25 percent cut</option>
+  <option value="full">Full price</option>
+  <option value="cut">25 percent cut</option>
 </select>
 </div>
 <div>
@@ -70,73 +179,332 @@ the cap. GNF means Guinean francs.</p>
 </select>
 </div>
 </div>
-<p class="note">The monthly price options follow the selected shape's own
-price in the data. Where a cut price is not in the computed grid for a shape,
-the closest computed row is shown and the price printed is the one used.</p>
+<p class="note">The monthly price options follow the selected shape's
+own price in the data. Where a cut price is not in the computed grid
+for a shape, the closest computed row is shown and the price printed
+is the one used. Guinea prices on file: the first payment outright is
+printed in the cap test view; the Lite month and the exchange rate are
+shown under the cap tests.</p>
 </div>
-
 <div class="card">
-<h2>Result</h2>
-<p>Subscribers, end of year 1: <span class="big" id="y1"></span></p>
-<p>Subscribers, end of year 2: <span class="big" id="y2"></span></p>
-<p>Subscribers, end of year 3: <span class="big" id="y3"></span></p>
+<h3>Guinea: what the levers produce</h3>
+<p>Subscribers, end of year 1: <span class="big" id="y1"></span>
+<span class="note" id="g1"></span></p>
+<p>Subscribers, end of year 2: <span class="big" id="y2"></span>
+<span class="note" id="g2"></span></p>
+<p>Subscribers, end of year 3: <span class="big" id="y3"></span>
+<span class="note" id="g3"></span></p>
+<p class="note">Gains are printed against the outright baseline (the
+outright shape at full price, no power bundle, no distribution spend,
+same margin), because Guinea's do nothing baseline is zero legal
+subscribers and a gain over zero would say nothing. The outright
+baseline is the least intervention legal path.</p>
 <p>Cash in over 36 months: <span class="big" id="cashin"></span> billion GNF</p>
-<p>Exposure over 36 months: <span class="big" id="expo"></span> billion GNF</p>
+<p>Money put at risk over 36 months: <span class="big" id="expo"></span> billion GNF</p>
 <p>Contribution over 36 months: <span class="big" id="contrib"></span> billion GNF</p>
 <p>Break even month: <span class="big" id="be"></span></p>
+<p>Subsidy per family at the named caps: see the cap test view, tab 4.</p>
 <p class="note" id="usedprice"></p>
 </div>
-
 <div class="card">
-<h2>The first month cap tests</h2>
-<p>The user's named test: a Guinea family pays no more than 500,000 GNF, or
-300,000 GNF, in the first month, everything included. Full method and the
-disagreement between the programme's two Guinea builds are in
+<h3>Guinea: the market behind the levers</h3>
+<div id="guinea-market"></div>
+</div>
+</div>
+
+<div class="case" id="case-ghana">
+<div class="card">
+<h3>Ghana: levers on file</h3>
+<div id="ghana-levers"></div>
+<p class="note">Rental terms, a power bundle and distribution spend
+have not been computed for Ghana. Those slots are left empty on
+purpose; the page does not borrow Guinea settings and call them
+Ghana's.</p>
+</div>
+<div class="card">
+<h3>Ghana: outputs</h3>
+<div id="ghana-outputs"></div>
+</div>
+</div>
+
+<div class="case" id="case-kenya">
+<div class="card">
+<h3>Kenya: levers on file</h3>
+<div id="kenya-levers"></div>
+<p class="note">Kenya's role in this engine is the pattern: the
+simulator's rental shape follows the Kenya pattern and the churn
+figure used across the engine comes from Kenya. No cap test and no
+lever grid have been computed for Kenya itself, so subsidy per family
+and break even month for Kenya are shown as not computed.</p>
+</div>
+<div class="card">
+<h3>Kenya: outputs</h3>
+<div id="kenya-outputs"></div>
+</div>
+</div>
+</section>
+
+<section id="view-caps" class="view">
+<h2>The first month cap tests, as named scenarios</h2>
+<p>The named test: a Guinea family pays no more than a set cap in the
+first month, everything included. Full method and the disagreement
+between the programme's two Guinea builds are in
 results/engine/SIMULATOR.md.</p>
-<table id="caps"><thead><tr>
-<th>Shape</th><th>Cap (GNF)</th><th>Subsidy per family (GNF)</th>
-<th>Subscribers, year 3</th><th>Gain over outright baseline</th>
-<th>Break even at 25%</th><th>Break even at 35%</th><th>Break even at 50%</th>
+<div class="card">
+<h3>Scenario: first month total cost capped at 500,000 GNF (Guinea)</h3>
+<table class="captable" data-cap="500000"><thead><tr>
+<th>Shape</th><th>Full first month (GNF)</th><th>Subsidy per family (GNF)</th>
+<th>Subsidy per family (USD)</th><th>Subscribers, year 3</th>
+<th>Gain over outright baseline</th><th>Break even at 25 percent margin</th>
+<th>Break even at 35 percent margin</th><th>Break even at 50 percent margin</th>
 </tr></thead><tbody></tbody></table>
 </div>
+<div class="card">
+<h3>Scenario: first month total cost capped at 300,000 GNF (Guinea)</h3>
+<table class="captable" data-cap="300000"><thead><tr>
+<th>Shape</th><th>Full first month (GNF)</th><th>Subsidy per family (GNF)</th>
+<th>Subsidy per family (USD)</th><th>Subscribers, year 3</th>
+<th>Gain over outright baseline</th><th>Break even at 25 percent margin</th>
+<th>Break even at 35 percent margin</th><th>Break even at 50 percent margin</th>
+</tr></thead><tbody></tbody></table>
+</div>
+<p class="note" id="guinea-prices"></p>
+<div class="card">
+<h3>The same caps applied to Ghana (contrast rows)</h3>
+<p>Ghana's caps in this file are the dollar value of the Guinea caps,
+so these rows are a contrast, not a Guinea result. Amounts are in
+GHS unless the row says USD.</p>
+<table id="ghana-caps"><thead><tr>
+<th>Shape</th><th>Cap</th><th>Measure</th><th>Margin</th><th>Value</th>
+</tr></thead><tbody></tbody></table>
+</div>
+</section>
+
+<p class="note">Guinea and Guinea Bissau are two different countries.
+Guinea is the entry case above. Guinea Bissau appears only as its own
+market in the map and the comparison, with its own row from the
+inputs file, and nothing about Guinea is concluded from it.</p>
 
 <script>
 let DATA = null;
-function fmt(n){ return n.toLocaleString('en-US'); }
+function fmt(n){ return (n === null || n === undefined) ? null : Number(n).toLocaleString('en-US', {maximumFractionDigits: 2}); }
+function cell(v){ return (v === null || v === undefined || v === '') ? '<span class="missing">not computed</span>' : v; }
+function byCountry(rows, name){ return rows.find(r => r.country === name) || {}; }
+function stageLabel(m){
+  if (m.country === 'Guinea') return ['Entry case, not launched yet', 'entry'];
+  if (m.status === 'launched') return ['Launched' + (m.launch_date ? ', ' + m.launch_date : ''), ''];
+  if (m.status === 'launched_unverified_date') return ['Launched, launch date not verified', ''];
+  if (m.status === 'not_launched') return ['Not launched', 'notyet'];
+  return [m.status || 'unknown', ''];
+}
+function headline(m, out){
+  if (out.status_note && out.status_note !== 'computed')
+    return 'Engine pool not computed: inputs incomplete in the file.';
+  let bits = [];
+  if (out.able_pool !== null && out.able_pool !== undefined) bits.push('Able pool ' + fmt(out.able_pool) + ' households');
+  if (out.actual_subscribers) bits.push(fmt(out.actual_subscribers) + ' subscribers' + (out.subscribers_date ? ' at ' + out.subscribers_date : ''));
+  if (out.conversion_pct !== null && out.conversion_pct !== undefined) bits.push('conversion ' + out.conversion_pct + ' percent');
+  if (m.country === 'Guinea') bits.push('no legal subscribers yet, so the do nothing baseline is zero');
+  return bits.join('. ') + '.';
+}
+function renderMap(){
+  const groups = [['Already selling', []], ['Entry case', []], ['Not launched', []]];
+  DATA.markets.forEach(m => {
+    const out = byCountry(DATA.engine_outputs, m.country);
+    const card = '<div class="market"><h3>' + m.country + '</h3>' +
+      '<span class="stage ' + stageLabel(m)[1] + '">' + stageLabel(m)[0] + '</span>' +
+      '<p>' + headline(m, out) + '</p>' +
+      '<p class="note">Households: ' + cell(fmt(m.households)) + '<br>' +
+      'Kit price: ' + (m.kit_usd ? fmt(m.kit_usd) + ' USD' : cell(null)) + '<br>' +
+      'Monthly price: ' + (m.monthly_usd ? fmt(m.monthly_usd) + ' USD' : cell(null)) + '</p></div>';
+    if (m.country === 'Guinea') groups[1][1].push(card);
+    else if (m.status === 'not_launched') groups[2][1].push(card);
+    else groups[0][1].push(card);
+  });
+  document.getElementById('mapgroups').innerHTML = groups.map(g =>
+    '<h3>' + g[0] + ' (' + g[1].length + ')</h3><div class="mapgrid">' + g[1].join('') + '</div>').join('');
+}
+function bestBreakEven(country){
+  let best = null;
+  DATA.first_month_cap_rows.forEach(r => {
+    if (r.market !== country) return;
+    if (!String(r.measure).startsWith('break even month')) return;
+    const v = parseInt(r.value, 10);
+    if (!isNaN(v) && (best === null || v < best)) best = v;
+  });
+  DATA.cap_tests.forEach(r => {
+    if (country !== 'Guinea') return;
+    [0.25, 0.35, 0.5].forEach(mg => {
+      const v = r['break_even_month_margin_' + mg];
+      if (typeof v === 'number' && (best === null || v < best)) best = v;
+    });
+  });
+  return best;
+}
+let compareRows = [], leverRows = [];
+function renderCompare(){
+  compareRows = DATA.markets.map(m => {
+    const out = byCountry(DATA.engine_outputs, m.country);
+    const base = byCountry(DATA.baseline_paths, m.country);
+    return { country: m.country, stage: stageLabel(m)[0],
+      able_pool: out.able_pool, actual: out.actual_subscribers,
+      conversion: out.conversion_pct, kit: m.kit_usd, monthly: m.monthly_usd,
+      base3: base.baseline_year_3, bestbe: bestBreakEven(m.country) };
+  });
+  drawCompare();
+  const baseRow = DATA.scenarios.find(r => r.shape === 'outright' && !r.power_bundle &&
+    r.distribution_bn_per_year === 0 && r.margin === 0.35 &&
+    r.monthly_price_gnf === Math.max.apply(null, DATA.scenarios.filter(s => s.shape === 'outright').map(s => s.monthly_price_gnf)));
+  leverRows = DATA.scenarios.filter(r => r.margin === 0.35).map(r => ({
+    shape: r.shape, price: r.monthly_price_gnf, power: r.power_bundle ? 'On' : 'Off',
+    dist: r.distribution_bn_per_year, y3: r.subscribers_year_3,
+    gain: baseRow ? r.subscribers_year_3 - baseRow.subscribers_year_3 : null,
+    be: (typeof r.break_even_month === 'number') ? r.break_even_month : 9999,
+    beLabel: r.break_even_month }));
+  drawLevers();
+}
+function sortBy(rows, key, dir){
+  rows.sort((a, b) => {
+    const x = a[key], y = b[key];
+    if (x === null || x === undefined) return 1;
+    if (y === null || y === undefined) return -1;
+    return (typeof x === 'number' && typeof y === 'number') ? dir * (x - y) : dir * String(x).localeCompare(String(y));
+  });
+}
+function drawCompare(){
+  document.querySelector('#compare-markets tbody').innerHTML = compareRows.map(r =>
+    '<tr><td>' + r.country + '</td><td style="text-align:left">' + r.stage + '</td><td>' + cell(fmt(r.able_pool)) +
+    '</td><td>' + cell(fmt(r.actual)) + '</td><td>' + cell(r.conversion) + '</td><td>' + cell(fmt(r.kit)) +
+    '</td><td>' + cell(fmt(r.monthly)) + '</td><td>' + cell(fmt(r.base3)) + '</td><td>' +
+    (r.bestbe === null ? cell(null) : r.bestbe) + '</td></tr>').join('');
+}
+function drawLevers(){
+  document.querySelector('#compare-levers tbody').innerHTML = leverRows.map(r =>
+    '<tr><td>' + r.shape + '</td><td>' + fmt(r.price) + '</td><td>' + r.power + '</td><td>' + r.dist +
+    '</td><td>' + fmt(r.y3) + '</td><td>' + fmt(r.gain) + '</td><td>' + r.beLabel + '</td></tr>').join('');
+}
+function wireSort(tableId, rows, draw){
+  let dir = 1, last = null;
+  document.querySelectorAll('#' + tableId + ' th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.key;
+      dir = (key === last) ? -dir : 1; last = key;
+      sortBy(rows, key, dir); draw();
+    });
+  });
+}
+function baselineRow(shape, margin){
+  const rows = DATA.scenarios.filter(r => r.shape === shape && !r.power_bundle &&
+    r.distribution_bn_per_year === 0 && r.margin === margin);
+  rows.sort((a, b) => b.monthly_price_gnf - a.monthly_price_gnf);
+  return rows[0];
+}
 function pick(){
   const shape = document.getElementById('shape').value;
   const power = document.getElementById('power').value === 'true';
   const margin = parseFloat(document.getElementById('margin').value);
   const dist = parseFloat(document.getElementById('dist').value);
   const rows = DATA.scenarios.filter(r => r.shape === shape && r.power_bundle === power && r.margin === margin && r.distribution_bn_per_year === dist);
-  const wantCut = document.getElementById('mult').selectedIndex === 1;
-  rows.sort((a,b) => a.monthly_price_gnf - b.monthly_price_gnf);
-  const row = wantCut ? rows[0] : rows[rows.length-1];
+  rows.sort((a, b) => a.monthly_price_gnf - b.monthly_price_gnf);
+  const row = document.getElementById('mult').value === 'cut' ? rows[0] : rows[rows.length - 1];
+  const base = baselineRow('outright', margin);
   document.getElementById('y1').textContent = fmt(row.subscribers_year_1);
   document.getElementById('y2').textContent = fmt(row.subscribers_year_2);
   document.getElementById('y3').textContent = fmt(row.subscribers_year_3);
+  if (base) {
+    document.getElementById('g1').textContent = '(gain over outright baseline: ' + fmt(row.subscribers_year_1 - base.subscribers_year_1) + ')';
+    document.getElementById('g2').textContent = '(gain over outright baseline: ' + fmt(row.subscribers_year_2 - base.subscribers_year_2) + ')';
+    document.getElementById('g3').textContent = '(gain over outright baseline: ' + fmt(row.subscribers_year_3 - base.subscribers_year_3) + ')';
+  }
   document.getElementById('cashin').textContent = row.cash_in_36m_gnf_bn;
   document.getElementById('expo').textContent = row.exposure_36m_gnf_bn;
   document.getElementById('contrib').textContent = row.contribution_36m_gnf_bn;
   document.getElementById('be').textContent = row.break_even_month;
   document.getElementById('usedprice').textContent = 'Monthly price used: ' + fmt(row.monthly_price_gnf) + ' GNF.';
 }
-function renderCaps(){
-  const tb = document.querySelector('#caps tbody');
-  DATA.cap_tests.forEach(r => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td>' + r.shape + '</td><td>' + fmt(r.cap_gnf) + '</td><td>' +
-      fmt(r.subsidy_per_family_gnf) + '</td><td>' + fmt(r.subscribers_year_3_at_cap) + '</td><td>' +
-      fmt(r.gain_over_outright_baseline_year_3) + '</td><td>' + r['break_even_month_margin_0.25'] +
-      '</td><td>' + r['break_even_month_margin_0.35'] + '</td><td>' + r['break_even_month_margin_0.5'] + '</td>';
-    tb.appendChild(tr);
-  });
+function marketBlock(country){
+  const m = byCountry(DATA.markets, country);
+  const out = byCountry(DATA.engine_outputs, country);
+  const base = byCountry(DATA.baseline_paths, country);
+  return '<p>Stage: ' + stageLabel(m)[0] + '. Households: ' + cell(fmt(m.households)) +
+    '. Able pool: ' + cell(fmt(out.able_pool)) + ' households. Subscribers now: ' +
+    cell(fmt(out.actual_subscribers)) + (out.subscribers_date ? ' (at ' + out.subscribers_date + ')' : '') +
+    '. Conversion: ' + (out.conversion_pct !== null && out.conversion_pct !== undefined ? out.conversion_pct + ' percent' : cell(null)) + '.</p>' +
+    (country === 'Guinea'
+      ? '<p>Do nothing baseline: zero subscribers in every year, because there is no legal service yet. The baseline file leaves the cells blank for that reason; the country engine states the baseline is zero.</p>'
+      : '<p>Do nothing baseline, subscribers at each year end: year 1 ' + cell(fmt(base.baseline_year_1)) +
+        ', year 2 ' + cell(fmt(base.baseline_year_2)) + ', year 3 ' + cell(fmt(base.baseline_year_3)) + '.</p>') +
+    (out.pool_note ? '<p class="note">' + out.pool_note + '</p>' : '');
 }
-fetch('data.json').then(r => r.json()).then(d => {
-  DATA = d; renderCaps(); pick();
+function leverBlock(country){
+  const m = byCountry(DATA.markets, country);
+  return '<p>Kit price (the kit part of the first payment): ' + (m.kit_usd ? fmt(m.kit_usd) + ' USD' : cell(null)) +
+    '. Monthly price: ' + (m.monthly_usd ? fmt(m.monthly_usd) + ' USD' : cell(null)) +
+    '.</p><p class="note">Price basis on file: ' + (m.price_basis || 'none') + '.</p>';
+}
+function capRowsFor(country){
+  return DATA.first_month_cap_rows.filter(r => r.market === country);
+}
+function renderCases(){
+  document.getElementById('guinea-market').innerHTML = marketBlock('Guinea');
+  document.getElementById('ghana-levers').innerHTML = leverBlock('Ghana') +
+    '<p>Shapes with computed first month figures for Ghana: outright and instalment led, in the table below.</p>';
+  const g = capRowsFor('Ghana');
+  const gOut = g.filter(r => !String(r.measure).startsWith('break even')).map(r =>
+    '<tr><td>' + r.shape + '</td><td>' + r.cap + '</td><td>' + r.measure + '</td><td>' + r.value + '</td></tr>').join('');
+  const gBe = g.filter(r => String(r.measure).startsWith('break even')).map(r =>
+    '<tr><td>' + r.shape + '</td><td>' + r.cap + '</td><td>' + r.margin + '</td><td>' + r.value + '</td></tr>').join('');
+  document.getElementById('ghana-outputs').innerHTML = marketBlock('Ghana') +
+    '<h4>Subsidy per family (from the Ghana cap rows)</h4>' +
+    '<table><thead><tr><th>Shape</th><th>Cap</th><th>Measure</th><th>Value</th></tr></thead><tbody>' + gOut + '</tbody></table>' +
+    '<h4>Break even month, subsidy only (from the Ghana cap rows)</h4>' +
+    '<table><thead><tr><th>Shape</th><th>Cap</th><th>Margin</th><th>Break even month</th></tr></thead><tbody>' + gBe + '</tbody></table>';
+  document.getElementById('kenya-levers').innerHTML = leverBlock('Kenya');
+  document.getElementById('kenya-outputs').innerHTML = marketBlock('Kenya') +
+    '<p>Subsidy per family: <span class="missing">not computed</span>. Break even month: <span class="missing">not computed</span>.</p>';
+  document.getElementById('ghana-caps').querySelector('tbody').innerHTML =
+    capRowsFor('Ghana').map(r => '<tr><td>' + r.shape + '</td><td>' + r.cap + '</td><td>' +
+      r.measure + '</td><td>' + (r.margin === null || r.margin === undefined ? '' : r.margin) + '</td><td>' + r.value + '</td></tr>').join('');
+}
+function renderCaps(){
+  document.querySelectorAll('.captable').forEach(table => {
+    const cap = parseInt(table.dataset.cap, 10);
+    table.querySelector('tbody').innerHTML = DATA.cap_tests.filter(r => r.cap_gnf === cap).map(r =>
+      '<tr><td>' + r.shape + '</td><td>' + fmt(r.full_first_month_gnf) + '</td><td>' + fmt(r.subsidy_per_family_gnf) +
+      '</td><td>' + r.subsidy_per_family_usd + '</td><td>' + fmt(r.subscribers_year_3_at_cap) + '</td><td>' +
+      fmt(r.gain_over_outright_baseline_year_3) + '</td><td>' + r['break_even_month_margin_0.25'] + '</td><td>' +
+      r['break_even_month_margin_0.35'] + '</td><td>' + r['break_even_month_margin_0.5'] + '</td></tr>').join('');
+  });
+  const p = DATA.guinea_prices || {};
+  document.getElementById('guinea-prices').textContent =
+    'Guinea prices on file: first payment outright ' + fmt(p.first_payment_outright_gnf) + ' GNF; Lite month ' +
+    fmt(p.lite_month_gnf) + ' GNF; exchange rate ' + p.rate_gnf_per_usd + ' GNF per USD (' + (p.rate_date || '') + ').';
+}
+function init(d){
+  DATA = d;
+  document.getElementById('provenance').textContent =
+    'Source of record: ' + (DATA.source || 'the engine') + ', data generated ' + (DATA.generated || 'on file') +
+    '. Served live from results/engine and data/engine files by dashboard/server.py.';
+  renderMap(); renderCompare(); renderCases(); renderCaps(); pick();
+  wireSort('compare-markets', compareRows, drawCompare);
+  wireSort('compare-levers', leverRows, drawLevers);
   ['shape','mult','power','margin','dist'].forEach(id =>
     document.getElementById(id).addEventListener('change', pick));
-});
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('view-' + b.dataset.view).classList.add('active');
+  }));
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.case').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('case-' + b.dataset.case).classList.add('active');
+  }));
+}
+if (window.__DASHBOARD_DATA__) { init(window.__DASHBOARD_DATA__); }
+else { fetch('data.json').then(r => r.json()).then(init); }
 </script>
 </body>
 </html>
