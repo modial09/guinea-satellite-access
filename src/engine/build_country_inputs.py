@@ -56,9 +56,33 @@ ROLES = {
     "Zambia": "launched_no_count",
     "Sierra Leone": "launched_no_count",
     "Guinea-Bissau": "launched_no_count",
-    "South Africa": "not_launched",
-    "Namibia": "not_launched",
+    "South Africa": "not_launched_credible",
+    "Namibia": "not_launched_credible",
+    "Liberia": "launched_no_count",
+    "Madagascar": "launched_no_count",
+    "Niger": "launched_no_count",
+    "Chad": "launched_no_count",
+    "South Sudan": "launched_no_count",
 }
+
+# Source class printed for every panel row, in the same style as the
+# price basis column. Measured means a regulator or citable source
+# publishes a subscriber count for that market.
+SOURCE_CLASS = {
+    "Nigeria": "regulator count: NCC Starlink named count",
+    "Kenya": "regulator count: Communications Authority of Kenya Starlink named count",
+    "Ghana": "regulator count: NCA count",
+    "Rwanda": "regulator count: RURA Starlink named count of 3,969 (June 2026), chosen over the satellite category count of 4,002",
+    "Benin": "regulator count: ARCEP Benin Starlink named count",
+    "Zimbabwe": "regulator category count: POTRAZ VSAT category, mostly Starlink but not Starlink only, annex only",
+    "Botswana": "secondary report of regulator data: BOCRA market statistics reported by MEA Tech Watch and SAMENA, annex only",
+    "Cabo Verde": "derived from regulator published share: ARME published the Starlink share and the total, the count is the product, annex only",
+    "Guinea": "entry case: no licence, no official price and no subscriber count as of December 2026; ARPT is the regulator route",
+    "South Africa": "credible entry process: licence blocked on the 30 percent local ownership rule; ICASA non compliance notice 14 October 2026; investment based workaround reported under discussion in 2026",
+    "Namibia": "credible entry process: licence applications published by CRAN in the Official Gazette of 28 November 2025 for public comment, then rejected in March 2026 on local ownership grounds in secondary reporting",
+}
+DEFAULT_SOURCE_CLASS = ("launched, no count: no published regulator or citable "
+                        "subscriber count found, repo search 4 Dec 2026")
 
 FLAGGED_PRICES = {  # kit USD, monthly USD, basis
     "Rwanda": (549000 / 1450.0, 60000 / 1450.0,
@@ -110,10 +134,10 @@ def main() -> None:
             "launch_date": r["launch_date"] if pd.notna(r["launch_date"]) else "",
             "households": round(float(households)) if pd.notna(households) else "",
             "household_size": hh_size if pd.notna(hh_size) else "",
-            "gdp_per_capita_usd": round(float(r["gdp_per_capita_usd_at_launch"]), 2),
-            "gdp_year": int(r["gdp_per_capita_usd_year"]),
+            "gdp_per_capita_usd": round(float(r["gdp_per_capita_usd_at_launch"]), 2) if pd.notna(r["gdp_per_capita_usd_at_launch"]) else "",
+            "gdp_year": int(r["gdp_per_capita_usd_year"]) if pd.notna(r["gdp_per_capita_usd_year"]) else "",
             "electricity_access_pct": r["electricity_access_pct_at_launch"],
-            "electricity_year": int(r["electricity_access_pct_year"]),
+            "electricity_year": int(r["electricity_access_pct_year"]) if pd.notna(r["electricity_access_pct_year"]) else "",
             "internet_use_pct": r["internet_use_pct_at_launch"],
             "urban_share_pct": r["urban_share_pct_at_launch"],
             "account_pct": r["account_ownership_pct_15plus"] if pd.notna(r["account_ownership_pct_15plus"]) else "",
@@ -131,7 +155,40 @@ def main() -> None:
             "subscribers_date": r["subscribers_latest_date"] if pd.notna(r["subscribers_latest_date"]) else "",
             "months_since_launch": r["months_since_launch_at_latest"] if pd.notna(r["months_since_launch_at_latest"]) else "",
             "cagr_subscribers": round(float(r["cagr_subscribers"]), 3) if pd.notna(r["cagr_subscribers"]) else "",
+            "source_class": SOURCE_CLASS.get(country, DEFAULT_SOURCE_CLASS),
         })
+    # Supplementary markets: launched or credible markets the panel
+    # never held, built by fetch_supplementary_inputs.py from the
+    # World Bank API pull of 5 December 2026. Their household size is
+    # not on file, so households stay blank and the engine prints
+    # inputs incomplete for them. See data/engine/EXCLUSIONS.md for
+    # the markets left out entirely, with reasons.
+    supp_path = ROOT / "data" / "engine" / "supplementary_countries.csv"
+    if supp_path.exists():
+        for _, s in pd.read_csv(supp_path).iterrows():
+            rows.append({
+                "country": s["country"], "iso3": s["iso3"], "role": s["role"],
+                "status": s["status"],
+                "launch_date": s["launch_date"] if pd.notna(s["launch_date"]) else "",
+                "households": "", "household_size": "",
+                "gdp_per_capita_usd": s["gdp_per_capita_usd"], "gdp_year": s["gdp_year"],
+                "electricity_access_pct": s["electricity_access_pct"],
+                "electricity_year": s["electricity_year"],
+                "internet_use_pct": s["internet_use_pct"],
+                "urban_share_pct": s["urban_share_pct"],
+                "account_pct": s["account_pct"] if pd.notna(s["account_pct"]) else "",
+                "account_year": s["account_year"] if pd.notna(s["account_year"]) else "",
+                "mobile_money_pct": s["mobile_money_pct"] if pd.notna(s["mobile_money_pct"]) else "",
+                "mobile_money_year": s["mobile_money_year"] if pd.notna(s["mobile_money_year"]) else "",
+                "gini": 0.40,
+                "gini_basis": "assumption 0.40, as for the panel rows",
+                "kit_usd": "", "monthly_usd": "", "price_basis": "no price on file",
+                "capacity_open_share": "",
+                "capacity_basis": "no pause record; engine central case uses the labelled undocumented share",
+                "subscribers_latest": "", "subscribers_date": "",
+                "months_since_launch": "", "cagr_subscribers": "",
+                "source_class": s["source_class"],
+            })
     df = pd.DataFrame(rows)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT, index=False)
