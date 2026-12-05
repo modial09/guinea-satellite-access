@@ -1,0 +1,14 @@
+item,gnf,detail
+"Mini landed kit, sea freight 2.50 USD",2414854,"{'kit_gnf': 1768137, 'freight_gnf': 22102, 'cif_gnf': 1790239, 'duty_10pct_gnf': 179024, 'ecowas_levy_gnf': 8951, 'rtl_gnf': 35805, 'inspection_fee_gnf': 44756, 'tva_18pct_gnf': 356079, 'landed_gnf': 2414854}"
+"Mini first payment, Lite, power protection battery",3392685,"landed + delivery 150,000 + installation 250,000 + battery 180,000 + Lite month 397,831"
+"Mini importer prudence allowance, 8 to 15 pct of landed",193188 to 362228,"named line, Loop A attack section"
+Mini first payment with importer allowance named,3585873 to 3754913,stack pure first payment plus the allowance line
+"Mini first payment, Conakry power bundle instead of battery",4712685,"6 hour design bundle about 1,500,000, Loop M2"
+"Mini first payment, per unit VSAT homologation reading",6387685,"batch reading 5,000 per kit replaced by 3,000,000 per kit, swing 2,995,000, Loop X1"
+"Mini landed kit, sea freight 2.0 USD",2408889,"{'kit_gnf': 1768137, 'freight_gnf': 17681, 'cif_gnf': 1785818, 'duty_10pct_gnf': 178582, 'ecowas_levy_gnf': 8929, 'rtl_gnf': 35716, 'inspection_fee_gnf': 44645, 'tva_18pct_gnf': 355199, 'landed_gnf': 2408889}"
+"Mini landed kit, sea freight 5.0 USD",2444665,"{'kit_gnf': 1768137, 'freight_gnf': 44203, 'cif_gnf': 1812340, 'duty_10pct_gnf': 181234, 'ecowas_levy_gnf': 9062, 'rtl_gnf': 36247, 'inspection_fee_gnf': 45308, 'tva_18pct_gnf': 360474, 'landed_gnf': 2444665}"
+"Standard landed kit, sea freight 6 USD",4722380,"{'kit_gnf': 3447868, 'freight_gnf': 53044, 'cif_gnf': 3500912, 'duty_10pct_gnf': 350091, 'ecowas_levy_gnf': 17505, 'rtl_gnf': 70018, 'inspection_fee_gnf': 87523, 'tva_18pct_gnf': 696331, 'landed_gnf': 4722380}"
+"Standard first payment, Residential, power protection battery",5788618,"landed + delivery 150,000 + installation 250,000 + battery 180,000 + Residential month 486,238"
+"Standard first payment, sea freight 4.0 USD",5764769,"{'kit_gnf': 3447868, 'freight_gnf': 35363, 'cif_gnf': 3483231, 'duty_10pct_gnf': 348323, 'ecowas_levy_gnf': 17416, 'rtl_gnf': 69665, 'inspection_fee_gnf': 87081, 'tva_18pct_gnf': 692815, 'landed_gnf': 4698531}"
+"Standard first payment, sea freight 8.0 USD",5812468,"{'kit_gnf': 3447868, 'freight_gnf': 70725, 'cif_gnf': 3518593, 'duty_10pct_gnf': 351859, 'ecowas_levy_gnf': 17593, 'rtl_gnf': 70372, 'inspection_fee_gnf': 87965, 'tva_18pct_gnf': 699848, 'landed_gnf': 4746230}"
+"Refurbished Standard first payment, rebuilt",4253846,"kit element at 67 percent, all other lines as the new Standard build"
