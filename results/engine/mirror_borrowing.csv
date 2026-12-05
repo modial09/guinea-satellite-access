@@ -1,0 +1,12 @@
+candidate,traits_available,mean_abs_log_distance,conversion_pct_if_measured,role
+Benin,4,0.285,5.65,measured
+Rwanda,4,0.289,7.7,measured
+Nigeria,4,0.291,3.5,measured
+Guinea-Bissau,2,0.309,,launched_no_count
+Sierra Leone,4,0.337,,launched_no_count
+Zambia,4,0.496,,launched_no_count
+Senegal,4,0.57,,launched_no_count
+Mozambique,4,0.597,,launched_no_count
+Kenya,4,0.655,3.44,measured
+Ghana,4,0.703,7.49,measured
+Malawi,4,0.791,,launched_no_count
