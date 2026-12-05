@@ -247,7 +247,9 @@ def main() -> None:
         f"({r['subsidy_per_family_usd']} USD) per family; year 3 subscribers "
         f"{r['subscribers_year_3_at_cap']:,} (gain {r['gain_over_outright_baseline_year_3']:+,} over the "
         f"outright baseline); break even at margin 0.25: {r['break_even_month_margin_0.25']}, "
-        f"0.35: {r['break_even_month_margin_0.35']}, 0.50: {r['break_even_month_margin_0.5']}."
+        f"0.35: {r['break_even_month_margin_0.35']}, 0.50: {r['break_even_month_margin_0.5']}; "
+        f"at margin 0.35 with the 71.5 percent collection stress: "
+        f"{r['break_even_month_margin_0.35_collection_stress']}."
         for _, r in caps.iterrows())
     note = f"""# Simulator and cap tests: method and headline results
 
