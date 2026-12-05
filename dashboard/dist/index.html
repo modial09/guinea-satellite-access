@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Starlink Africa Decision Engine</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0 auto; max-width: 1100px; padding: 1rem 1rem 3rem; color: #1a1a2e; }
+  h1 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+  h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+  h3 { font-size: 1.02rem; margin: 1rem 0 0.4rem; }
+  nav { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+  nav button { font-size: 1rem; padding: 0.5rem 0.9rem; border: 1px solid #2251a5; background: #fff; color: #2251a5; border-radius: 6px; cursor: pointer; }
+  nav button.active { background: #2251a5; color: #fff; }
+  .view { display: none; } .view.active { display: block; }
+  .card { border: 1px solid #c9c9d4; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  .mapgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.8rem; }
+  .market { border: 1px solid #c9c9d4; border-radius: 8px; padding: 0.8rem; }
+  .market h3 { margin-top: 0; }
+  .stage { display: inline-block; font-size: 0.82rem; padding: 0.15rem 0.5rem; border-radius: 10px; background: #eef2fb; color: #2251a5; }
+  .stage.entry { background: #fdf3e0; color: #7a4d00; }
+  .stage.notyet { background: #f3f3f6; color: #555; }
+  label { display: block; margin: 0.6rem 0 0.2rem; font-weight: bold; }
+  select { font-size: 1rem; padding: 0.3rem; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+  th, td { border: 1px solid #c9c9d4; padding: 0.4rem 0.6rem; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th.sortable { cursor: pointer; background: #f3f5fa; }
+  th.sortable:hover { background: #e6ebf7; }
+  .big { font-size: 1.25rem; font-weight: bold; }
+  .note { color: #444; font-size: 0.92rem; }
+  .missing { color: #777; font-style: italic; }
+  .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.8rem 0; }
+  .tabs button { font-size: 0.95rem; padding: 0.4rem 0.8rem; border: 1px solid #888; background: #fff; border-radius: 6px; cursor: pointer; }
+  .tabs button.active { background: #1a1a2e; color: #fff; }
+  .case { display: none; } .case.active { display: block; }
+</style>
+</head>
+<body>
+<h1>Starlink Africa Decision Engine</h1>
+<p>One question runs through this page: where should satellite internet
+entry go next, and which offer makes it pay? Every number here is read
+live from the programme engine when the page loads. Nothing is typed
+into the page by hand. Every number is a model output on stated
+assumptions, not a measurement.</p>
+<p class="note" id="provenance"></p>
+
+<h2>Words used on this page</h2>
+<p><strong>Stage of entry</strong> means where a market stands today:
+already selling, or not yet selling. <strong>Able pool</strong> means
+the households left after the engine filters for electricity, being
+able to pay for the kit, being able to pay each month, having a way to
+pay, a seller being reachable, spare network capacity and confidence
+to install. <strong>Conversion</strong> means real subscribers divided
+by the able pool, as a percent. <strong>Do nothing baseline</strong>
+means what happens with no new entry move: for markets already
+selling, the latest subscriber count carried forward three years at
+the market's own growth rate, capped at 25 percent a year; for Guinea,
+which has no legal service yet, it is zero. <strong>Shape</strong>
+means how the household pays for the kit: outright (pays in full),
+instalments (pays over months), or rental (never buys the kit and pays
+rent on top of the service price). <strong>First payment</strong>
+means everything a family pays in month one, kit, install and first
+month included. <strong>Margin after support cost</strong> means what
+is left from each month's price after the direct cost of serving and
+supporting the customer. <strong>Break even month</strong> means the
+first month in which total contribution covers total money put at
+risk plus distribution spend. <strong>Subsidy per family</strong>
+means the money the operator must add so a family's first month costs
+no more than a set cap. <strong>Distribution spend</strong> means
+money spent each year on sellers and reach. <strong>Power bundle</strong>
+means a battery kit sold with the dish so service survives power cuts.
+GNF means Guinean francs. GHS means Ghanaian cedis. USD means United
+States dollars.</p>
+
+<nav>
+  <button data-view="map" class="active">1. Market map</button>
+  <button data-view="compare">2. Compare markets and levers</button>
+  <button data-view="cases">3. Worked cases</button>
+  <button data-view="caps">4. First month cap tests</button>
+</nav>
+
+<section id="view-map" class="view active">
+<h2>Market map: every market in the engine, on one screen</h2>
+<p>Each card is one row of the engine inputs file, joined to the
+country engine output for the same market. Markets are grouped by
+stage of entry. A card that says the engine could not compute the
+pool means the inputs for that market are incomplete in the file;
+the gap is shown, never filled.</p>
+<div id="mapgroups"></div>
+</section>
+
+<section id="view-compare" class="view">
+<h2>Compare: which market, which lever, which break even</h2>
+<p>This is the core of the product. The first table puts every market
+on the same lines so a reader can rank markets. Click any column
+heading to sort by it; click again to reverse the order. The second
+table does the same job inside Guinea, across the offer levers the
+simulator computed: shape, monthly price, power bundle and
+distribution spend, with the break even month for each.</p>
+<h3>Markets side by side</h3>
+<table id="compare-markets"><thead><tr>
+<th class="sortable" data-key="country">Market</th>
+<th class="sortable" data-key="stage">Stage</th>
+<th class="sortable" data-key="able_pool">Able pool (households)</th>
+<th class="sortable" data-key="actual">Subscribers now</th>
+<th class="sortable" data-key="conversion">Conversion (percent)</th>
+<th class="sortable" data-key="kit">Kit price (USD)</th>
+<th class="sortable" data-key="monthly">Monthly price (USD)</th>
+<th class="sortable" data-key="base3">Do nothing, year 3 subscribers</th>
+<th class="sortable" data-key="bestbe">Fastest computed break even (month)</th>
+</tr></thead><tbody></tbody></table>
+<p class="note">Fastest computed break even is filled only where a
+cap test was computed for that market (Guinea and Ghana). A blank
+cell with the words not computed means the engine has not run that
+test there yet.</p>
+<h3>Guinea levers side by side (simulator grid, margin 35 percent)</h3>
+<table id="compare-levers"><thead><tr>
+<th class="sortable" data-key="shape">Shape</th>
+<th class="sortable" data-key="price">Monthly price (GNF)</th>
+<th class="sortable" data-key="power">Power bundle</th>
+<th class="sortable" data-key="dist">Distribution spend (billion GNF a year)</th>
+<th class="sortable" data-key="y3">Subscribers, year 3</th>
+<th class="sortable" data-key="gain">Gain over outright baseline, year 3</th>
+<th class="sortable" data-key="be">Break even month</th>
+</tr></thead><tbody></tbody></table>
+</section>
+
+<section id="view-cases" class="view">
+<h2>Three worked cases, given equal weight</h2>
+<p>Guinea is the entry case this programme was built for. Ghana is a
+live market with its own cap test rows, so its subsidy and break even
+figures are computed, not borrowed. Kenya is the pattern market: the
+rental shape in the simulator follows the Kenya pattern, and the
+engine's churn figure (the rate at which customers leave) comes from
+the Kenya freeze analogue, so Kenya is shown with its real market
+numbers even though no cap test has been computed for it. Nigeria is
+in the map and the comparison with a larger pool, but it carries no
+cap test and no pattern role, so it is not a worked case.</p>
+<div class="tabs">
+  <button data-case="guinea" class="active">Guinea (entry case)</button>
+  <button data-case="ghana">Ghana (live market)</button>
+  <button data-case="kenya">Kenya (pattern market)</button>
+</div>
+
+<div class="case active" id="case-guinea">
+<div class="card">
+<h3>Guinea: move the levers</h3>
+<div class="grid">
+<div>
+<label for="shape">Shape (how the household pays for the kit)</label>
+<select id="shape">
+  <option value="rental">Rental</option>
+  <option value="instalment">Instalments</option>
+  <option value="outright">Outright</option>
+</select>
+<label for="mult">Monthly price</label>
+<select id="mult">
+  <option value="full">Full price</option>
+  <option value="cut">25 percent cut</option>
+</select>
+</div>
+<div>
+<label for="power">Power bundle</label>
+<select id="power">
+  <option value="false">Off</option>
+  <option value="true">On</option>
+</select>
+<label for="margin">Margin after support cost</label>
+<select id="margin">
+  <option value="0.25">25 percent</option>
+  <option value="0.35" selected>35 percent</option>
+  <option value="0.5">50 percent</option>
+</select>
+<label for="dist">Distribution spend</label>
+<select id="dist">
+  <option value="0">None</option>
+  <option value="1">1 billion GNF a year</option>
+</select>
+</div>
+</div>
+<p class="note">The monthly price options follow the selected shape's
+own price in the data. Where a cut price is not in the computed grid
+for a shape, the closest computed row is shown and the price printed
+is the one used. Guinea prices on file: the first payment outright is
+printed in the cap test view; the Lite month and the exchange rate are
+shown under the cap tests.</p>
+</div>
+<div class="card">
+<h3>Guinea: what the levers produce</h3>
+<p>Subscribers, end of year 1: <span class="big" id="y1"></span>
+<span class="note" id="g1"></span></p>
+<p>Subscribers, end of year 2: <span class="big" id="y2"></span>
+<span class="note" id="g2"></span></p>
+<p>Subscribers, end of year 3: <span class="big" id="y3"></span>
+<span class="note" id="g3"></span></p>
+<p class="note">Gains are printed against the outright baseline (the
+outright shape at full price, no power bundle, no distribution spend,
+same margin), because Guinea's do nothing baseline is zero legal
+subscribers and a gain over zero would say nothing. The outright
+baseline is the least intervention legal path.</p>
+<p>Cash in over 36 months: <span class="big" id="cashin"></span> billion GNF</p>
+<p>Money put at risk over 36 months: <span class="big" id="expo"></span> billion GNF</p>
+<p>Contribution over 36 months: <span class="big" id="contrib"></span> billion GNF</p>
+<p>Break even month: <span class="big" id="be"></span></p>
+<p>Subsidy per family at the named caps: see the cap test view, tab 4.</p>
+<p class="note" id="usedprice"></p>
+</div>
+<div class="card">
+<h3>Guinea: the market behind the levers</h3>
+<div id="guinea-market"></div>
+</div>
+</div>
+
+<div class="case" id="case-ghana">
+<div class="card">
+<h3>Ghana: levers on file</h3>
+<div id="ghana-levers"></div>
+<p class="note">Rental terms, a power bundle and distribution spend
+have not been computed for Ghana. Those slots are left empty on
+purpose; the page does not borrow Guinea settings and call them
+Ghana's.</p>
+</div>
+<div class="card">
+<h3>Ghana: outputs</h3>
+<div id="ghana-outputs"></div>
+</div>
+</div>
+
+<div class="case" id="case-kenya">
+<div class="card">
+<h3>Kenya: levers on file</h3>
+<div id="kenya-levers"></div>
+<p class="note">Kenya's role in this engine is the pattern: the
+simulator's rental shape follows the Kenya pattern and the churn
+figure used across the engine comes from Kenya. No cap test and no
+lever grid have been computed for Kenya itself, so subsidy per family
+and break even month for Kenya are shown as not computed.</p>
+</div>
+<div class="card">
+<h3>Kenya: outputs</h3>
+<div id="kenya-outputs"></div>
+</div>
+</div>
+</section>
+
+<section id="view-caps" class="view">
+<h2>The first month cap tests, as named scenarios</h2>
+<p>The named test: a Guinea family pays no more than a set cap in the
+first month, everything included. Full method and the disagreement
+between the programme's two Guinea builds are in
+results/engine/SIMULATOR.md.</p>
+<div class="card">
+<h3>Scenario: first month total cost capped at 500,000 GNF (Guinea)</h3>
+<table class="captable" data-cap="500000"><thead><tr>
+<th>Shape</th><th>Full first month (GNF)</th><th>Subsidy per family (GNF)</th>
+<th>Subsidy per family (USD)</th><th>Subscribers, year 3</th>
+<th>Gain over outright baseline</th><th>Break even at 25 percent margin</th>
+<th>Break even at 35 percent margin</th><th>Break even at 50 percent margin</th>
+</tr></thead><tbody></tbody></table>
+</div>
+<div class="card">
+<h3>Scenario: first month total cost capped at 300,000 GNF (Guinea)</h3>
+<table class="captable" data-cap="300000"><thead><tr>
+<th>Shape</th><th>Full first month (GNF)</th><th>Subsidy per family (GNF)</th>
+<th>Subsidy per family (USD)</th><th>Subscribers, year 3</th>
+<th>Gain over outright baseline</th><th>Break even at 25 percent margin</th>
+<th>Break even at 35 percent margin</th><th>Break even at 50 percent margin</th>
+</tr></thead><tbody></tbody></table>
+</div>
+<p class="note" id="guinea-prices"></p>
+<div class="card">
+<h3>The same caps applied to Ghana (contrast rows)</h3>
+<p>Ghana's caps in this file are the dollar value of the Guinea caps,
+so these rows are a contrast, not a Guinea result. Amounts are in
+GHS unless the row says USD.</p>
+<table id="ghana-caps"><thead><tr>
+<th>Shape</th><th>Cap</th><th>Measure</th><th>Margin</th><th>Value</th>
+</tr></thead><tbody></tbody></table>
+</div>
+</section>
+
+<p class="note">Guinea and Guinea Bissau are two different countries.
+Guinea is the entry case above. Guinea Bissau appears only as its own
+market in the map and the comparison, with its own row from the
+inputs file, and nothing about Guinea is concluded from it.</p>
+
+<script>window.__DASHBOARD_DATA__ = {"generated": "5 December 2026", "source": "src/engine/simulator.py", "guinea_prices": {"first_payment_outright_gnf": 3392685, "lite_month_gnf": 397831, "rate_gnf_per_usd": 8840.6873, "rate_date": "4 December 2026, BCRG"}, "scenarios": [{"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 185.93, "exposure_36m_gnf_bn": 49.54, "contribution_36m_gnf_bn": 36.78, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 195.22, "exposure_36m_gnf_bn": 55.02, "contribution_36m_gnf_bn": 38.62, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 185.93, "exposure_36m_gnf_bn": 49.54, "contribution_36m_gnf_bn": 51.49, "break_even_month": 35}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 195.22, "exposure_36m_gnf_bn": 55.02, "contribution_36m_gnf_bn": 54.07, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 185.93, "exposure_36m_gnf_bn": 49.54, "contribution_36m_gnf_bn": 73.56, "break_even_month": 24}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 195.22, "exposure_36m_gnf_bn": 55.02, "contribution_36m_gnf_bn": 77.24, "break_even_month": 25}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 149.15, "exposure_36m_gnf_bn": 49.54, "contribution_36m_gnf_bn": 27.59, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 156.6, "exposure_36m_gnf_bn": 55.02, "contribution_36m_gnf_bn": 28.97, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 149.15, "exposure_36m_gnf_bn": 49.54, "contribution_36m_gnf_bn": 38.62, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 156.6, "exposure_36m_gnf_bn": 55.02, "contribution_36m_gnf_bn": 40.55, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 149.15, "exposure_36m_gnf_bn": 49.54, "contribution_36m_gnf_bn": 55.17, "break_even_month": 33}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 156.6, "exposure_36m_gnf_bn": 55.02, "contribution_36m_gnf_bn": 57.93, "break_even_month": 35}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 185.93, "exposure_36m_gnf_bn": 57.34, "contribution_36m_gnf_bn": 36.78, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 195.22, "exposure_36m_gnf_bn": 63.2, "contribution_36m_gnf_bn": 38.62, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 185.93, "exposure_36m_gnf_bn": 57.34, "contribution_36m_gnf_bn": 51.49, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 195.22, "exposure_36m_gnf_bn": 63.2, "contribution_36m_gnf_bn": 54.07, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 185.93, "exposure_36m_gnf_bn": 57.34, "contribution_36m_gnf_bn": 73.56, "break_even_month": 28}, {"shape": "rental", "monthly_price_gnf": 530831, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 195.22, "exposure_36m_gnf_bn": 63.2, "contribution_36m_gnf_bn": 77.24, "break_even_month": 30}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 149.15, "exposure_36m_gnf_bn": 57.34, "contribution_36m_gnf_bn": 27.59, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 156.6, "exposure_36m_gnf_bn": 63.2, "contribution_36m_gnf_bn": 28.97, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 149.15, "exposure_36m_gnf_bn": 57.34, "contribution_36m_gnf_bn": 38.62, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 156.6, "exposure_36m_gnf_bn": 63.2, "contribution_36m_gnf_bn": 40.55, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 4331, "subscribers_year_2": 10105, "subscribers_year_3": 17322, "cash_in_36m_gnf_bn": 149.15, "exposure_36m_gnf_bn": 57.34, "contribution_36m_gnf_bn": 55.17, "break_even_month": "never within 36 months"}, {"shape": "rental", "monthly_price_gnf": 398123, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 4548, "subscribers_year_2": 10610, "subscribers_year_3": 18188, "cash_in_36m_gnf_bn": 156.6, "exposure_36m_gnf_bn": 63.2, "contribution_36m_gnf_bn": 57.93, "break_even_month": "never within 36 months"}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 108.7, "exposure_36m_gnf_bn": 6.01, "contribution_36m_gnf_bn": 20.25, "break_even_month": 10}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 114.13, "exposure_36m_gnf_bn": 9.32, "contribution_36m_gnf_bn": 21.26, "break_even_month": 17}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 108.7, "exposure_36m_gnf_bn": 6.01, "contribution_36m_gnf_bn": 28.34, "break_even_month": 8}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 114.13, "exposure_36m_gnf_bn": 9.32, "contribution_36m_gnf_bn": 29.76, "break_even_month": 12}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 108.7, "exposure_36m_gnf_bn": 6.01, "contribution_36m_gnf_bn": 40.49, "break_even_month": 5}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 114.13, "exposure_36m_gnf_bn": 9.32, "contribution_36m_gnf_bn": 42.52, "break_even_month": 9}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 88.45, "exposure_36m_gnf_bn": 6.01, "contribution_36m_gnf_bn": 15.18, "break_even_month": 14}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 92.87, "exposure_36m_gnf_bn": 9.32, "contribution_36m_gnf_bn": 15.94, "break_even_month": 23}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 88.45, "exposure_36m_gnf_bn": 6.01, "contribution_36m_gnf_bn": 21.26, "break_even_month": 10}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 92.87, "exposure_36m_gnf_bn": 9.32, "contribution_36m_gnf_bn": 22.32, "break_even_month": 16}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 88.45, "exposure_36m_gnf_bn": 6.01, "contribution_36m_gnf_bn": 30.37, "break_even_month": 7}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 92.87, "exposure_36m_gnf_bn": 9.32, "contribution_36m_gnf_bn": 31.89, "break_even_month": 11}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 108.7, "exposure_36m_gnf_bn": 11.21, "contribution_36m_gnf_bn": 20.25, "break_even_month": 21}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 114.13, "exposure_36m_gnf_bn": 14.77, "contribution_36m_gnf_bn": 21.26, "break_even_month": 26}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 108.7, "exposure_36m_gnf_bn": 11.21, "contribution_36m_gnf_bn": 28.34, "break_even_month": 14}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 114.13, "exposure_36m_gnf_bn": 14.77, "contribution_36m_gnf_bn": 29.76, "break_even_month": 19}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 108.7, "exposure_36m_gnf_bn": 11.21, "contribution_36m_gnf_bn": 40.49, "break_even_month": 10}, {"shape": "instalment", "monthly_price_gnf": 425000, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 114.13, "exposure_36m_gnf_bn": 14.77, "contribution_36m_gnf_bn": 42.52, "break_even_month": 13}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 88.45, "exposure_36m_gnf_bn": 11.21, "contribution_36m_gnf_bn": 15.18, "break_even_month": 27}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 92.87, "exposure_36m_gnf_bn": 14.77, "contribution_36m_gnf_bn": 15.94, "break_even_month": 34}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 88.45, "exposure_36m_gnf_bn": 11.21, "contribution_36m_gnf_bn": 21.26, "break_even_month": 20}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 92.87, "exposure_36m_gnf_bn": 14.77, "contribution_36m_gnf_bn": 22.32, "break_even_month": 25}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 2887, "subscribers_year_2": 7218, "subscribers_year_3": 11548, "cash_in_36m_gnf_bn": 88.45, "exposure_36m_gnf_bn": 11.21, "contribution_36m_gnf_bn": 30.37, "break_even_month": 13}, {"shape": "instalment", "monthly_price_gnf": 318750, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 3031, "subscribers_year_2": 7579, "subscribers_year_3": 12125, "cash_in_36m_gnf_bn": 92.87, "exposure_36m_gnf_bn": 14.77, "contribution_36m_gnf_bn": 31.89, "break_even_month": 18}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 90.32, "exposure_36m_gnf_bn": 0.0, "contribution_36m_gnf_bn": 15.31, "break_even_month": "not applicable, no operator exposure in this shape"}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 94.83, "exposure_36m_gnf_bn": 3.0, "contribution_36m_gnf_bn": 16.08, "break_even_month": 8}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 90.32, "exposure_36m_gnf_bn": 0.0, "contribution_36m_gnf_bn": 21.44, "break_even_month": "not applicable, no operator exposure in this shape"}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 94.83, "exposure_36m_gnf_bn": 3.0, "contribution_36m_gnf_bn": 22.51, "break_even_month": 6}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 90.32, "exposure_36m_gnf_bn": 0.0, "contribution_36m_gnf_bn": 30.63, "break_even_month": "not applicable, no operator exposure in this shape"}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 94.83, "exposure_36m_gnf_bn": 3.0, "contribution_36m_gnf_bn": 32.16, "break_even_month": 4}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 75.0, "exposure_36m_gnf_bn": 0.0, "contribution_36m_gnf_bn": 11.49, "break_even_month": "not applicable, no operator exposure in this shape"}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 78.75, "exposure_36m_gnf_bn": 3.0, "contribution_36m_gnf_bn": 12.06, "break_even_month": 10}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 75.0, "exposure_36m_gnf_bn": 0.0, "contribution_36m_gnf_bn": 16.08, "break_even_month": "not applicable, no operator exposure in this shape"}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 78.75, "exposure_36m_gnf_bn": 3.0, "contribution_36m_gnf_bn": 16.88, "break_even_month": 8}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": false, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 75.0, "exposure_36m_gnf_bn": 0.0, "contribution_36m_gnf_bn": 22.97, "break_even_month": "not applicable, no operator exposure in this shape"}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": false, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 78.75, "exposure_36m_gnf_bn": 3.0, "contribution_36m_gnf_bn": 24.12, "break_even_month": 5}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 90.32, "exposure_36m_gnf_bn": 3.64, "contribution_36m_gnf_bn": 15.31, "break_even_month": 9}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 94.83, "exposure_36m_gnf_bn": 6.82, "contribution_36m_gnf_bn": 16.08, "break_even_month": 16}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 90.32, "exposure_36m_gnf_bn": 3.64, "contribution_36m_gnf_bn": 21.44, "break_even_month": 6}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 94.83, "exposure_36m_gnf_bn": 6.82, "contribution_36m_gnf_bn": 22.51, "break_even_month": 12}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 90.32, "exposure_36m_gnf_bn": 3.64, "contribution_36m_gnf_bn": 30.63, "break_even_month": 5}, {"shape": "outright", "monthly_price_gnf": 442000, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 94.83, "exposure_36m_gnf_bn": 6.82, "contribution_36m_gnf_bn": 32.16, "break_even_month": 8}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.25, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 75.0, "exposure_36m_gnf_bn": 3.64, "contribution_36m_gnf_bn": 11.49, "break_even_month": 11}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.25, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 78.75, "exposure_36m_gnf_bn": 6.82, "contribution_36m_gnf_bn": 12.06, "break_even_month": 22}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.35, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 75.0, "exposure_36m_gnf_bn": 3.64, "contribution_36m_gnf_bn": 16.08, "break_even_month": 8}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.35, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 78.75, "exposure_36m_gnf_bn": 6.82, "contribution_36m_gnf_bn": 16.88, "break_even_month": 16}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": true, "distribution_bn_per_year": 0.0, "margin": 0.5, "subscribers_year_1": 2310, "subscribers_year_2": 5197, "subscribers_year_3": 8084, "cash_in_36m_gnf_bn": 75.0, "exposure_36m_gnf_bn": 3.64, "contribution_36m_gnf_bn": 22.97, "break_even_month": 6}, {"shape": "outright", "monthly_price_gnf": 331500, "power_bundle": true, "distribution_bn_per_year": 1.0, "margin": 0.5, "subscribers_year_1": 2426, "subscribers_year_2": 5457, "subscribers_year_3": 8488, "cash_in_36m_gnf_bn": 78.75, "exposure_36m_gnf_bn": 6.82, "contribution_36m_gnf_bn": 24.12, "break_even_month": 11}], "cap_tests": [{"shape": "instalment", "cap_gnf": 500000, "full_first_month_gnf": 2825000, "subsidy_per_family_gnf": 2325000, "subsidy_per_family_usd": 262.99, "funnel_pool_full": 85253, "funnel_pool_at_cap": 85253, "pool_ratio": 1.0, "subscribers_year_3_at_cap": 11548, "gain_over_outright_baseline_year_3": 3464, "gain_over_same_shape_no_cap_year_3": 0, "amount_to_recover_gnf": 2325000, "separate_risk_line_gnf": 520866, "separate_risk_line_meaning": "expected instalment loss per subscriber, not summed with the subsidy", "break_even_month_margin_0.25": 26, "break_even_month_margin_0.35": 19, "break_even_month_margin_0.5": 13, "break_even_month_margin_0.35_collection_stress": 26}, {"shape": "instalment", "cap_gnf": 300000, "full_first_month_gnf": 2825000, "subsidy_per_family_gnf": 2525000, "subsidy_per_family_usd": 285.61, "funnel_pool_full": 85253, "funnel_pool_at_cap": 85253, "pool_ratio": 1.0, "subscribers_year_3_at_cap": 11548, "gain_over_outright_baseline_year_3": 3464, "gain_over_same_shape_no_cap_year_3": 0, "amount_to_recover_gnf": 2525000, "separate_risk_line_gnf": 520866, "separate_risk_line_meaning": "expected instalment loss per subscriber, not summed with the subsidy", "break_even_month_margin_0.25": 29, "break_even_month_margin_0.35": 20, "break_even_month_margin_0.5": 14, "break_even_month_margin_0.35_collection_stress": 29}, {"shape": "rental", "cap_gnf": 500000, "full_first_month_gnf": 2770831, "subsidy_per_family_gnf": 2270831, "subsidy_per_family_usd": 256.86, "funnel_pool_full": 85253, "funnel_pool_at_cap": 85253, "pool_ratio": 1.0, "subscribers_year_3_at_cap": 17322, "gain_over_outright_baseline_year_3": 9238, "gain_over_same_shape_no_cap_year_3": 0, "amount_to_recover_gnf": 2270831, "separate_risk_line_gnf": 2860000, "separate_risk_line_meaning": "rental net operator subsidy at original terms, recovered under the Wave 5 rental test, not summed here", "break_even_month_margin_0.25": 20, "break_even_month_margin_0.35": 15, "break_even_month_margin_0.5": 10, "break_even_month_margin_0.35_collection_stress": 20}, {"shape": "rental", "cap_gnf": 300000, "full_first_month_gnf": 2770831, "subsidy_per_family_gnf": 2470831, "subsidy_per_family_usd": 279.48, "funnel_pool_full": 85253, "funnel_pool_at_cap": 85253, "pool_ratio": 1.0, "subscribers_year_3_at_cap": 17322, "gain_over_outright_baseline_year_3": 9238, "gain_over_same_shape_no_cap_year_3": 0, "amount_to_recover_gnf": 2470831, "separate_risk_line_gnf": 2860000, "separate_risk_line_meaning": "rental net operator subsidy at original terms, recovered under the Wave 5 rental test, not summed here", "break_even_month_margin_0.25": 22, "break_even_month_margin_0.35": 16, "break_even_month_margin_0.5": 11, "break_even_month_margin_0.35_collection_stress": 22}], "markets": [{"country": "Nigeria", "iso3": "NGA", "role": "measured", "status": "launched", "launch_date": "2023-01-31", "households": 45576589, "household_size": 5.0, "gdp_per_capita_usd": 2138.76, "electricity_access_pct": 61.2, "internet_use_pct": 40.06399918, "account_pct": 63.2613514491542, "mobile_money_pct": 32.7907521346508, "kit_usd": 406.9, "monthly_usd": 39.31, "price_basis": "panel snapshot checked 16 Jun 2026", "subscribers_latest": 98642, "subscribers_date": "2026-06-30", "months_since_launch": 40.9}, {"country": "Kenya", "iso3": "KEN", "role": "measured", "status": "launched", "launch_date": "2023-07-31", "households": 14189488, "household_size": 3.9, "gdp_per_capita_usd": 1942.59, "electricity_access_pct": 76.2, "internet_use_pct": 32.07040024, "account_pct": 90.1199173733613, "mobile_money_pct": 87.4994112747318, "kit_usd": 386.82, "monthly_usd": 50.39, "price_basis": "panel snapshot checked 16 Jun 2026", "subscribers_latest": 27616, "subscribers_date": "2026-06-30", "months_since_launch": 35.0}, {"country": "Ghana", "iso3": "GHA", "role": "measured", "status": "launched", "launch_date": "2024-08-31", "households": 8606854, "household_size": 4.0, "gdp_per_capita_usd": 2419.25, "electricity_access_pct": 91.9, "internet_use_pct": 72.17569733, "account_pct": 81.2430252454858, "mobile_money_pct": 78.2813635015091, "kit_usd": 386.79, "monthly_usd": 72.64, "price_basis": "panel snapshot checked 16 Jun 2026", "subscribers_latest": 22706, "subscribers_date": "2025-12-31", "months_since_launch": 16.0}, {"country": "Rwanda", "iso3": "RWA", "role": "measured", "status": "launched", "launch_date": "2023-02-28", "households": 3245226, "household_size": 4.3, "gdp_per_capita_usd": 1061.06, "electricity_access_pct": 63.9, "internet_use_pct": 28.80579948, "account_pct": 50.019793696102, "mobile_money_pct": 31.114641541215, "kit_usd": 378.62, "monthly_usd": 41.38, "price_basis": "flagged estimate: RWF prices at 1,450 RWF per USD, Wave 1 Loop B", "subscribers_latest": 3969, "subscribers_date": "2026-06-30", "months_since_launch": 40.0}, {"country": "Benin", "iso3": "BEN", "role": "measured", "status": "launched_unverified_date", "launch_date": null, "households": 3013068, "household_size": 4.8, "gdp_per_capita_usd": 1485.38, "electricity_access_pct": 59.0, "internet_use_pct": 33.98379898, "account_pct": 51.8432060403598, "mobile_money_pct": 44.8728519417161, "kit_usd": 666.67, "monthly_usd": 50.0, "price_basis": "flagged estimate: CFA launch prices at 600 CFA per USD, Ecofin Nov 2023", "subscribers_latest": 3063, "subscribers_date": "2026-09-30", "months_since_launch": null}, {"country": "Zimbabwe", "iso3": "ZWE", "role": "annex_category_count", "status": "launched", "launch_date": "2024-09-30", "households": 4265224, "household_size": 3.9, "gdp_per_capita_usd": 2496.16, "electricity_access_pct": 62.0, "internet_use_pct": 41.64279938, "account_pct": 49.5216018025126, "mobile_money_pct": 43.3317368740992, "kit_usd": 389.0, "monthly_usd": 50.0, "price_basis": "panel snapshot checked 16 Jun 2026", "subscribers_latest": 86488, "subscribers_date": "2026-03-31", "months_since_launch": 18.0}, {"country": "Botswana", "iso3": "BWA", "role": "annex_secondary_count", "status": "launched_unverified_date", "launch_date": null, "households": null, "household_size": null, "gdp_per_capita_usd": 7649.82, "electricity_access_pct": 80.2, "internet_use_pct": 57.45950036, "account_pct": 61.4384690565565, "mobile_money_pct": 51.617815726863, "kit_usd": null, "monthly_usd": null, "price_basis": "no price on file", "subscribers_latest": 25512, "subscribers_date": "2026-09-30", "months_since_launch": null}, {"country": "Cabo Verde", "iso3": "CPV", "role": "annex_derived_count", "status": "launched", "launch_date": "2024-12-31", "households": 145799, "household_size": 3.6, "gdp_per_capita_usd": 5170.21, "electricity_access_pct": 98.4, "internet_use_pct": 74.73519897, "account_pct": null, "mobile_money_pct": null, "kit_usd": null, "monthly_usd": null, "price_basis": "no price on file", "subscribers_latest": 4352, "subscribers_date": "2026-06-30", "months_since_launch": 17.9}, {"country": "Guinea", "iso3": "GIN", "role": "entry_case", "status": "not_launched", "launch_date": null, "households": 2459131, "household_size": 6.0, "gdp_per_capita_usd": 1694.95, "electricity_access_pct": 53.8, "internet_use_pct": 33.30469894, "account_pct": 36.0480250155865, "mobile_money_pct": 25.8219395095297, "kit_usd": 200.0, "monthly_usd": 45.0, "price_basis": "programme legal offer: Mini kit USD 200 (price table 16 Jun 2026); Lite month 397,831 GNF at BCRG 4 Dec 2026", "subscribers_latest": null, "subscribers_date": null, "months_since_launch": null}, {"country": "Senegal", "iso3": "SEN", "role": "launched_no_count", "status": "launched", "launch_date": "2026-02-04", "households": 2280960, "household_size": 8.3, "gdp_per_capita_usd": 1954.71, "electricity_access_pct": 82.9, "internet_use_pct": 60.11780167, "account_pct": 76.4609257473503, "mobile_money_pct": 66.912648954156, "kit_usd": 256.14, "monthly_usd": 52.63, "price_basis": "panel snapshot checked 16 Jun 2026", "subscribers_latest": null, "subscribers_date": null, "months_since_launch": null}, {"country": "Mozambique", "iso3": "MOZ", "role": "launched_no_count", "status": "launched", "launch_date": "2023-06-30", "households": 7311991, "household_size": 4.6, "gdp_per_capita_usd": 622.19, "electricity_access_pct": 36.0, "internet_use_pct": 19.94560051, "account_pct": 54.38528750107, "mobile_money_pct": 45.7209859704018, "kit_usd": null, "monthly_usd": null, "price_basis": "no price on file", "subscribers_latest": null, "subscribers_date": null, "months_since_launch": null}, {"country": "Malawi", "iso3": "MWI", "role": "launched_no_count", "status": "launched", "launch_date": "2023-07-31", "households": 4796473, "household_size": 4.4, "gdp_per_capita_usd": 633.21, "electricity_access_pct": 15.6, "internet_use_pct": 17.98810346, "account_pct": 50.3696725002439, "mobile_money_pct": 47.3991978362086, "kit_usd": null, "monthly_usd": null, "price_basis": "no price on file", "subscribers_latest": null, "subscribers_date": null, "months_since_launch": null}, {"country": "Zambia", "iso3": "ZMB", "role": "launched_no_count", "status": "launched", "launch_date": "2023-10-31", "households": 4144793, "household_size": 5.0, "gdp_per_capita_usd": 1330.73, "electricity_access_pct": 51.1, "internet_use_pct": 16.45070076, "account_pct": 72.7024245599811, "mobile_money_pct": 69.3107512524696, "kit_usd": null, "monthly_usd": null, "price_basis": "no price on file", "subscribers_latest": null, "subscribers_date": null, "months_since_launch": null}, {"country": "Sierra Leone", "iso3": "SLE", "role": "launched_no_count", "status": "launched", "launch_date": "2024-06-30", "households": 1464749, "household_size": 5.9, "gdp_per_capita_usd": 806.65, "electricity_access_pct": 39.2, "internet_use_pct": 25.10499954, "account_pct": 38.6205210606339, "mobile_money_pct": 32.1957258314931, "kit_usd": null, "monthly_usd": null, "price_basis": "no price on file", "subscribers_latest": null, "subscribers_date": null, "months_since_launch": null}, {"country": "Guinea-Bissau", "iso3": "GNB", "role": "launched_no_count", "status": "launched", "launch_date": "2025-06-19", "households": 409003, "household_size": 5.5, "gdp_per_capita_usd": 1123.77, "electricity_access_pct": 43.7, "internet_use_pct": 29.77739906, "account_pct": null, "mobile_money_pct": null, "kit_usd": 400.0, "monthly_usd": 63.16, "price_basis": "panel snapshot checked 16 Jun 2026", "subscribers_latest": null, "subscribers_date": null, "months_since_launch": null}, {"country": "South Africa", "iso3": "ZAF", "role": "not_launched", "status": "not_launched", "launch_date": null, "households": null, "household_size": null, "gdp_per_capita_usd": 6267.19, "electricity_access_pct": 90.2, "internet_use_pct": 78.35759735, "account_pct": 81.1259662052011, "mobile_money_pct": 31.623201671299, "kit_usd": null, "monthly_usd": null, "price_basis": "no price on file", "subscribers_latest": null, "subscribers_date": null, "months_since_launch": null}, {"country": "Namibia", "iso3": "NAM", "role": "not_launched", "status": "not_launched", "launch_date": null, "households": null, "household_size": null, "gdp_per_capita_usd": 4501.85, "electricity_access_pct": 59.3, "internet_use_pct": 64.87460327, "account_pct": 72.9187672893525, "mobile_money_pct": 48.4473580646797, "kit_usd": null, "monthly_usd": null, "price_basis": "no price on file", "subscribers_latest": null, "subscribers_date": null, "months_since_launch": null}], "engine_outputs": [{"country": "Nigeria", "role": "measured", "households_start": 45576589.0, "after_electricity": 27892872.0, "after_kit_affordability": 13500559.0, "after_monthly_affordability": 13500559.0, "after_payment_access": 8540636.0, "after_seller_access": 5124382.0, "after_capacity_availability": 4027764.0, "after_installation_confidence_final_pool": 2819435.0, "able_pool": 2819435.0, "actual_subscribers": 98642.0, "subscribers_date": "2026-06-30", "conversion_pct": 3.5, "status_note": "computed", "pool_note": null}, {"country": "Kenya", "role": "measured", "households_start": 14189488.0, "after_electricity": 10812390.0, "after_kit_affordability": 2726108.0, "after_monthly_affordability": 2726108.0, "after_payment_access": 2456766.0, "after_seller_access": 1474060.0, "after_capacity_availability": 1146818.0, "after_installation_confidence_final_pool": 802773.0, "able_pool": 802773.0, "actual_subscribers": 27616.0, "subscribers_date": "2026-06-30", "conversion_pct": 3.44, "status_note": "computed", "pool_note": null}, {"country": "Ghana", "role": "measured", "households_start": 8606854.0, "after_electricity": 7909699.0, "after_kit_affordability": 2015836.0, "after_monthly_affordability": 1887182.0, "after_payment_access": 1533204.0, "after_seller_access": 919922.0, "after_capacity_availability": 433283.0, "after_installation_confidence_final_pool": 303298.0, "able_pool": 303298.0, "actual_subscribers": 22706.0, "subscribers_date": "2025-12-31", "conversion_pct": 7.49, "status_note": "computed", "pool_note": null}, {"country": "Rwanda", "role": "measured", "households_start": 3245226.0, "after_electricity": 2073699.0, "after_kit_affordability": 245396.0, "after_monthly_affordability": 245396.0, "after_payment_access": 122747.0, "after_seller_access": 73648.0, "after_capacity_availability": 73648.0, "after_installation_confidence_final_pool": 51554.0, "able_pool": 51554.0, "actual_subscribers": 3969.0, "subscribers_date": "2026-06-30", "conversion_pct": 7.7, "status_note": "computed", "pool_note": null}, {"country": "Benin", "role": "measured", "households_start": 3013068.0, "after_electricity": 1777710.0, "after_kit_affordability": 249031.0, "after_monthly_affordability": 249031.0, "after_payment_access": 129106.0, "after_seller_access": 77463.0, "after_capacity_availability": 77463.0, "after_installation_confidence_final_pool": 54224.0, "able_pool": 54224.0, "actual_subscribers": 3063.0, "subscribers_date": "2026-09-30", "conversion_pct": 5.65, "status_note": "computed", "pool_note": null}, {"country": "Zimbabwe", "role": "annex_category_count", "households_start": 4265224.0, "after_electricity": 2644439.0, "after_kit_affordability": 983977.0, "after_monthly_affordability": 983977.0, "after_payment_access": 487281.0, "after_seller_access": 292369.0, "after_capacity_availability": 248513.0, "after_installation_confidence_final_pool": 173959.0, "able_pool": 173959.0, "actual_subscribers": 86488.0, "subscribers_date": "2026-03-31", "conversion_pct": 49.72, "status_note": "computed", "pool_note": null}, {"country": "Botswana", "role": "annex_secondary_count", "households_start": null, "after_electricity": null, "after_kit_affordability": null, "after_monthly_affordability": null, "after_payment_access": null, "after_seller_access": null, "after_capacity_availability": null, "after_installation_confidence_final_pool": null, "able_pool": null, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "inputs incomplete; named in the build report, never filled by invention", "pool_note": null}, {"country": "Cabo Verde", "role": "annex_derived_count", "households_start": null, "after_electricity": null, "after_kit_affordability": null, "after_monthly_affordability": null, "after_payment_access": null, "after_seller_access": null, "after_capacity_availability": null, "after_installation_confidence_final_pool": null, "able_pool": null, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "inputs incomplete; named in the build report, never filled by invention", "pool_note": null}, {"country": "Guinea", "role": "entry_case", "households_start": 2459131.0, "after_electricity": 1323012.0, "after_kit_affordability": 726622.0, "after_monthly_affordability": 662462.0, "after_payment_access": 238804.0, "after_seller_access": 143283.0, "after_capacity_availability": 121790.0, "after_installation_confidence_final_pool": 85253.0, "able_pool": 85253.0, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "computed", "pool_note": "GDP funnel pool, for cross country comparison on one method. The Guinea survey build (EHCVM) pool is 240,716 households national and 288,708 by area; the simulator uses the survey build, and the two builds are never mixed inside one figure."}, {"country": "Senegal", "role": "launched_no_count", "households_start": 2280960.0, "after_electricity": 1890916.0, "after_kit_affordability": 1312891.0, "after_monthly_affordability": 1253522.0, "after_payment_access": 958454.0, "after_seller_access": 575073.0, "after_capacity_availability": 488812.0, "after_installation_confidence_final_pool": 342168.0, "able_pool": 342168.0, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "computed", "pool_note": null}, {"country": "Mozambique", "role": "launched_no_count", "households_start": null, "after_electricity": null, "after_kit_affordability": null, "after_monthly_affordability": null, "after_payment_access": null, "after_seller_access": null, "after_capacity_availability": null, "after_installation_confidence_final_pool": null, "able_pool": null, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "inputs incomplete; named in the build report, never filled by invention", "pool_note": null}, {"country": "Malawi", "role": "launched_no_count", "households_start": null, "after_electricity": null, "after_kit_affordability": null, "after_monthly_affordability": null, "after_payment_access": null, "after_seller_access": null, "after_capacity_availability": null, "after_installation_confidence_final_pool": null, "able_pool": null, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "inputs incomplete; named in the build report, never filled by invention", "pool_note": null}, {"country": "Zambia", "role": "launched_no_count", "households_start": null, "after_electricity": null, "after_kit_affordability": null, "after_monthly_affordability": null, "after_payment_access": null, "after_seller_access": null, "after_capacity_availability": null, "after_installation_confidence_final_pool": null, "able_pool": null, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "inputs incomplete; named in the build report, never filled by invention", "pool_note": null}, {"country": "Sierra Leone", "role": "launched_no_count", "households_start": null, "after_electricity": null, "after_kit_affordability": null, "after_monthly_affordability": null, "after_payment_access": null, "after_seller_access": null, "after_capacity_availability": null, "after_installation_confidence_final_pool": null, "able_pool": null, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "inputs incomplete; named in the build report, never filled by invention", "pool_note": null}, {"country": "Guinea-Bissau", "role": "launched_no_count", "households_start": null, "after_electricity": null, "after_kit_affordability": null, "after_monthly_affordability": null, "after_payment_access": null, "after_seller_access": null, "after_capacity_availability": null, "after_installation_confidence_final_pool": null, "able_pool": null, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "inputs incomplete; named in the build report, never filled by invention", "pool_note": null}, {"country": "South Africa", "role": "not_launched", "households_start": null, "after_electricity": null, "after_kit_affordability": null, "after_monthly_affordability": null, "after_payment_access": null, "after_seller_access": null, "after_capacity_availability": null, "after_installation_confidence_final_pool": null, "able_pool": null, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "inputs incomplete; named in the build report, never filled by invention", "pool_note": null}, {"country": "Namibia", "role": "not_launched", "households_start": null, "after_electricity": null, "after_kit_affordability": null, "after_monthly_affordability": null, "after_payment_access": null, "after_seller_access": null, "after_capacity_availability": null, "after_installation_confidence_final_pool": null, "able_pool": null, "actual_subscribers": null, "subscribers_date": null, "conversion_pct": null, "status_note": "inputs incomplete; named in the build report, never filled by invention", "pool_note": null}], "baseline_paths": [{"country": "Nigeria", "role": "measured", "baseline_year_1": 123302.0, "baseline_year_2": 154128.0, "baseline_year_3": 192660.0, "growth_used": "capped observed CAGR"}, {"country": "Kenya", "role": "measured", "baseline_year_1": 34520.0, "baseline_year_2": 43150.0, "baseline_year_3": 53938.0, "growth_used": "capped observed CAGR"}, {"country": "Ghana", "role": "measured", "baseline_year_1": 28382.0, "baseline_year_2": 35478.0, "baseline_year_3": 44348.0, "growth_used": "capped observed CAGR"}, {"country": "Rwanda", "role": "measured", "baseline_year_1": 4211.0, "baseline_year_2": 4468.0, "baseline_year_3": 4741.0, "growth_used": "capped observed CAGR"}, {"country": "Benin", "role": "measured", "baseline_year_1": 3829.0, "baseline_year_2": 4786.0, "baseline_year_3": 5982.0, "growth_used": "capped observed CAGR"}, {"country": "Zimbabwe", "role": "annex_category_count", "baseline_year_1": 108110.0, "baseline_year_2": 135138.0, "baseline_year_3": 168922.0, "growth_used": "capped observed CAGR"}, {"country": "Botswana", "role": "annex_secondary_count", "baseline_year_1": 31890.0, "baseline_year_2": 39862.0, "baseline_year_3": 49828.0, "growth_used": "capped observed CAGR"}, {"country": "Cabo Verde", "role": "annex_derived_count", "baseline_year_1": 5440.0, "baseline_year_2": 6800.0, "baseline_year_3": 8500.0, "growth_used": "capped observed CAGR"}, {"country": "Guinea", "role": "entry_case", "baseline_year_1": null, "baseline_year_2": null, "baseline_year_3": null, "growth_used": null}, {"country": "Senegal", "role": "launched_no_count", "baseline_year_1": null, "baseline_year_2": null, "baseline_year_3": null, "growth_used": null}, {"country": "Mozambique", "role": "launched_no_count", "baseline_year_1": null, "baseline_year_2": null, "baseline_year_3": null, "growth_used": null}, {"country": "Malawi", "role": "launched_no_count", "baseline_year_1": null, "baseline_year_2": null, "baseline_year_3": null, "growth_used": null}, {"country": "Zambia", "role": "launched_no_count", "baseline_year_1": null, "baseline_year_2": null, "baseline_year_3": null, "growth_used": null}, {"country": "Sierra Leone", "role": "launched_no_count", "baseline_year_1": null, "baseline_year_2": null, "baseline_year_3": null, "growth_used": null}, {"country": "Guinea-Bissau", "role": "launched_no_count", "baseline_year_1": null, "baseline_year_2": null, "baseline_year_3": null, "growth_used": null}, {"country": "South Africa", "role": "not_launched", "baseline_year_1": null, "baseline_year_2": null, "baseline_year_3": null, "growth_used": null}, {"country": "Namibia", "role": "not_launched", "baseline_year_1": null, "baseline_year_2": null, "baseline_year_3": null, "growth_used": null}], "first_month_cap_rows": [{"market": "Guinea", "measure": "first month cash outlay GNF", "shape": "outright", "cap": "cap 500000", "margin": null, "value": 3392685}, {"market": "Guinea", "measure": "subsidy to cap GNF", "shape": "outright", "cap": "cap 500000", "margin": null, "value": 2892685}, {"market": "Guinea", "measure": "subsidy to cap USD", "shape": "outright", "cap": "cap 500000", "margin": null, "value": 327.2}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 500000", "margin": 0.25, "value": 36}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "outright", "cap": "cap 500000", "margin": 0.25, "value": 31}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 500000", "margin": 0.35, "value": 25}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "outright", "cap": "cap 500000", "margin": 0.35, "value": 22}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 500000", "margin": 0.5, "value": 17}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "outright", "cap": "cap 500000", "margin": 0.5, "value": 16}, {"market": "Guinea", "measure": "first month cash outlay GNF", "shape": "outright", "cap": "cap 300000", "margin": null, "value": 3392685}, {"market": "Guinea", "measure": "subsidy to cap GNF", "shape": "outright", "cap": "cap 300000", "margin": null, "value": 3092685}, {"market": "Guinea", "measure": "subsidy to cap USD", "shape": "outright", "cap": "cap 300000", "margin": null, "value": 349.82}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 300000", "margin": 0.25, "value": "never within 36 months"}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "outright", "cap": "cap 300000", "margin": 0.25, "value": 33}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 300000", "margin": 0.35, "value": 27}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "outright", "cap": "cap 300000", "margin": 0.35, "value": 24}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 300000", "margin": 0.5, "value": 18}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "outright", "cap": "cap 300000", "margin": 0.5, "value": 17}, {"market": "Guinea", "measure": "first month cash outlay GNF", "shape": "rental led", "cap": "cap 500000", "margin": null, "value": 2770831}, {"market": "Guinea", "measure": "subsidy to cap GNF", "shape": "rental led", "cap": "cap 500000", "margin": null, "value": 2270831}, {"market": "Guinea", "measure": "subsidy to cap USD", "shape": "rental led", "cap": "cap 500000", "margin": null, "value": 256.86}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "rental led", "cap": "cap 500000", "margin": 0.25, "value": 20}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "rental led", "cap": "cap 500000", "margin": 0.25, "value": 19}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "rental led", "cap": "cap 500000", "margin": 0.35, "value": 15}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "rental led", "cap": "cap 500000", "margin": 0.35, "value": 14}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "rental led", "cap": "cap 500000", "margin": 0.5, "value": 10}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "rental led", "cap": "cap 500000", "margin": 0.5, "value": 10}, {"market": "Guinea", "measure": "first month cash outlay GNF", "shape": "rental led", "cap": "cap 300000", "margin": null, "value": 2770831}, {"market": "Guinea", "measure": "subsidy to cap GNF", "shape": "rental led", "cap": "cap 300000", "margin": null, "value": 2470831}, {"market": "Guinea", "measure": "subsidy to cap USD", "shape": "rental led", "cap": "cap 300000", "margin": null, "value": 279.48}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "rental led", "cap": "cap 300000", "margin": 0.25, "value": 22}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "rental led", "cap": "cap 300000", "margin": 0.25, "value": 20}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "rental led", "cap": "cap 300000", "margin": 0.35, "value": 16}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "rental led", "cap": "cap 300000", "margin": 0.35, "value": 15}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "rental led", "cap": "cap 300000", "margin": 0.5, "value": 11}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "rental led", "cap": "cap 300000", "margin": 0.5, "value": 11}, {"market": "Guinea", "measure": "first month cash outlay GNF", "shape": "instalment led", "cap": "cap 500000", "margin": null, "value": 2825000}, {"market": "Guinea", "measure": "subsidy to cap GNF", "shape": "instalment led", "cap": "cap 500000", "margin": null, "value": 2325000}, {"market": "Guinea", "measure": "subsidy to cap USD", "shape": "instalment led", "cap": "cap 500000", "margin": null, "value": 262.99}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 500000", "margin": 0.25, "value": 26}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "instalment led", "cap": "cap 500000", "margin": 0.25, "value": 23}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 500000", "margin": 0.35, "value": 19}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "instalment led", "cap": "cap 500000", "margin": 0.35, "value": 17}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 500000", "margin": 0.5, "value": 13}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "instalment led", "cap": "cap 500000", "margin": 0.5, "value": 12}, {"market": "Guinea", "measure": "first month cash outlay GNF", "shape": "instalment led", "cap": "cap 300000", "margin": null, "value": 2825000}, {"market": "Guinea", "measure": "subsidy to cap GNF", "shape": "instalment led", "cap": "cap 300000", "margin": null, "value": 2525000}, {"market": "Guinea", "measure": "subsidy to cap USD", "shape": "instalment led", "cap": "cap 300000", "margin": null, "value": 285.61}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 300000", "margin": 0.25, "value": 29}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "instalment led", "cap": "cap 300000", "margin": 0.25, "value": 25}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 300000", "margin": 0.35, "value": 20}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "instalment led", "cap": "cap 300000", "margin": 0.35, "value": 18}, {"market": "Guinea", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 300000", "margin": 0.5, "value": 14}, {"market": "Guinea", "measure": "break even month, subsidy only, no churn", "shape": "instalment led", "cap": "cap 300000", "margin": 0.5, "value": 13}, {"market": "Guinea", "measure": "first month cash outlay GNF, allowance low", "shape": "outright", "cap": "cap 500000", "margin": null, "value": 3585873}, {"market": "Guinea", "measure": "subsidy to cap GNF, allowance low", "shape": "outright", "cap": "cap 500000", "margin": null, "value": 3085873}, {"market": "Guinea", "measure": "first month cash outlay GNF, allowance high", "shape": "outright", "cap": "cap 500000", "margin": null, "value": 3754913}, {"market": "Guinea", "measure": "subsidy to cap GNF, allowance high", "shape": "outright", "cap": "cap 500000", "margin": null, "value": 3254913}, {"market": "Guinea", "measure": "first month cash outlay GNF, allowance low", "shape": "outright", "cap": "cap 300000", "margin": null, "value": 3585873}, {"market": "Guinea", "measure": "subsidy to cap GNF, allowance low", "shape": "outright", "cap": "cap 300000", "margin": null, "value": 3285873}, {"market": "Guinea", "measure": "first month cash outlay GNF, allowance high", "shape": "outright", "cap": "cap 300000", "margin": null, "value": 3754913}, {"market": "Guinea", "measure": "subsidy to cap GNF, allowance high", "shape": "outright", "cap": "cap 300000", "margin": null, "value": 3454913}, {"market": "Ghana", "measure": "first month cash outlay GHS", "shape": "outright", "cap": "cap 500000 GNF equiv", "margin": null, "value": 4600}, {"market": "Ghana", "measure": "subsidy to cap GHS", "shape": "outright", "cap": "cap 500000 GNF equiv", "margin": null, "value": 3963}, {"market": "Ghana", "measure": "subsidy to cap USD", "shape": "outright", "cap": "cap 500000 GNF equiv", "margin": null, "value": 351.95}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 500000 GNF equiv", "margin": 0.25, "value": "never within 36 months"}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 500000 GNF equiv", "margin": 0.35, "value": 27}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 500000 GNF equiv", "margin": 0.5, "value": 19}, {"market": "Ghana", "measure": "first month cash outlay GHS", "shape": "outright", "cap": "cap 300000 GNF equiv", "margin": null, "value": 4600}, {"market": "Ghana", "measure": "subsidy to cap GHS", "shape": "outright", "cap": "cap 300000 GNF equiv", "margin": null, "value": 4218}, {"market": "Ghana", "measure": "subsidy to cap USD", "shape": "outright", "cap": "cap 300000 GNF equiv", "margin": null, "value": 374.6}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 300000 GNF equiv", "margin": 0.25, "value": "never within 36 months"}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 300000 GNF equiv", "margin": 0.35, "value": 29}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "outright", "cap": "cap 300000 GNF equiv", "margin": 0.5, "value": 20}, {"market": "Ghana", "measure": "first month cash outlay GHS", "shape": "instalment led", "cap": "cap 500000 GNF equiv", "margin": null, "value": 1283.33}, {"market": "Ghana", "measure": "subsidy to cap GHS", "shape": "instalment led", "cap": "cap 500000 GNF equiv", "margin": null, "value": 646}, {"market": "Ghana", "measure": "subsidy to cap USD", "shape": "instalment led", "cap": "cap 500000 GNF equiv", "margin": null, "value": 57.37}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 500000 GNF equiv", "margin": 0.25, "value": 4}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 500000 GNF equiv", "margin": 0.35, "value": 3}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 500000 GNF equiv", "margin": 0.5, "value": 3}, {"market": "Ghana", "measure": "first month cash outlay GHS", "shape": "instalment led", "cap": "cap 300000 GNF equiv", "margin": null, "value": 1283.33}, {"market": "Ghana", "measure": "subsidy to cap GHS", "shape": "instalment led", "cap": "cap 300000 GNF equiv", "margin": null, "value": 901}, {"market": "Ghana", "measure": "subsidy to cap USD", "shape": "instalment led", "cap": "cap 300000 GNF equiv", "margin": null, "value": 80.02}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 300000 GNF equiv", "margin": 0.25, "value": 5}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 300000 GNF equiv", "margin": 0.35, "value": 4}, {"market": "Ghana", "measure": "break even month, subsidy only, churn central", "shape": "instalment led", "cap": "cap 300000 GNF equiv", "margin": 0.5, "value": 3}]};</script>
+<script>
+let DATA = null;
+function fmt(n){ return (n === null || n === undefined) ? null : Number(n).toLocaleString('en-US', {maximumFractionDigits: 2}); }
+function cell(v){ return (v === null || v === undefined || v === '') ? '<span class="missing">not computed</span>' : v; }
+function byCountry(rows, name){ return rows.find(r => r.country === name) || {}; }
+function stageLabel(m){
+  if (m.country === 'Guinea') return ['Entry case, not launched yet', 'entry'];
+  if (m.status === 'launched') return ['Launched' + (m.launch_date ? ', ' + m.launch_date : ''), ''];
+  if (m.status === 'launched_unverified_date') return ['Launched, launch date not verified', ''];
+  if (m.status === 'not_launched') return ['Not launched', 'notyet'];
+  return [m.status || 'unknown', ''];
+}
+function headline(m, out){
+  if (out.status_note && out.status_note !== 'computed')
+    return 'Engine pool not computed: inputs incomplete in the file.';
+  let bits = [];
+  if (out.able_pool !== null && out.able_pool !== undefined) bits.push('Able pool ' + fmt(out.able_pool) + ' households');
+  if (out.actual_subscribers) bits.push(fmt(out.actual_subscribers) + ' subscribers' + (out.subscribers_date ? ' at ' + out.subscribers_date : ''));
+  if (out.conversion_pct !== null && out.conversion_pct !== undefined) bits.push('conversion ' + out.conversion_pct + ' percent');
+  if (m.country === 'Guinea') bits.push('no legal subscribers yet, so the do nothing baseline is zero');
+  return bits.join('. ') + '.';
+}
+function renderMap(){
+  const groups = [['Already selling', []], ['Entry case', []], ['Not launched', []]];
+  DATA.markets.forEach(m => {
+    const out = byCountry(DATA.engine_outputs, m.country);
+    const card = '<div class="market"><h3>' + m.country + '</h3>' +
+      '<span class="stage ' + stageLabel(m)[1] + '">' + stageLabel(m)[0] + '</span>' +
+      '<p>' + headline(m, out) + '</p>' +
+      '<p class="note">Households: ' + cell(fmt(m.households)) + '<br>' +
+      'Kit price: ' + (m.kit_usd ? fmt(m.kit_usd) + ' USD' : cell(null)) + '<br>' +
+      'Monthly price: ' + (m.monthly_usd ? fmt(m.monthly_usd) + ' USD' : cell(null)) + '</p></div>';
+    if (m.country === 'Guinea') groups[1][1].push(card);
+    else if (m.status === 'not_launched') groups[2][1].push(card);
+    else groups[0][1].push(card);
+  });
+  document.getElementById('mapgroups').innerHTML = groups.map(g =>
+    '<h3>' + g[0] + ' (' + g[1].length + ')</h3><div class="mapgrid">' + g[1].join('') + '</div>').join('');
+}
+function bestBreakEven(country){
+  let best = null;
+  DATA.first_month_cap_rows.forEach(r => {
+    if (r.market !== country) return;
+    if (!String(r.measure).startsWith('break even month')) return;
+    const v = parseInt(r.value, 10);
+    if (!isNaN(v) && (best === null || v < best)) best = v;
+  });
+  DATA.cap_tests.forEach(r => {
+    if (country !== 'Guinea') return;
+    [0.25, 0.35, 0.5].forEach(mg => {
+      const v = r['break_even_month_margin_' + mg];
+      if (typeof v === 'number' && (best === null || v < best)) best = v;
+    });
+  });
+  return best;
+}
+let compareRows = [], leverRows = [];
+function renderCompare(){
+  compareRows = DATA.markets.map(m => {
+    const out = byCountry(DATA.engine_outputs, m.country);
+    const base = byCountry(DATA.baseline_paths, m.country);
+    return { country: m.country, stage: stageLabel(m)[0],
+      able_pool: out.able_pool, actual: out.actual_subscribers,
+      conversion: out.conversion_pct, kit: m.kit_usd, monthly: m.monthly_usd,
+      base3: base.baseline_year_3, bestbe: bestBreakEven(m.country) };
+  });
+  drawCompare();
+  const baseRow = DATA.scenarios.find(r => r.shape === 'outright' && !r.power_bundle &&
+    r.distribution_bn_per_year === 0 && r.margin === 0.35 &&
+    r.monthly_price_gnf === Math.max.apply(null, DATA.scenarios.filter(s => s.shape === 'outright').map(s => s.monthly_price_gnf)));
+  leverRows = DATA.scenarios.filter(r => r.margin === 0.35).map(r => ({
+    shape: r.shape, price: r.monthly_price_gnf, power: r.power_bundle ? 'On' : 'Off',
+    dist: r.distribution_bn_per_year, y3: r.subscribers_year_3,
+    gain: baseRow ? r.subscribers_year_3 - baseRow.subscribers_year_3 : null,
+    be: (typeof r.break_even_month === 'number') ? r.break_even_month : 9999,
+    beLabel: r.break_even_month }));
+  drawLevers();
+}
+function sortBy(rows, key, dir){
+  rows.sort((a, b) => {
+    const x = a[key], y = b[key];
+    if (x === null || x === undefined) return 1;
+    if (y === null || y === undefined) return -1;
+    return (typeof x === 'number' && typeof y === 'number') ? dir * (x - y) : dir * String(x).localeCompare(String(y));
+  });
+}
+function drawCompare(){
+  document.querySelector('#compare-markets tbody').innerHTML = compareRows.map(r =>
+    '<tr><td>' + r.country + '</td><td style="text-align:left">' + r.stage + '</td><td>' + cell(fmt(r.able_pool)) +
+    '</td><td>' + cell(fmt(r.actual)) + '</td><td>' + cell(r.conversion) + '</td><td>' + cell(fmt(r.kit)) +
+    '</td><td>' + cell(fmt(r.monthly)) + '</td><td>' + cell(fmt(r.base3)) + '</td><td>' +
+    (r.bestbe === null ? cell(null) : r.bestbe) + '</td></tr>').join('');
+}
+function drawLevers(){
+  document.querySelector('#compare-levers tbody').innerHTML = leverRows.map(r =>
+    '<tr><td>' + r.shape + '</td><td>' + fmt(r.price) + '</td><td>' + r.power + '</td><td>' + r.dist +
+    '</td><td>' + fmt(r.y3) + '</td><td>' + fmt(r.gain) + '</td><td>' + r.beLabel + '</td></tr>').join('');
+}
+function wireSort(tableId, rows, draw){
+  let dir = 1, last = null;
+  document.querySelectorAll('#' + tableId + ' th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.key;
+      dir = (key === last) ? -dir : 1; last = key;
+      sortBy(rows, key, dir); draw();
+    });
+  });
+}
+function baselineRow(shape, margin){
+  const rows = DATA.scenarios.filter(r => r.shape === shape && !r.power_bundle &&
+    r.distribution_bn_per_year === 0 && r.margin === margin);
+  rows.sort((a, b) => b.monthly_price_gnf - a.monthly_price_gnf);
+  return rows[0];
+}
+function pick(){
+  const shape = document.getElementById('shape').value;
+  const power = document.getElementById('power').value === 'true';
+  const margin = parseFloat(document.getElementById('margin').value);
+  const dist = parseFloat(document.getElementById('dist').value);
+  const rows = DATA.scenarios.filter(r => r.shape === shape && r.power_bundle === power && r.margin === margin && r.distribution_bn_per_year === dist);
+  rows.sort((a, b) => a.monthly_price_gnf - b.monthly_price_gnf);
+  const row = document.getElementById('mult').value === 'cut' ? rows[0] : rows[rows.length - 1];
+  const base = baselineRow('outright', margin);
+  document.getElementById('y1').textContent = fmt(row.subscribers_year_1);
+  document.getElementById('y2').textContent = fmt(row.subscribers_year_2);
+  document.getElementById('y3').textContent = fmt(row.subscribers_year_3);
+  if (base) {
+    document.getElementById('g1').textContent = '(gain over outright baseline: ' + fmt(row.subscribers_year_1 - base.subscribers_year_1) + ')';
+    document.getElementById('g2').textContent = '(gain over outright baseline: ' + fmt(row.subscribers_year_2 - base.subscribers_year_2) + ')';
+    document.getElementById('g3').textContent = '(gain over outright baseline: ' + fmt(row.subscribers_year_3 - base.subscribers_year_3) + ')';
+  }
+  document.getElementById('cashin').textContent = row.cash_in_36m_gnf_bn;
+  document.getElementById('expo').textContent = row.exposure_36m_gnf_bn;
+  document.getElementById('contrib').textContent = row.contribution_36m_gnf_bn;
+  document.getElementById('be').textContent = row.break_even_month;
+  document.getElementById('usedprice').textContent = 'Monthly price used: ' + fmt(row.monthly_price_gnf) + ' GNF.';
+}
+function marketBlock(country){
+  const m = byCountry(DATA.markets, country);
+  const out = byCountry(DATA.engine_outputs, country);
+  const base = byCountry(DATA.baseline_paths, country);
+  return '<p>Stage: ' + stageLabel(m)[0] + '. Households: ' + cell(fmt(m.households)) +
+    '. Able pool: ' + cell(fmt(out.able_pool)) + ' households. Subscribers now: ' +
+    cell(fmt(out.actual_subscribers)) + (out.subscribers_date ? ' (at ' + out.subscribers_date + ')' : '') +
+    '. Conversion: ' + (out.conversion_pct !== null && out.conversion_pct !== undefined ? out.conversion_pct + ' percent' : cell(null)) + '.</p>' +
+    (country === 'Guinea'
+      ? '<p>Do nothing baseline: zero subscribers in every year, because there is no legal service yet. The baseline file leaves the cells blank for that reason; the country engine states the baseline is zero.</p>'
+      : '<p>Do nothing baseline, subscribers at each year end: year 1 ' + cell(fmt(base.baseline_year_1)) +
+        ', year 2 ' + cell(fmt(base.baseline_year_2)) + ', year 3 ' + cell(fmt(base.baseline_year_3)) + '.</p>') +
+    (out.pool_note ? '<p class="note">' + out.pool_note + '</p>' : '');
+}
+function leverBlock(country){
+  const m = byCountry(DATA.markets, country);
+  return '<p>Kit price (the kit part of the first payment): ' + (m.kit_usd ? fmt(m.kit_usd) + ' USD' : cell(null)) +
+    '. Monthly price: ' + (m.monthly_usd ? fmt(m.monthly_usd) + ' USD' : cell(null)) +
+    '.</p><p class="note">Price basis on file: ' + (m.price_basis || 'none') + '.</p>';
+}
+function capRowsFor(country){
+  return DATA.first_month_cap_rows.filter(r => r.market === country);
+}
+function renderCases(){
+  document.getElementById('guinea-market').innerHTML = marketBlock('Guinea');
+  document.getElementById('ghana-levers').innerHTML = leverBlock('Ghana') +
+    '<p>Shapes with computed first month figures for Ghana: outright and instalment led, in the table below.</p>';
+  const g = capRowsFor('Ghana');
+  const gOut = g.filter(r => !String(r.measure).startsWith('break even')).map(r =>
+    '<tr><td>' + r.shape + '</td><td>' + r.cap + '</td><td>' + r.measure + '</td><td>' + r.value + '</td></tr>').join('');
+  const gBe = g.filter(r => String(r.measure).startsWith('break even')).map(r =>
+    '<tr><td>' + r.shape + '</td><td>' + r.cap + '</td><td>' + r.margin + '</td><td>' + r.value + '</td></tr>').join('');
+  document.getElementById('ghana-outputs').innerHTML = marketBlock('Ghana') +
+    '<h4>Subsidy per family (from the Ghana cap rows)</h4>' +
+    '<table><thead><tr><th>Shape</th><th>Cap</th><th>Measure</th><th>Value</th></tr></thead><tbody>' + gOut + '</tbody></table>' +
+    '<h4>Break even month, subsidy only (from the Ghana cap rows)</h4>' +
+    '<table><thead><tr><th>Shape</th><th>Cap</th><th>Margin</th><th>Break even month</th></tr></thead><tbody>' + gBe + '</tbody></table>';
+  document.getElementById('kenya-levers').innerHTML = leverBlock('Kenya');
+  document.getElementById('kenya-outputs').innerHTML = marketBlock('Kenya') +
+    '<p>Subsidy per family: <span class="missing">not computed</span>. Break even month: <span class="missing">not computed</span>.</p>';
+  document.getElementById('ghana-caps').querySelector('tbody').innerHTML =
+    capRowsFor('Ghana').map(r => '<tr><td>' + r.shape + '</td><td>' + r.cap + '</td><td>' +
+      r.measure + '</td><td>' + (r.margin === null || r.margin === undefined ? '' : r.margin) + '</td><td>' + r.value + '</td></tr>').join('');
+}
+function renderCaps(){
+  document.querySelectorAll('.captable').forEach(table => {
+    const cap = parseInt(table.dataset.cap, 10);
+    table.querySelector('tbody').innerHTML = DATA.cap_tests.filter(r => r.cap_gnf === cap).map(r =>
+      '<tr><td>' + r.shape + '</td><td>' + fmt(r.full_first_month_gnf) + '</td><td>' + fmt(r.subsidy_per_family_gnf) +
+      '</td><td>' + r.subsidy_per_family_usd + '</td><td>' + fmt(r.subscribers_year_3_at_cap) + '</td><td>' +
+      fmt(r.gain_over_outright_baseline_year_3) + '</td><td>' + r['break_even_month_margin_0.25'] + '</td><td>' +
+      r['break_even_month_margin_0.35'] + '</td><td>' + r['break_even_month_margin_0.5'] + '</td></tr>').join('');
+  });
+  const p = DATA.guinea_prices || {};
+  document.getElementById('guinea-prices').textContent =
+    'Guinea prices on file: first payment outright ' + fmt(p.first_payment_outright_gnf) + ' GNF; Lite month ' +
+    fmt(p.lite_month_gnf) + ' GNF; exchange rate ' + p.rate_gnf_per_usd + ' GNF per USD (' + (p.rate_date || '') + ').';
+}
+function init(d){
+  DATA = d;
+  document.getElementById('provenance').textContent =
+    'Source of record: ' + (DATA.source || 'the engine') + ', data generated ' + (DATA.generated || 'on file') +
+    '. Served live from results/engine and data/engine files by dashboard/server.py.';
+  renderMap(); renderCompare(); renderCases(); renderCaps(); pick();
+  wireSort('compare-markets', compareRows, drawCompare);
+  wireSort('compare-levers', leverRows, drawLevers);
+  ['shape','mult','power','margin','dist'].forEach(id =>
+    document.getElementById(id).addEventListener('change', pick));
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('view-' + b.dataset.view).classList.add('active');
+  }));
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.case').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('case-' + b.dataset.case).classList.add('active');
+  }));
+}
+if (window.__DASHBOARD_DATA__) { init(window.__DASHBOARD_DATA__); }
+else { fetch('data.json').then(r => r.json()).then(init); }
+</script>
+</body>
+</html>
