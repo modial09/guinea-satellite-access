@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Starlink Africa Decision Engine: Guinea dashboard</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 960px; padding: 0 1rem; color: #1a1a2e; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+  .card { border: 1px solid #c9c9d4; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  label { display: block; margin: 0.6rem 0 0.2rem; font-weight: bold; }
+  select { font-size: 1rem; padding: 0.3rem; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+  th, td { border: 1px solid #c9c9d4; padding: 0.4rem 0.6rem; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  .big { font-size: 1.3rem; font-weight: bold; }
+  .note { color: #444; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<h1>Starlink Africa Decision Engine: Guinea dashboard</h1>
+<p>This page reads the engine's own computed results. The Python simulator
+(src/engine/simulator.py) is the source of record; this page only displays it.
+Every number is a model output on stated assumptions, not a measurement.</p>
+
+<h2>Words used on this page</h2>
+<p><strong>Shape</strong> means how the household pays for the kit: outright
+(pays in full), instalments (pays over months), or rental (never buys the kit
+and pays rent on top of the service price). <strong>Margin after support
+cost</strong> means what is left from each month's price after the direct cost
+of serving and supporting the customer. <strong>Exposure</strong> means money
+the operator puts at risk per subscriber and must recover. <strong>Break even
+month</strong> means the first month in which total contribution covers total
+exposure plus distribution spend. <strong>Subsidy per family</strong> means
+the money the operator must add so a family's first month costs no more than
+the cap. GNF means Guinean francs.</p>
+
+<div class="card">
+<h2>Levers</h2>
+<div class="grid">
+<div>
+<label for="shape">Shape</label>
+<select id="shape">
+  <option value="rental">Rental</option>
+  <option value="instalment">Instalments</option>
+  <option value="outright">Outright</option>
+</select>
+<label for="mult">Monthly price</label>
+<select id="mult">
+  <option value="530831">Full price</option>
+  <option value="398123">25 percent cut</option>
+</select>
+</div>
+<div>
+<label for="power">Power bundle</label>
+<select id="power">
+  <option value="false">Off</option>
+  <option value="true">On</option>
+</select>
+<label for="margin">Margin after support cost</label>
+<select id="margin">
+  <option value="0.25">25 percent</option>
+  <option value="0.35" selected>35 percent</option>
+  <option value="0.5">50 percent</option>
+</select>
+<label for="dist">Distribution spend</label>
+<select id="dist">
+  <option value="0">None</option>
+  <option value="1">1 billion GNF a year</option>
+</select>
+</div>
+</div>
+<p class="note">The monthly price options follow the selected shape's own
+price in the data. Where a cut price is not in the computed grid for a shape,
+the closest computed row is shown and the price printed is the one used.</p>
+</div>
+
+<div class="card">
+<h2>Result</h2>
+<p>Subscribers, end of year 1: <span class="big" id="y1"></span></p>
+<p>Subscribers, end of year 2: <span class="big" id="y2"></span></p>
+<p>Subscribers, end of year 3: <span class="big" id="y3"></span></p>
+<p>Cash in over 36 months: <span class="big" id="cashin"></span> billion GNF</p>
+<p>Exposure over 36 months: <span class="big" id="expo"></span> billion GNF</p>
+<p>Contribution over 36 months: <span class="big" id="contrib"></span> billion GNF</p>
+<p>Break even month: <span class="big" id="be"></span></p>
+<p class="note" id="usedprice"></p>
+</div>
+
+<div class="card">
+<h2>The first month cap tests</h2>
+<p>The user's named test: a Guinea family pays no more than 500,000 GNF, or
+300,000 GNF, in the first month, everything included. Full method and the
+disagreement between the programme's two Guinea builds are in
+results/engine/SIMULATOR.md.</p>
+<table id="caps"><thead><tr>
+<th>Shape</th><th>Cap (GNF)</th><th>Subsidy per family (GNF)</th>
+<th>Subscribers, year 3</th><th>Gain over outright baseline</th>
+<th>Break even at 25%</th><th>Break even at 35%</th><th>Break even at 50%</th>
+</tr></thead><tbody></tbody></table>
+</div>
+
+<script>
+let DATA = null;
+function fmt(n){ return n.toLocaleString('en-US'); }
+function pick(){
+  const shape = document.getElementById('shape').value;
+  const power = document.getElementById('power').value === 'true';
+  const margin = parseFloat(document.getElementById('margin').value);
+  const dist = parseFloat(document.getElementById('dist').value);
+  const rows = DATA.scenarios.filter(r => r.shape === shape && r.power_bundle === power && r.margin === margin && r.distribution_bn_per_year === dist);
+  const wantCut = document.getElementById('mult').selectedIndex === 1;
+  rows.sort((a,b) => a.monthly_price_gnf - b.monthly_price_gnf);
+  const row = wantCut ? rows[0] : rows[rows.length-1];
+  document.getElementById('y1').textContent = fmt(row.subscribers_year_1);
+  document.getElementById('y2').textContent = fmt(row.subscribers_year_2);
+  document.getElementById('y3').textContent = fmt(row.subscribers_year_3);
+  document.getElementById('cashin').textContent = row.cash_in_36m_gnf_bn;
+  document.getElementById('expo').textContent = row.exposure_36m_gnf_bn;
+  document.getElementById('contrib').textContent = row.contribution_36m_gnf_bn;
+  document.getElementById('be').textContent = row.break_even_month;
+  document.getElementById('usedprice').textContent = 'Monthly price used: ' + fmt(row.monthly_price_gnf) + ' GNF.';
+}
+function renderCaps(){
+  const tb = document.querySelector('#caps tbody');
+  DATA.cap_tests.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + r.shape + '</td><td>' + fmt(r.cap_gnf) + '</td><td>' +
+      fmt(r.subsidy_per_family_gnf) + '</td><td>' + fmt(r.subscribers_year_3_at_cap) + '</td><td>' +
+      fmt(r.gain_over_outright_baseline_year_3) + '</td><td>' + r['break_even_month_margin_0.25'] +
+      '</td><td>' + r['break_even_month_margin_0.35'] + '</td><td>' + r['break_even_month_margin_0.5'] + '</td>';
+    tb.appendChild(tr);
+  });
+}
+fetch('data.json').then(r => r.json()).then(d => {
+  DATA = d; renderCaps(); pick();
+  ['shape','mult','power','margin','dist'].forEach(id =>
+    document.getElementById(id).addEventListener('change', pick));
+});
+</script>
+</body>
+</html>

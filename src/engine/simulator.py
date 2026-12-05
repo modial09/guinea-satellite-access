@@ -204,9 +204,13 @@ def main() -> None:
     inputs = load_inputs()
     rows = []
     for shape in ("rental", "instalment", "outright"):
-        rows.append(run_shape(sim, shape))
-        rows.append(run_shape(sim, shape, power_on=True))
-        rows.append(run_shape(sim, shape, monthly_mult=0.75))
+        for power in (False, True):
+            for mult in (1.0, 0.75):
+                for margin in MARGINS:
+                    for dist in (0.0, 1.0):
+                        rows.append(run_shape(sim, shape, monthly_mult=mult,
+                                              power_on=power, distribution_bn=dist,
+                                              margin=margin))
     scen = pd.DataFrame(rows)
     caps = cap_tests(sim, inputs)
     OUT.mkdir(parents=True, exist_ok=True)
