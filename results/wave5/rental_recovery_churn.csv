@@ -1,0 +1,37 @@
+churn_case,annual_churn_rate,monthly_exit_hazard,expected_paid_months_in_24,margin_after_support_cost,expected_contribution_24mo_gnf,recovers_kit_cost_in_24mo,months_to_recover_survival_weighted,breakeven_margin_after_support_cost_24mo
+no_churn_reference,0.0,0.0,24.0,0.2,2547989,no,26.9,0.2245
+no_churn_reference,0.0,0.0,24.0,0.225,2866487,yes,23.9,0.2245
+no_churn_reference,0.0,0.0,24.0,0.25,3184986,yes,21.6,0.2245
+no_churn_reference,0.0,0.0,24.0,0.3,3821983,yes,18.0,0.2245
+no_churn_reference,0.0,0.0,24.0,0.4,5095978,yes,13.5,0.2245
+no_churn_reference,0.0,0.0,24.0,0.5,6369972,yes,10.8,0.2245
+nigeria_halt_analogue_9p2pct_a_year,0.092,0.00801,21.91,0.2,2326498,no,30.2,0.2459
+nigeria_halt_analogue_9p2pct_a_year,0.092,0.00801,21.91,0.225,2617310,no,26.5,0.2459
+nigeria_halt_analogue_9p2pct_a_year,0.092,0.00801,21.91,0.25,2908122,yes,23.6,0.2459
+nigeria_halt_analogue_9p2pct_a_year,0.092,0.00801,21.91,0.3,3489746,yes,19.3,0.2459
+nigeria_halt_analogue_9p2pct_a_year,0.092,0.00801,21.91,0.4,4652995,yes,14.2,0.2459
+nigeria_halt_analogue_9p2pct_a_year,0.092,0.00801,21.91,0.5,5816244,yes,11.2,0.2459
+kenya_freeze_analogue_10p9pct_a_year_central,0.109,0.00957,21.53,0.2,2286260,no,31.0,0.2502
+kenya_freeze_analogue_10p9pct_a_year_central,0.109,0.00957,21.53,0.225,2572043,no,27.1,0.2502
+kenya_freeze_analogue_10p9pct_a_year_central,0.109,0.00957,21.53,0.25,2857825,no,24.0,0.2502
+kenya_freeze_analogue_10p9pct_a_year_central,0.109,0.00957,21.53,0.3,3429390,yes,19.6,0.2502
+kenya_freeze_analogue_10p9pct_a_year_central,0.109,0.00957,21.53,0.4,4572520,yes,14.4,0.2502
+kenya_freeze_analogue_10p9pct_a_year_central,0.109,0.00957,21.53,0.5,5715650,yes,11.3,0.2502
+kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,0.03774,15.97,0.2,1695715,no,never,0.3373
+kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,0.03774,15.97,0.225,1907680,no,60.8,0.3373
+kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,0.03774,15.97,0.25,2119644,no,43.6,0.3373
+kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,0.03774,15.97,0.3,2543573,no,29.4,0.3373
+kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,0.03774,15.97,0.4,3391430,yes,18.5,0.3373
+kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,0.03774,15.97,0.5,4239288,yes,13.6,0.3373
+payg_collection_benchmark_71p5pct_no_churn,0.0,0.0,17.16,0.2,1821812,no,37.7,0.314
+payg_collection_benchmark_71p5pct_no_churn,0.0,0.0,17.16,0.225,2049538,no,33.5,0.314
+payg_collection_benchmark_71p5pct_no_churn,0.0,0.0,17.16,0.25,2277265,no,30.1,0.314
+payg_collection_benchmark_71p5pct_no_churn,0.0,0.0,17.16,0.3,2732718,no,25.1,0.314
+payg_collection_benchmark_71p5pct_no_churn,0.0,0.0,17.16,0.4,3643624,yes,18.8,0.314
+payg_collection_benchmark_71p5pct_no_churn,0.0,0.0,17.16,0.5,4554530,yes,15.1,0.314
+combined_kenya_central_churn_times_payg_collection,0.109,0.00957,15.4,0.2,1634676,no,see notes,0.3499
+combined_kenya_central_churn_times_payg_collection,0.109,0.00957,15.4,0.225,1839011,no,see notes,0.3499
+combined_kenya_central_churn_times_payg_collection,0.109,0.00957,15.4,0.25,2043345,no,see notes,0.3499
+combined_kenya_central_churn_times_payg_collection,0.109,0.00957,15.4,0.3,2452014,no,see notes,0.3499
+combined_kenya_central_churn_times_payg_collection,0.109,0.00957,15.4,0.4,3269352,yes,see notes,0.3499
+combined_kenya_central_churn_times_payg_collection,0.109,0.00957,15.4,0.5,4086690,yes,see notes,0.3499

@@ -1,0 +1,28 @@
+scenario,churn_case,annual_churn_rate,year,subscribers_end_of_year_unadjusted,subscribers_end_of_year_churn_adjusted,conakry_churn_adjusted,other_urban_churn_adjusted,rural_churn_adjusted,subscription_revenue_gnf_bn,cumulative_revenue_gnf_bn,year3_loss_share_pct
+S1 rental led Mini (Kenya pattern: activation plus kit rent),nigeria_halt_analogue_9p2pct_a_year,0.092,1,4331,4331,1619,1675,1037,13.79,13.79,
+S1 rental led Mini (Kenya pattern: activation plus kit rent),nigeria_halt_analogue_9p2pct_a_year,0.092,2,10105,9707,3628,3754,2325,44.71,58.5,
+S1 rental led Mini (Kenya pattern: activation plus kit rent),nigeria_halt_analogue_9p2pct_a_year,0.092,3,17322,16031,5991,6201,3840,81.97,140.48,7.5
+S1 rental led Mini (Kenya pattern: activation plus kit rent),kenya_freeze_analogue_10p9pct_a_year_central,0.109,1,4331,4331,1619,1675,1037,13.79,13.79,
+S1 rental led Mini (Kenya pattern: activation plus kit rent),kenya_freeze_analogue_10p9pct_a_year_central,0.109,2,10105,9633,3601,3725,2307,44.47,58.27,
+S1 rental led Mini (Kenya pattern: activation plus kit rent),kenya_freeze_analogue_10p9pct_a_year_central,0.109,3,17322,15800,5905,6111,3785,81.0,139.27,8.8
+S1 rental led Mini (Kenya pattern: activation plus kit rent),kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,1,4331,4331,1619,1675,1037,13.79,13.79,
+S1 rental led Mini (Kenya pattern: activation plus kit rent),kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,2,10105,8504,3178,3289,2037,40.88,54.67,
+S1 rental led Mini (Kenya pattern: activation plus kit rent),kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,3,17322,12576,4700,4865,3013,67.14,121.81,27.4
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",nigeria_halt_analogue_9p2pct_a_year,0.092,1,2887,2887,1079,1117,691,7.36,7.36,
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",nigeria_halt_analogue_9p2pct_a_year,0.092,2,7218,6952,2599,2689,1665,25.09,32.45,
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",nigeria_halt_analogue_9p2pct_a_year,0.092,3,11548,10643,3978,4116,2549,44.87,77.32,7.8
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",kenya_freeze_analogue_10p9pct_a_year_central,0.109,1,2887,2887,1079,1117,691,7.36,7.36,
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",kenya_freeze_analogue_10p9pct_a_year_central,0.109,2,7218,6903,2580,2670,1654,24.97,32.33,
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",kenya_freeze_analogue_10p9pct_a_year_central,0.109,3,11548,10481,3917,4053,2510,44.33,76.66,9.2
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,1,2887,2887,1079,1117,691,7.36,7.36,
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,2,7218,6151,2299,2379,1474,23.05,30.41,
+"S2 instalment led (Mini and Standard mix, Ghana EasyBuy shape)",kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,3,11548,8206,3067,3173,1966,36.61,67.02,28.9
+"S3 outright only, institutional first",nigeria_halt_analogue_9p2pct_a_year,0.092,1,2310,2310,863,893,553,6.13,6.13,
+"S3 outright only, institutional first",nigeria_halt_analogue_9p2pct_a_year,0.092,2,5197,4984,1863,1928,1194,19.34,25.47,
+"S3 outright only, institutional first",nigeria_halt_analogue_9p2pct_a_year,0.092,3,8084,7413,2770,2866,1775,32.88,58.35,8.3
+"S3 outright only, institutional first",kenya_freeze_analogue_10p9pct_a_year_central,0.109,1,2310,2310,863,893,553,6.13,6.13,
+"S3 outright only, institutional first",kenya_freeze_analogue_10p9pct_a_year_central,0.109,2,5197,4945,1848,1913,1185,19.24,25.37,
+"S3 outright only, institutional first",kenya_freeze_analogue_10p9pct_a_year_central,0.109,3,8084,7293,2726,2820,1747,32.46,57.82,9.8
+"S3 outright only, institutional first",kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,1,2310,2310,863,893,553,6.13,6.13,
+"S3 outright only, institutional first",kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,2,5197,4343,1623,1680,1041,17.64,23.77,
+"S3 outright only, institutional first",kenya_freeze_quarterly_compounded_stress_36p9pct_a_year,0.3698,3,8084,5624,2102,2175,1347,26.43,50.2,30.4
