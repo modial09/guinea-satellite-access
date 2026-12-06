@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlink Africa Decision Engine</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 56px 24px 64px; }
+  h1, h2 { color: #0f2a4a; line-height: 1.25; }
+  h1 { font-size: 38px; margin: 0 0 16px; }
+  h2 { font-size: 24px; margin: 48px 0 12px; }
+  p { margin: 0 0 16px; }
+  a { color: #0f2a4a; }
+  .kicker {
+    color: #0f2a4a;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+  }
+  .lead { font-size: 21px; line-height: 1.55; }
+  .rule { border: 0; border-top: 2px solid #0f2a4a; margin: 28px 0; }
+  .thin { border: 0; border-top: 1px solid #d9d9d9; margin: 40px 0 0; }
+  nav.entry { margin: 32px 0 8px; }
+  nav.entry section { padding: 20px 0; border-top: 1px solid #d9d9d9; }
+  nav.entry section:last-child { border-bottom: 1px solid #d9d9d9; }
+  nav.entry h3 { color: #0f2a4a; font-size: 20px; margin: 0 0 6px; }
+  nav.entry p { margin: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0 24px; }
+  th, td {
+    border: 1px solid #d9d9d9;
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f2f2f2; color: #0f2a4a; }
+  td.num, th.num { text-align: right; }
+  .small { font-size: 15px; color: #444444; }
+  footer { margin-top: 48px; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Starlink Africa Decision Engine</p>
+<h1>35 markets mapped, five measured.</h1>
+<p class="lead">That is the honest headline. This engine maps 35 African markets for Starlink, the satellite internet service sold by SpaceX. For only five of those markets does a regulator publish a real subscriber count that the engine can test itself against. Everything on this page keeps that difference visible.</p>
+
+<hr class="rule">
+
+<h2>Start here</h2>
+<nav class="entry" aria-label="Main entry points">
+  <section>
+    <h3><a href="dashboard/dist/index.html">The dashboard</a></h3>
+    <p>Every market on one map, a comparison table across markets, the worked cases, and the Guinea cap tests described below. The link opens the committed snapshot, a saved copy of the dashboard. To see the live version, which reads the engine files fresh on every request, follow the run instructions in the <a href="dashboard/README.md">dashboard guide</a>.</p>
+  </section>
+  <section>
+    <h3><a href="docs/STARLINK_AFRICA_BRIEF_2026-12-05.md">The strategy brief</a></h3>
+    <p>The Guinea entry brief of 5 December 2026. It sets out the diagnosis across Africa, the Guinea offer and its full first payment, and the first moves in each market, with every number dated and sourced.</p>
+  </section>
+  <section>
+    <h3><a href="maps/README.md">The maps</a></h3>
+    <p>The map set for the markets in this study, collected in the <a href="maps/">maps folder</a>, with a guide to what each map shows and where its data came from.</p>
+  </section>
+</nav>
+
+<h2>How the engine reads a market</h2>
+<p>The engine uses a funnel, which here means a chain of tests that a household must pass before it can subscribe at all: it must have electricity, be able to pay for the kit, be able to pay the monthly price, hold a payment account the seller accepts, have a seller it can reach, have satellite capacity above its area, and be able to get the kit installed. The households that pass every test are the able pool. Conversion means the share of the able pool that actually subscribes.</p>
+<p>In the five measured markets, conversion is low everywhere. Even in the strongest market, more than nine in ten households in the able pool do not subscribe. The binding problem sits after the money tests, in stages that public data can bound but cannot name.</p>
+
+<table>
+  <caption class="small">Conversion in the five measured markets: real subscribers divided by the able pool.</caption>
+  <thead>
+    <tr><th scope="col">Market</th><th scope="col" class="num">Conversion</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Nigeria</td><td class="num">3.50 percent</td></tr>
+    <tr><td>Kenya</td><td class="num">3.44 percent</td></tr>
+    <tr><td>Ghana</td><td class="num">7.49 percent</td></tr>
+    <tr><td>Rwanda</td><td class="num">7.70 percent</td></tr>
+    <tr><td>Benin</td><td class="num">5.65 percent</td></tr>
+  </tbody>
+</table>
+
+<h2>The validation result, stated plainly</h2>
+<p>The funnel method was tested with a leave one out backtest, which means a test where one country is hidden, the method learns a single take up rate from the other four, and that rate is then used to predict the hidden country. The design was written down in advance in <a href="docs/FUNNEL_LOOCV_DESIGN.md">the backtest design</a>.</p>
+<p>The result: the method predicted each held out measured country inside a factor of 2. All five predictions landed within twice, or half, of the real count. That is the strength of the claim, and it is also its limit. A factor of 2 is a planning band, not a precise answer.</p>
+
+<h2>Three worked cases</h2>
+<p>Three markets carry full worked cases, chosen by what the data can support. Guinea is the entry case: it has no licence and no official price today, so it is the market the engine is used to plan for. Ghana is a live market with its own computed cap test rows. Kenya is the pattern market: it provides the model for how rental is structured and for how many subscribers leave each month, taken from the period when Kenya froze new sign ups.</p>
+
+<h2>The two Guinea cap tests</h2>
+<p>A cap test asks what happens if a Guinea household pays no more than a set amount in the first month, with the operator covering the rest as a subsidy. Two caps are tested: 500,000 GNF and 300,000 GNF. GNF is the code for the Guinean franc, the currency of Guinea.</p>
+<p>The table below gives one shape only: rental, which means the customer never buys the kit and pays a monthly rent for it on top of the service price, while the operator carries the kit cost. Break even month means the month in which the money the operator gets back has repaid the subsidy it paid out. Margin means the share of the monthly price left after the direct cost of serving and supporting the customer.</p>
+
+<table>
+  <caption class="small">Rental shape, Guinea. Break even months at a margin of 35 percent.</caption>
+  <thead>
+    <tr><th scope="col">First month cap</th><th scope="col" class="num">Break even month at a 35 percent margin</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>500,000 GNF</td><td class="num">15</td></tr>
+    <tr><td>300,000 GNF</td><td class="num">16</td></tr>
+  </tbody>
+</table>
+<p class="small">Full results for every shape, cap and margin level are in <a href="results/engine/SIMULATOR.md">the simulator report</a> and in the cap test tables under results/engine/.</p>
+
+<h2>Limits</h2>
+<p>This engine is a planning instrument with a validated factor of 2 transfer band on launched markets. A transfer band means the range within which a rate learned in other markets held when it was applied to a market it had not seen. It is not a forecast for Guinea.</p>
+<p>Guinea has private inputs that no public source can fill, and in this engine they are named empty slots, not filled by invention. The three that matter most are the margin after support cost, churn, which means the rate at which subscribers leave, and capacity by area, which means how many more users the satellites above each area can carry. Until those are supplied or measured, every Guinea figure from this engine is a range built on stated assumptions, never a point prediction.</p>
+
+<hr class="thin">
+<footer>
+  <p class="small">Sources for the numbers on this page: the market list and the five measured rows are in data/engine/country_inputs.csv and results/engine/country_engine_outputs.csv. The validation result is in results/engine/VALIDATION.md and results/engine/loocv_validation.csv, under the design in docs/FUNNEL_LOOCV_DESIGN.md. The cap test results are in results/engine/SIMULATOR.md and results/engine/first_month_cap_test.csv. Engine outputs are dated 5 December 2026. Rebuild everything with run_engine.sh from the repository root.</p>
+</footer>
+
+</main>
+</body>
+</html>
