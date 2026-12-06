@@ -2,6 +2,10 @@
 
 Written 6 December 2026, from a three hour research loop on this repository's own engine, data and sourced record. Every number below passed two fact checkers against the repository before adoption. The full loop working files sit in the programme work log.
 
+## The honest offer, first
+
+In six months I can take the counted subscriber base in the five African markets where a regulator publishes the count, 161,902 today, to about 222,772, a rise of about 38 percent, through organic growth and the first gains from a monthly price lever, with the Nigerian deposit waitlist prepared for clearance, and report every step against regulator counts so Starlink can check it. On the same levers, that counted base doubles in month 12 to 13, at a priced subsidy cost of about 26.0 million dollars. I cannot honestly promise to double Starlink's African volume in six months, and the rest of this document shows why, number by number.
+
 ## The claim as first worded, and why it fails
 
 The offer under test was: within six months, a plan, already starting implementation, that doubles Starlink's subscriber volume in Africa.
