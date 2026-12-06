@@ -31,7 +31,7 @@ The five measured markets and their conversion percentages, all from the `conver
 | --- | --- | --- | --- |
 | Nigeria | 3.5 | 98,642 | `results/engine/country_engine_outputs.csv`, `data/engine/country_inputs.csv` |
 | Kenya | 3.44 | 27,616 | `results/engine/country_engine_outputs.csv`, `data/engine/country_inputs.csv` |
-| Ghana | 7.49 | 22,706 | `results/engine/country_engine_outputs.csv`, `data/engine/country_engine_outputs.csv` |
+| Ghana | 7.49 | 22,706 | `results/engine/country_engine_outputs.csv`, `data/engine/country_inputs.csv` |
 | Rwanda | 7.7 | 3,969 | `results/engine/country_engine_outputs.csv`, `data/engine/country_inputs.csv` |
 | Benin | 5.65 | 3,063 | `results/engine/country_engine_outputs.csv`, `data/engine/country_inputs.csv` |
 
