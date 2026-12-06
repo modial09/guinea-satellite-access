@@ -1,0 +1,6 @@
+scenario,month6_total,gap_to_doubling_target,target_reached
+"central: observed growth, Kenya central churn, full lever cuts",210926,101066,no
+growth rates halved,186348,125644,no
+churn doubled to 21.8 percent a year,210691,101301,no
+"price lever at half strength (half cuts, engine rerun)",205927,106065,no
+"bound only: instant conversion of the full pool lift, no time shape, no cohort churn",275088,36904,no
