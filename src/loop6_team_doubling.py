@@ -127,6 +127,8 @@ def main():
     scenarios = {
         "central": dict(ramp=RAMP_CENTRAL, ng_start=2, ng_pace=7000, ke_start=3, ke_pace=2000),
         "fast": dict(ramp=RAMP_FAST, ng_start=1, ng_pace=8000, ke_start=2, ke_pace=2500),
+        "central_conv80": dict(ramp=RAMP_CENTRAL, ng_start=2, ng_pace=7000, ke_start=3,
+                               ke_pace=2000, conv=0.80),
         "slow_stress": dict(ramp=RAMP_CENTRAL, ng_start=2, ng_pace=7000, ke_start=3, ke_pace=2000,
                             growth_scale=0.5, churn_annual=2 * CHURN, conv=0.70),
         "nigeria_also_doubles": dict(ramp=RAMP_CENTRAL, ng_start=2, ng_pace=10500, ke_start=3,
