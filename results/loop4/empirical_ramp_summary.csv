@@ -1,0 +1,8 @@
+ramp,month6_total,lever_cohort_month6,month12_total,month13_total,month14_total,doubling_month_no_waitlist,doubling_month_with_waitlist,month6_with_waitlist_note
+borrowed,210926,8920,284121,299365,315439,14,13,"waitlist starts month 8, so month 6 is unchanged"
+fast_kenya,272277,70271,333111,345730,359203,11,10,"waitlist starts month 8, so month 6 is unchanged"
+fast_benin,273039,71033,333831,346442,359908,11,10,"waitlist starts month 8, so month 6 is unchanged"
+ghana,258227,56221,334859,347460,360917,11,10,"waitlist starts month 8, so month 6 is unchanged"
+slow_halt,195441,-6565,254019,266274,279387,17,15,"waitlist starts month 8, so month 6 is unchanged"
+slow_rwanda,198135,-3871,259256,271920,285439,16,14,"waitlist starts month 8, so month 6 is unchanged"
+zero,202006,0,266781,280034,294136,16,14,"waitlist starts month 8, so month 6 is unchanged"

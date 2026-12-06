@@ -1,0 +1,14 @@
+scenario,month9_total,month12_total,month18_total,month24_total,doubling_month
+"central ramp, no waitlist",261021,306351,430566,614668,13
+"central ramp, with waitlist central",269469,327172,475086,659845,12
+"waitlist fast start: start month 7, stock 50000",273633,331218,477968,659413,12
+"waitlist low stock: start month 8, stock 20000",269469,325949,449064,632130,12
+"waitlist high stock: start month 8, stock 90000",269469,327172,475086,681558,12
+"ramp sensitivity: slow linear ramp, no waitlist",261021,306351,426549,606859,14
+"ramp sensitivity: slow linear ramp, with waitlist central",269469,327172,471068,652036,12
+"bound only: instant lever conversion, no waitlist",319904,358670,466293,634734,10
+"organic only, no price lever, no waitlist",246764,287610,399217,571419,15
+"growth rates halved, central ramp, no waitlist",213437,232827,279920,333920,23
+"growth rates halved, central ramp, with waitlist central",221886,253648,324440,379097,18
+"Ghana growth rate halved only, central ramp, no waitlist",238659,269293,344299,435082,17
+"churn doubled on new cohorts, central ramp, no waitlist",260429,305298,428157,610309,14

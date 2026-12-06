@@ -68,3 +68,20 @@ urban rural split of any region.
 - What the pool columns are: the able pool is measured at region by milieu level only, so each prefecture row carries its region's pool under region_ prefixed columns. No prefecture level pool is printed, deliberately, because no prefecture level consumption distribution or urbanisation split is on disk and an allocation by total population would misstate the urban rural contrast the pool file exists to show. share_of_region_settlement_pop_pct is HREA arithmetic only.
 - Bundle costs are Loop M2's by band: full_power_bundle takes Design 18H (Mini about 2,900,000 GNF, Standard about 6,700,000); hybrid_power takes Design 6H with solar fitted (Mini about 1,500,000, Standard about 2,900,000); grid_first takes Design 6H battery first (same 6H figures; Mini about 1,150,000 without the panel). Costs rest on CFA zone retail anchors converted at about 14.6 GNF per CFA franc plus a flagged installation allowance; the ground check replaces both.
 - Verification: 34 rows; band counts 19 full power, 13 hybrid, 2 grid first, matching Loop L1; region pool totals on the joined rows sum to 289,627 households (Mini on Lite, any account), matching the pool file's fifteen cell sum; settlement population shares sum to 100 percent per region within rounding.
+
+## Ghana subscriber count at Q1 2026 (Wave 5, 6 Dec 2026)
+data/inventory/subscribers.csv, Ghana row at 2026-03-31: 28,612 Starlink
+subscriptions. Source: National Communications Authority of Ghana (NCA),
+Quarterly Statistical Bulletin Q1 2026 (Volume 11, Issue 1, covering
+January to March 2026), section 3.7, Table 33, which states the count as
+at the end of Q1 2026 and the rise of 26.01 percent from 22,706 in Q4
+2025. Bulletin: https://nca.org.gh/wp-content/uploads/2026/06/Q1_2026_Statistical_Bulletin.pdf
+Plan mix at this date, from the same bulletin as carried in the
+subscribers.csv warning column: Residential 13,720 and Residential Lite
+13,123, together about 93.8 percent of the base; Greater Accra 10,820,
+about 37.8 percent. The same count and date are carried in
+data/engine/country_inputs.csv (Ghana subscribers_latest 28,612,
+subscribers_date 2026-03-31), so the engine and the Loop 5 reruns read
+the new base. The trailing twelve month Ghana growth rate recomputed on
+the Loop 1 method (9,316 at March 2025 to 28,612 at March 2026) is 9.80
+percent a month; the newest quarter alone grew at 8.01 percent a month.

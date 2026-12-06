@@ -1,0 +1,6 @@
+month,combined_total_no_waitlist,combined_total_with_waitlist,waitlist_cohort_after_churn,doubling_target,gap_no_waitlist,gap_with_waitlist
+9,261021,269469,8449,323804,62783,54335
+12,306351,327172,20821,323804,17453,-3368
+18,430566,475086,44520,323804,-106762,-151282
+24,614668,659845,45177,323804,-290864,-336041
+doubling_month,13,12,,323804,,
