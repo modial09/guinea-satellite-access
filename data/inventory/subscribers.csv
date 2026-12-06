@@ -38,7 +38,7 @@ Nigeria,NGA,2026-06-30,98642,NCC via scope section 5.1 (2026-12-04),Second large
 Rwanda,RWA,2023-12-31,3448,RURA via scope section 5.1 (2026-12-04),
 Rwanda,RWA,2025-03-31,4503,RURA via scope section 5.1 (2026-12-04),
 Rwanda,RWA,2025-06-30,4489,RURA via scope section 5.1 (2026-12-04),
-Rwanda,RWA,2026-06-30,4002,RURA via scope section 5.1 (2026-12-04),Labelled satellite subscriptions and not Starlink by name
+Rwanda,RWA,2026-06-30,4002,RURA via scope section 5.1 (2026-12-04),"SATELLITE CATEGORY TOTAL. Labelled satellite subscriptions and not Starlink by name. Starlink only at the same date was 3969 (RURA Starlink named count, Wave 1 Loop B; held in data/engine/country_inputs.csv). Do not use this row as a Starlink count"
 Tanzania,TZA,2026-09-30,308,"TCRA fixed internet subscriptions by technology, compiled in State of IT in Tanzania 2026 (via Wave 2 extension, 2026-12-04)",SATELLITE CATEGORY
 Zimbabwe,ZWE,2024-12-31,23410,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only. Never quote as a pure Starlink count
 Zimbabwe,ZWE,2025-06-30,40146,POTRAZ via scope section 5.1 (2026-12-04),VSAT category: mostly Starlink but not Starlink only
