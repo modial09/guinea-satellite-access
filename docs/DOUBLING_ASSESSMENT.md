@@ -4,7 +4,7 @@ Written 6 December 2026, from a three hour research loop on this repository's ow
 
 ## The honest offer, first
 
-In six months I can take the counted subscriber base in the five African markets where a regulator publishes the count, 161,902 today, to about 222,772, a rise of about 38 percent, through organic growth and the first gains from a monthly price lever, with the Nigerian deposit waitlist prepared for clearance, and report every step against regulator counts so Starlink can check it. On the same levers, that counted base doubles in month 12 to 13, at a priced subsidy cost of about 26.0 million dollars. I cannot honestly promise to double Starlink's African volume in six months, and the rest of this document shows why, number by number.
+In six months I can take the counted subscriber base in the five African markets where a regulator publishes the count, 161,902 today, to about 222,772, a rise of about 38 percent, through organic growth and the first gains from a monthly price lever, with the Nigerian deposit waitlist prepared for clearance, and report every step against regulator counts so Starlink can check it. On the same levers, and only if Starlink adds real capacity to the scarce Nigerian cells in time for a month 8 waitlist release, that counted base doubles in month 12, and in month 13 without that capacity, at the priced subsidy cost stated with its basis in the plan. I cannot honestly promise to double Starlink's African volume in six months, and the rest of this document shows why, number by number.
 
 ## The claim as first worded, and why it fails
 
@@ -16,9 +16,9 @@ Second, even against the counted base, six months is not enough. The combined sc
 
 ## What the evidence does support
 
-Doubling the counted base is reachable, later. Extending the same scenario (src/loop5_horizon.py) doubles the counted base in month 13. Adding the waitlist lever, Nigeria's documented deposit waitlist converted from month 8 at the rate the 2025 reopening actually achieved (25,468 added in the six months after reopening), brings doubling to month 12.
+Doubling the counted base is reachable, later. Extending the same scenario (src/loop5_horizon.py) doubles the counted base in month 13. Adding the waitlist lever, Nigeria's documented deposit waitlist converted from month 8, brings doubling to month 12. The waitlist conversion figure is the six month total from the single 2025 reopening precedent (25,468 added in the six months after reopening) divided by six. It is one observation used as an illustration, not a measured conversion rate, and a slower release moves the doubling to month 13 or later. Month 12 also needs Starlink to add real capacity to the scarce Nigerian cells, which it has not agreed to add.
 
-The priced cost of the lever side is about 26.0 million dollars of monthly price subsidy across four markets (Rwanda about 1.02 million, Benin about 1.20 million, Kenya about 10.83 million, Ghana about 12.97 million on its updated count). Subsidy per added subscriber runs from 255.86 dollars in Rwanda to 453.22 dollars in Ghana. Nigeria is not in that bill: its lever is capacity clearance, not price.
+The priced cost of the lever side is about 26.0 million dollars of monthly price subsidy across four markets (Rwanda about 1.02 million, Benin about 1.20 million, Kenya about 10.83 million, Ghana about 12.97 million on its updated count). That bill is priced on the pricing model basis, the full eventual added cohort in each market at the conversion that model fixes, and it is not a costed bill for the combined scenario or for month 12. Subsidy per added subscriber runs from 255.86 dollars in Rwanda to 453.22 dollars in Ghana. Nigeria is not in that bill: its lever is capacity clearance, not price.
 
 ## What binds, in order
 
@@ -33,4 +33,4 @@ Guinea contributes zero legal subscribers inside six months. The grant path runs
 
 ## The honest offer
 
-In six months I can take the counted base from 161,902 to about 222,772, a rise of about 38 percent, through organic growth and the first gains from the monthly price lever, with the Nigerian waitlist prepared for clearance, and report every step against regulator counts so Starlink can check it. On the same levers, the counted base doubles in month 12 to 13. That is the strongest version of the doubling claim the evidence carries.
+In six months I can take the counted base from 161,902 to about 222,772, a rise of about 38 percent, through organic growth and the first gains from the monthly price lever, with the Nigerian waitlist prepared for clearance, and report every step against regulator counts so Starlink can check it. On the same levers, the counted base doubles in month 12 to 13. Month 12 holds only on the capacity condition and the waitlist conversion figure set out above, and month 13 is the date the evidence carries without them. That is the strongest version of the doubling claim the evidence carries.
