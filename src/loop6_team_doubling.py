@@ -28,8 +28,14 @@ Model structure, per market and month m = 1..12:
     at 7,000 a month (ASSUMPTION A3: the 2025 reopening precedent ran at
     about 4,245 a month, 25,468 in six months, one observation). Kenya
     stock cap 15,000 (ASSUMPTION A6: seven waitlisted counties, no public
-    stock figure), release from month 3 at 2,000 a month. Churn charged
-    on the cohort at the same hazard. Rwanda takes no entry cohort: it is
+    stock figure), release from month 3 at 2,000 a month. Only a share of
+    released households activate: the conversion factor is 90 percent in
+    the central and fast cases, 70 percent under stress (ASSUMPTION A7:
+    a deposit signals intent, but every month of waiting lets fibre and
+    5G outdoor offers take a share of the queue, a loss the Nigeria
+    market memo documents in direction and no source measures). A
+    household that declines leaves the queue. Churn charged on the
+    cohort at the same hazard. Rwanda takes no entry cohort: it is
     capped as a learning market, as in the Loop 5 plan.
 
 Scenarios:
@@ -71,7 +77,7 @@ RAMP_STRETCH = {1: 0.08, 2: 0.22, 3: 0.36, 4: 0.48, 5: 0.59, 6: 0.70, 7: 0.78, 8
 
 
 def simulate(ramp, ng_start, ng_pace, ke_start, ke_pace, growth_scale=1.0,
-             churn_annual=CHURN, ng_stock=50000, ke_stock=15000, months=12):
+             churn_annual=CHURN, ng_stock=50000, ke_stock=15000, months=12, conv=0.90):
     hazard = 1 - (1 - churn_annual) ** (1 / 12) if churn_annual > 0 else 0.0
     rows, totals = [], {}
     entry = {c: 0.0 for c in BASE}
@@ -92,7 +98,7 @@ def simulate(ramp, ng_start, ng_pace, ke_start, ke_pace, growth_scale=1.0,
             if c == "Kenya" and m >= ke_start and released[c] < ke_stock:
                 pace = min(ke_pace, ke_stock - released[c])
                 released[c] += pace
-            wait[c] = wait[c] * (1 - hazard) + pace
+            wait[c] = wait[c] * (1 - hazard) + pace * conv
             s = organic + entry[c] + wait[c]
             total += s
             rows.append({"market": c, "month": m, "organic": round(organic),
@@ -122,8 +128,8 @@ def main():
         "central": dict(ramp=RAMP_CENTRAL, ng_start=2, ng_pace=7000, ke_start=3, ke_pace=2000),
         "fast": dict(ramp=RAMP_FAST, ng_start=1, ng_pace=8000, ke_start=2, ke_pace=2500),
         "slow_stress": dict(ramp=RAMP_CENTRAL, ng_start=2, ng_pace=7000, ke_start=3, ke_pace=2000,
-                            growth_scale=0.5, churn_annual=2 * CHURN),
-        "nigeria_also_doubles": dict(ramp=RAMP_CENTRAL, ng_start=2, ng_pace=9500, ke_start=3,
+                            growth_scale=0.5, churn_annual=2 * CHURN, conv=0.70),
+        "nigeria_also_doubles": dict(ramp=RAMP_CENTRAL, ng_start=2, ng_pace=10500, ke_start=3,
                                      ke_pace=2000, ng_stock=75000),
         "month6_stretch_bound_not_a_plan": dict(ramp=RAMP_STRETCH, ng_start=1, ng_pace=12000,
                                                 ke_start=2, ke_pace=3000),
