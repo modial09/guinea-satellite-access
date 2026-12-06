@@ -71,7 +71,7 @@ speed 0.087 (p 0.001).
 Prefectures: 28 with a centroid from their tiles;
 Morans I for the share of population in active tiles
 -0.018
-(p 0.824).
+(p 0.831).
 Tile level activity is strongly clustered in space: neighbouring
 tiles look alike on both test volume and speed, so the 901 tiles are
 not 901 independent observations and any tile level precision claim
@@ -100,6 +100,29 @@ is the strongest honest test a single trait can face. No trait in the
 table reaches p below 0.05, so no trait ranking and no new machine
 learning claim is adopted. This confirms, and does not overturn, the
 earlier gradient boosting negative in results/engine/ML_CHECK.md.
+
+## Test 5. Calibration and the simulation optimisation hybrid: CALIBRATION KEPT AS A WEAK PASS, HYBRID DISCARDED
+
+held_out  actual_conversion  pred90_low  pred90_high  inside_90
+ Nigeria             0.0350      0.0206       0.1605       True
+   Kenya             0.0344      0.0211       0.1575       True
+   Ghana             0.0749      0.0168       0.1382       True
+  Rwanda             0.0770      0.0166       0.1326       True
+   Benin             0.0565      0.0153       0.1604       True
+
+Calibration reading: 5 of 5 held out
+conversions fall inside the 90 percent predictive interval built
+from the other four. With five folds that rules out gross
+miscalibration only. It is kept as that weak statement and no more.
+
+Pace grid reading: activations by month 8 rise monotonically with
+release pace at mean patience 3, 6 and 12 months (monotonic over the
+2,000 to 20,000 a month grid: True). There is no interior optimum:
+faster release is always better in this model because nothing in the
+repository prices the cost of a faster pace. A simulation
+optimisation layer would therefore be decoration today. It is
+discarded, and the condition that would revive it is stated plainly:
+a measured cost, in money or in service quality, of releasing faster.
 
 ## Skeptic pass, same run
 

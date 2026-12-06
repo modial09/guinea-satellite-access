@@ -197,10 +197,59 @@ def test4_trait_attack():
     return pd.DataFrame(rows)
 
 
+def test5_hybrid_and_calibration():
+    """Cycle 3. Two checks.
+
+    Calibration: rebuild the Test 1 posterior on four countries and ask
+    whether the fifth conversion falls inside its 90 percent predictive
+    interval. Five folds only, so this can detect gross miscalibration
+    and nothing finer.
+    Hybrid check: grid search the Nigeria release pace in the queue
+    model of Test 2 (a simulation optimisation hybrid in miniature).
+    If activations rise all the way to the fastest pace at every
+    patience, there is no interior optimum and an optimisation layer
+    has nothing to optimise until a cost of pace is measured.
+    """
+    loocv = pd.read_csv(OUT / "loocv_validation.csv")
+    conv = (loocv.actual_subscribers / loocv.central_pool).to_numpy()
+    names = loocv.held_out_country.tolist()
+    folds = []
+    for i in range(len(conv)):
+        x = np.log(np.delete(conv, i))
+        mu_grid = np.linspace(x.mean() - 1.5, x.mean() + 1.5, 401)
+        sg_grid = np.linspace(0.02, 1.5, 300)
+        MU, SG = np.meshgrid(mu_grid, sg_grid, indexing="ij")
+        ll = np.zeros_like(MU)
+        for xi in x:
+            ll += -np.log(SG) - 0.5 * ((xi - MU) / SG) ** 2
+        lp = ll - 0.5 * ((MU - math.log(0.05))) ** 2 - 0.5 * SG ** 2
+        post = np.exp(lp - lp.max()); post /= post.sum()
+        idx = RNG.choice(post.size, size=10000, p=post.ravel() / post.ravel().sum())
+        pred = np.exp(RNG.normal(MU.ravel()[idx], SG.ravel()[idx]))
+        lo, hi = np.quantile(pred, .05), np.quantile(pred, .95)
+        folds.append({"held_out": names[i], "actual_conversion": round(float(conv[i]), 4),
+                      "pred90_low": round(float(lo), 4), "pred90_high": round(float(hi), 4),
+                      "inside_90": bool(lo <= conv[i] <= hi)})
+    stock = 50000
+    positions = np.arange(1, stock + 1)
+    grid = []
+    for pace in range(2000, 20001, 1000):
+        wait = positions / pace
+        row = {"pace_per_month": pace}
+        for patience in (3.0, 6.0, 12.0):
+            row[f"activations_by_month8_patience{int(patience)}"] = int(
+                round(np.exp(-wait / patience)[wait <= 7.0].sum()))
+        grid.append(row)
+    grid = pd.DataFrame(grid)
+    mono = bool(all(grid[c].is_monotonic_increasing for c in grid.columns[1:]))
+    return pd.DataFrame(folds), grid, mono
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     r1 = test1_uncertainty()
     q = test2_queue()
+    folds, pace_grid, mono = test5_hybrid_and_calibration()
     sp = test3_spatial()
     tr = test4_trait_attack()
     # Guinea central pool, for width illustration only.
@@ -300,6 +349,24 @@ is the strongest honest test a single trait can face. No trait in the
 table reaches p below 0.05, so no trait ranking and no new machine
 learning claim is adopted. This confirms, and does not overturn, the
 earlier gradient boosting negative in results/engine/ML_CHECK.md.
+
+## Test 5. Calibration and the simulation optimisation hybrid: CALIBRATION KEPT AS A WEAK PASS, HYBRID DISCARDED
+
+{folds.to_string(index=False)}
+
+Calibration reading: {int(folds.inside_90.sum())} of 5 held out
+conversions fall inside the 90 percent predictive interval built
+from the other four. With five folds that rules out gross
+miscalibration only. It is kept as that weak statement and no more.
+
+Pace grid reading: activations by month 8 rise monotonically with
+release pace at mean patience 3, 6 and 12 months (monotonic over the
+2,000 to 20,000 a month grid: {mono}). There is no interior optimum:
+faster release is always better in this model because nothing in the
+repository prices the cost of a faster pace. A simulation
+optimisation layer would therefore be decoration today. It is
+discarded, and the condition that would revive it is stated plainly:
+a measured cost, in money or in service quality, of releasing faster.
 
 ## Skeptic pass, same run
 
