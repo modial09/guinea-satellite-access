@@ -2,6 +2,7 @@ scenario,month6_total,month7_total,month8_total,doubling_month
 central,277656,300899,324704,8
 fast,303071,322771,338266,8
 central_conv80,273434,295818,318771,9
+central_conv50,260768,280572,300972,10
 slow_stress,240561,255384,270131,beyond 12
 nigeria_also_doubles,293108,319353,346131,8
 month6_stretch_bound_not_a_plan,321220,336696,352058,7
