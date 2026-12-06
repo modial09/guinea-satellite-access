@@ -1,5 +1,7 @@
 # A launch ready design for legal shared satellite internet access in Guinea
 
+Start with the front page: [index.html](index.html) is the single entry page for the Starlink Africa Decision Engine. It leads to the dashboard, the strategy brief and the maps, and states the honest headline, the measured conversions, the validation result and the limits in one place.
+
 I am Mohamed Diallo. This repository holds my second research project: a design for shared satellite internet access in Guinea, built from measured evidence in the West African countries that have already launched, and tested out of sample against one of them before any Guinean recommendation is drawn.
 
 The design document that this project implements sits in my application files as Second_Flagship_Design_2026-11-25.md. Three disciplines govern everything here, and they are not decoration.
