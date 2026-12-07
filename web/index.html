@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlink in Africa: Mapped, Counted, and Doubled on Paper</title>
+<meta name="description" content="An interactive reading of a Starlink Africa decision engine: 35 markets mapped, five counted by their regulators, a conversion wall, and a costed plan that doubles the counted base in month 8 on stated assumptions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#10243e; --deep:#0b2a5b; --accent:#2251FF; --ink:#1c1c1c; --muted:#555b63;
+    --line:#c9ced4; --paper:#ffffff; --wash:#f4f6f8; --grey-bar:#d8dde3;
+    --mid:#7d9dbd; --faint:#e7ecf1;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Jost", "Segoe UI", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+    font-size:20px;line-height:1.68;-webkit-font-smoothing:antialiased;}
+  ::selection{background:#dbe4f5;}
+  a{color:var(--accent);}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:60;}
+  #rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;
+    display:flex;flex-direction:column;gap:12px;}
+  #rail a{width:11px;height:11px;border-radius:50%;border:2px solid var(--navy);
+    background:transparent;display:block;position:relative;}
+  #rail a.on{background:var(--accent);border-color:var(--accent);}
+  #rail a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+  @media (max-width:900px){ #rail{display:none;} }
+
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
+  .wide{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  header.hero{min-height:96vh;display:flex;flex-direction:column;justify-content:center;
+    padding:72px 24px 40px;max-width:880px;margin:0 auto;position:relative;}
+  .kicker{font-family:var(--sans);color:var(--accent);font-size:15px;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px;}
+  h1{font-family:var(--serif);font-weight:600;color:var(--navy);
+    font-size:clamp(42px,7vw,72px);line-height:1.06;margin:0 0 22px;}
+  .lede{font-size:clamp(21px,2.6vw,26px);line-height:1.5;margin:0 0 16px;max-width:34em;}
+  .author{font-family:var(--sans);color:var(--muted);font-size:16px;letter-spacing:.04em;margin:0 0 34px;}
+  .hero-rule{border:none;border-top:2.5px solid var(--accent);margin:0 0 30px;width:100%;}
+  .statstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:6px 0 30px;}
+  .stat b{display:block;font-family:var(--sans);font-weight:600;color:var(--navy);
+    font-size:clamp(24px,3.4vw,36px);line-height:1.1;}
+  .stat span{font-size:16.5px;color:var(--muted);line-height:1.35;display:block;margin-top:4px;}
+  @media (max-width:700px){ .statstrip{grid-template-columns:repeat(2,1fr);} }
+  .scrollcue{font-family:var(--sans);font-size:14px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:center;gap:10px;}
+  .scrollcue::after{content:"";display:block;width:1.5px;height:44px;background:var(--navy);
+    animation:cue 2.2s ease-in-out infinite;}
+  @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top;}50%{transform:scaleY(1);}}
+  @media (prefers-reduced-motion: reduce){ .scrollcue::after{animation:none;} }
+
+  section.chapter{padding:110px 0 30px;}
+  .chnum{font-family:var(--sans);color:var(--accent);font-weight:600;font-size:19px;margin:0;}
+  h2{font-family:var(--sans);font-weight:500;color:var(--navy);
+    font-size:clamp(27px,4vw,38px);line-height:1.25;margin:6px 0 10px;}
+  .scope{color:var(--muted);font-size:18px;margin:0 0 26px;font-style:italic;}
+  p{margin:0 0 18px;}
+  .lead-in{font-weight:600;color:var(--navy);}
+  .callout{border-left:3px solid var(--accent);background:var(--wash);
+    padding:18px 22px;margin:26px 0;font-size:19px;}
+  .callout p:last-child{margin-bottom:0;}
+  figure{margin:30px 0;}
+  figcaption{color:var(--muted);font-size:16.5px;margin-top:10px;line-height:1.45;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+  .scrolly{position:relative;}
+  .stage{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:22px 16px;background:var(--paper);z-index:1;}
+  .stage h3{font-family:var(--sans);font-weight:500;color:var(--navy);font-size:22px;margin:0 0 4px;text-align:center;}
+  .stage .stagesub{color:var(--muted);font-size:16.5px;margin:0 0 10px;text-align:center;max-width:640px;}
+  #mapwrap{width:min(92vw,860px);height:min(66vh,620px);position:relative;}
+  #map3d{position:absolute;inset:0;display:none;}
+  #mapsvg{width:100%;height:100%;display:block;}
+  #mapsvg path.mk{stroke:#ffffff;stroke-width:.7;transition:fill .7s ease;}
+  #mapsvg text{font-family:var(--sans);fill:var(--navy);pointer-events:none;}
+  .mapctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px;}
+  .mapctl button{font-family:var(--sans);font-size:15.5px;padding:8px 16px;border:1.5px solid var(--navy);
+    background:#fff;color:var(--navy);cursor:pointer;border-radius:999px;}
+  .mapctl button[aria-pressed="true"]{background:var(--navy);color:#fff;}
+  .legend{display:flex;gap:14px;align-items:center;font-family:var(--sans);font-size:13.5px;
+    color:var(--muted);margin-top:8px;flex-wrap:wrap;justify-content:center;max-width:860px;}
+  .legend .sw{width:22px;height:11px;display:inline-block;border:1px solid #b9c2cc;vertical-align:-1px;margin-right:5px;}
+  #readout{font-family:var(--sans);font-size:16px;color:var(--navy);text-align:center;margin-top:8px;min-height:1.5em;max-width:760px;}
+  .steps{position:relative;z-index:2;}
+  #mapscrolly{padding-bottom:52vh;}
+  .step{min-height:92vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  @media (max-width:760px){ .step{min-height:0;margin:0 0 38vh;} }
+  .stepcard{background:rgba(255,255,255,.97);border:1px solid var(--line);border-top:3px solid var(--accent);
+    max-width:520px;padding:26px 30px;}
+  .stepcard .schnum{font-family:var(--sans);color:var(--accent);font-weight:600;font-size:15px;
+    letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;}
+  .stepcard h4{font-family:var(--sans);font-weight:500;color:var(--navy);font-size:22px;margin:0 0 8px;}
+  .stepcard p{font-size:18.5px;margin:0 0 10px;}
+  .stepcard p:last-child{margin-bottom:0;}
+  @media (max-width:700px){ .stepcard{padding:20px 22px;} }
+
+  .panel{background:var(--wash);border:1px solid var(--line);padding:26px 28px;margin:28px 0;}
+  .panel h3{font-family:var(--sans);font-weight:500;color:var(--navy);font-size:21px;margin:0 0 6px;}
+  .seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;}
+  .seg button{font-family:var(--sans);font-size:16px;padding:9px 18px;border:1.5px solid var(--navy);
+    background:#fff;color:var(--navy);cursor:pointer;border-radius:999px;}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff;}
+  .seg button:hover{border-color:var(--accent);}
+  .readout2{font-size:19px;}
+  .readout2 b{font-family:var(--sans);color:var(--navy);}
+
+  .twrap{overflow-x:auto;margin:22px 0;}
+  table{border-collapse:collapse;width:100%;font-size:18px;}
+  .twrap table{min-width:620px;}
+  th{font-family:var(--sans);font-weight:500;text-align:left;color:var(--navy);
+    background:#eceff3;padding:10px 12px;border:1px solid var(--line);font-size:16.5px;}
+  td{padding:9px 12px;border:1px solid var(--line);vertical-align:top;}
+  td.n, th.n{text-align:right;font-variant-numeric:tabular-nums;}
+  tr.total td{font-weight:600;background:var(--wash);}
+
+  .bars{margin:26px 0;}
+  .bar-row{margin:0 0 20px;}
+  .bar-row .blabel{font-family:var(--sans);color:var(--navy);font-size:17px;margin:0 0 5px;}
+  .bar-row .blabel b{font-weight:600;}
+  .track{position:relative;background:var(--faint);height:30px;}
+  .fill-pool{position:absolute;inset:0;background:var(--mid);opacity:.45;}
+  .fill-subs{position:absolute;top:0;left:0;bottom:0;background:var(--deep);}
+  .bar-row .bnote{font-size:16px;color:var(--muted);margin-top:4px;}
+
+  .stack{counter-reset:st;margin:24px 0;padding:0;list-style:none;}
+  .stack li{border-top:1px solid var(--line);padding:16px 0 16px 58px;position:relative;}
+  .stack li:last-child{border-bottom:1px solid var(--line);}
+  .stack li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:14px;
+    font-family:var(--sans);font-weight:600;color:var(--accent);font-size:24px;}
+  .stack b{font-family:var(--sans);font-weight:500;color:var(--navy);}
+
+  .steps12{counter-reset:tw;margin:24px 0;padding:0;list-style:none;}
+  .steps12 li{padding:9px 0 9px 44px;position:relative;border-top:1px solid var(--line);}
+  .steps12 li:last-child{border-bottom:1px solid var(--line);}
+  .steps12 li::before{counter-increment:tw;content:counter(tw);position:absolute;left:0;top:9px;
+    font-family:var(--sans);font-weight:600;color:var(--accent);font-size:19px;}
+
+  #doublesvg{width:100%;height:auto;display:block;}
+  #doublesvg text{font-family:var(--sans);}
+
+  .assump{border:1.5px solid var(--navy);padding:22px 26px;margin:28px 0;background:#fff;}
+  .assump h3{font-family:var(--sans);font-weight:600;color:var(--navy);font-size:18px;
+    letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px;}
+  .assump ol{margin:0;padding-left:22px;}
+  .assump li{margin:0 0 8px;font-size:18.5px;}
+
+  .openlist{list-style:none;padding:0;margin:24px 0;}
+  .openlist li{border-top:1px solid var(--line);padding:16px 0;}
+  .openlist li:last-child{border-bottom:1px solid var(--line);}
+  .openlist b{font-family:var(--sans);font-weight:500;color:var(--navy);display:block;font-size:19px;}
+  footer{border-top:1px solid var(--line);margin-top:90px;padding:34px 24px 60px;}
+  footer .fin{max-width:720px;margin:0 auto;color:var(--muted);font-size:16.5px;}
+  @media print{
+    #rail,#progress,.mapctl,.seg{display:none;}
+    .step{min-height:0;}
+    .stage{position:static;min-height:0;}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<nav id="rail" aria-label="Chapters">
+  <a href="#map" data-r="map"><span>The map</span></a>
+  <a href="#wall" data-r="wall"><span>The conversion wall</span></a>
+  <a href="#base" data-r="base"><span>The counted base</span></a>
+  <a href="#nigeria" data-r="nigeria"><span>Nigeria</span></a>
+  <a href="#doubling" data-r="doubling"><span>The doubling</span></a>
+  <a href="#guinea" data-r="guinea"><span>Guinea</span></a>
+  <a href="#template" data-r="template"><span>The template</span></a>
+  <a href="#open" data-r="open"><span>Open ground</span></a>
+</nav>
+
+<header class="hero">
+  <p class="kicker">Starlink Africa · A decision engine built from public evidence</p>
+  <h1>Africa is mapped. Almost none of it is counted.</h1>
+  <p class="lede">Starlink sells in most of Africa, but only five regulators publish how many subscribers it has. This study maps 35 markets, counts what can honestly be counted, and prices a plan that doubles the counted base in eight months, on assumptions it names out loud.</p>
+  <p class="author">A scrollable reading of the Starlink Africa decision engine · All figures from the engine outputs and the checked documents in the repository · December 2026</p>
+  <hr class="hero-rule">
+  <div class="statstrip">
+    <div class="stat"><b>35</b><span>markets mapped, with a status for each one</span></div>
+    <div class="stat"><b>5</b><span>markets with a subscriber count published by a regulator</span></div>
+    <div class="stat"><b>161,902</b><span>subscribers counted across those five markets</span></div>
+    <div class="stat"><b>3.44 to 7.70%</b><span>of households that could afford and power a kit actually subscribe, in the measured markets</span></div>
+  </div>
+  <p class="scrollcue">Scroll to begin</p>
+</header>
+
+<section class="chapter" id="map" style="padding-bottom:0;">
+  <div class="wrap">
+    <p class="chnum">1</p>
+    <h2>Thirty five markets are mapped, and five of them carry a count</h2>
+    <p class="scope">Status and counts as published by national regulators and checked in December 2026. A mapped market is one whose launch status and rules are documented in this study. A measured market is one whose regulator publishes a Starlink subscriber count.</p>
+    <p><span class="lead-in">The map below is the study.</span> It can be tilted and explored in three dimensions, and the scroll steps that follow change one thing at a time: first what the colours mean, then what the height means, then where the camera goes. If the three dimensional view cannot load, the same map appears flat, and every number in this chapter also sits in the table at the end of it.</p>
+  </div>
+</section>
+
+<div class="scrolly" id="mapscrolly">
+  <div class="stage" aria-label="Map of the 35 markets">
+    <h3 id="stagetitle">The 35 markets, by status</h3>
+    <p class="stagesub" id="stagesub">Deep blue marks the five measured markets. Mid blue marks launched markets with no published count. Pale marks markets not yet launched or in a documented entry process.</p>
+    <div id="mapwrap">
+      <div id="map3d" role="img" aria-label="Three dimensional map of Africa showing the 35 markets"></div>
+      <svg id="mapsvg" viewBox="0 0 800 760" role="img" aria-label="Map of Africa showing the 35 markets by status"></svg>
+    </div>
+    <div class="mapctl">
+      <button type="button" id="btn3d" aria-pressed="false">Open the 3D map</button>
+      <button type="button" id="btnflat" aria-pressed="true">Flat map</button>
+    </div>
+    <div class="legend" id="maplegend">
+      <span><i class="sw" style="background:#0b2a5b"></i>Measured, a regulator count exists</span>
+      <span><i class="sw" style="background:#7d9dbd"></i>Launched, no published count</span>
+      <span><i class="sw" style="background:#e7ecf1"></i>Not launched, or entry in process</span>
+      <span><i class="sw" style="background:#ffffff;border-color:#2251FF"></i>Guinea, the worked entry case</span>
+    </div>
+    <p id="readout" aria-live="polite">35 markets mapped. Five measured. Thirty launched or in entry.</p>
+  </div>
+  <div class="steps">
+    <div class="step" data-view="africa" data-mode="status">
+      <div class="stepcard">
+        <p class="schnum">Chapter 1 · The map</p>
+        <h4>Start with what is known, market by market</h4>
+        <p>Thirty of the 35 markets are launched. Five are not, and two of those five, South Africa and Namibia, are blocked or rejected on local ownership rules that this study documents rather than wishes away. Guinea, outlined in blue, has no licence at all and is the worked entry case of Chapter 6.</p>
+      </div>
+    </div>
+    <div class="step" data-view="africa" data-mode="subs">
+      <div class="stepcard">
+        <p class="schnum">Chapter 1 · The map</p>
+        <h4>Height is subscribers counted by a regulator</h4>
+        <p>Only the five deep blue markets rise, because only they have a count anyone can check: Nigeria 98,642, Ghana 28,612, Kenya 27,616, Rwanda 3,969 and Benin 3,063. Height scale: one metre of rise for every four subscribers. The other thirty markets stay flat, not because they have no subscribers, but because nobody publishes them.</p>
+      </div>
+    </div>
+    <div class="step" data-view="africa" data-mode="pool">
+      <div class="stepcard">
+        <p class="schnum">Chapter 2 · The conversion wall</p>
+        <h4>Height is now the able pool, and the wall appears</h4>
+        <p>The able pool is the number of households in a market that pass every test in the engine: electricity, the price of the kit, the monthly price, a way to pay, a way to buy and install, and network capacity. Nigeria's pool is 2,819,435 households against 98,642 subscribers. The towers are the opportunity. The thin skin of subscribers on top of them is the problem this study works on.</p>
+      </div>
+    </div>
+    <div class="step" data-view="nigeria" data-mode="subs">
+      <div class="stepcard">
+        <p class="schnum">Chapter 4 · Nigeria</p>
+        <h4>Nigeria is most of the counted base, and it is capped by closed cells</h4>
+        <p>Nigeria holds 98,642 of the 161,902 counted subscribers. Its richest city cells are closed to new sign ups by Starlink's own choice, with a deposit waitlist behind them. Chapter 4 below takes the constraint apart, piece by piece.</p>
+      </div>
+    </div>
+    <div class="step" data-view="guinea" data-mode="rel">
+      <div class="stepcard">
+        <p class="schnum">Chapter 6 · Guinea</p>
+        <h4>Guinea, prefecture by prefecture, lit by night light</h4>
+        <p>The map now shows Guinea's 34 prefectures. Height and colour are the reliability of electric light at night, measured from satellite data: Conakry stands near the top at 0.998, and Koubia sits at 0.067, where almost no household can power a kit without a full power bundle. Chapter 6 prices the legal entry this map demands.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="chapter" id="wall">
+  <div class="wrap">
+    <p class="chnum">2</p>
+    <h2>Even where Starlink sells freely, only a small share of able households subscribe</h2>
+    <p class="scope">The conversion wall, from the engine outputs. The able pool is households passing every engine test: electricity, kit price, monthly price, payment access, seller access, capacity and installation confidence. Counts are the regulator counts the engine ran on, each with its date.</p>
+    <p><span class="lead-in">The demand is not the constraint.</span> In each measured market the engine counts the households that could afford a kit, power it, pay for it and get it installed. Those households exist in the hundreds of thousands. Between 3.44 and 7.70 percent of them subscribe. The pale bar is the pool; the deep bar inside it is the subscribers.</p>
+    <div class="bars" role="img" aria-label="Bars comparing the able pool and the subscribers in the five measured markets">
+      <div class="bar-row">
+        <p class="blabel"><b>Nigeria</b> · pool 2,819,435 households · subscribers 98,642 · <b>3.50%</b></p>
+        <div class="track"><div class="fill-pool"></div><div class="fill-subs" style="width:3.50%"></div></div>
+        <p class="bnote">Regulator count, Nigeria Communications Commission, 30 June 2026.</p>
+      </div>
+      <div class="bar-row">
+        <p class="blabel"><b>Kenya</b> · pool 802,773 households · subscribers 27,616 · <b>3.44%</b></p>
+        <div class="track"><div class="fill-pool"></div><div class="fill-subs" style="width:3.44%"></div></div>
+        <p class="bnote">Regulator count, Communications Authority of Kenya, 30 June 2026.</p>
+      </div>
+      <div class="bar-row">
+        <p class="blabel"><b>Ghana</b> · pool 303,298 households · subscribers 22,706 · <b>7.49%</b></p>
+        <div class="track"><div class="fill-pool"></div><div class="fill-subs" style="width:7.49%"></div></div>
+        <p class="bnote">Regulator count, National Communications Authority, 31 December 2025, the count the engine ran on. Ghana's newer count, 28,612 at 31 March 2026, is the one used in the counted base in Chapter 3.</p>
+      </div>
+      <div class="bar-row">
+        <p class="blabel"><b>Rwanda</b> · pool 51,554 households · subscribers 3,969 · <b>7.70%</b></p>
+        <div class="track"><div class="fill-pool"></div><div class="fill-subs" style="width:7.70%"></div></div>
+        <p class="bnote">Regulator count, Rwanda Utilities Regulatory Authority, June 2026.</p>
+      </div>
+      <div class="bar-row">
+        <p class="blabel"><b>Benin</b> · pool 54,224 households · subscribers 3,063 · <b>5.65%</b></p>
+        <div class="track"><div class="fill-pool"></div><div class="fill-subs" style="width:5.65%"></div></div>
+        <p class="bnote">Regulator count, ARCEP Benin, 30 September 2026.</p>
+      </div>
+    </div>
+    <p><span class="lead-in">Kenya is the warning against easy answers.</span> Kenya has run rental since August 2024, instalments since January 2026, kit price cuts and supermarket retail, for over a year. It still converts at about 3.44 percent, and it froze new sign ups twice when capacity ran short. Entry ticket fixes, meaning ways of lowering the first payment, are necessary. On this evidence they are not sufficient.</p>
+    <div class="callout">
+      <p>The engine was tested the hard way before any of this was believed: one geometric mean take up rate, fitted without a country, predicted each held out country's conversion inside a factor of two, for all five measured markets. That licenses the method on launched markets. It does not license a forecast for Guinea, and this page makes none.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="base">
+  <div class="wrap">
+    <p class="chnum">3</p>
+    <h2>The counted base is 161,902, and there is no honest continental total</h2>
+    <p class="scope">The newest regulator count for each measured market, as checked in December 2026. This is the base the doubling plan in Chapter 5 is built on.</p>
+    <div class="twrap">
+      <table>
+        <thead><tr><th>Market</th><th>Who publishes the count</th><th>Count date</th><th class="n">Subscribers</th></tr></thead>
+        <tbody>
+          <tr><td>Nigeria</td><td>Nigeria Communications Commission</td><td>30 June 2026</td><td class="n">98,642</td></tr>
+          <tr><td>Ghana</td><td>National Communications Authority, first quarter 2026 bulletin</td><td>31 March 2026</td><td class="n">28,612</td></tr>
+          <tr><td>Kenya</td><td>Communications Authority of Kenya</td><td>30 June 2026</td><td class="n">27,616</td></tr>
+          <tr><td>Rwanda</td><td>Rwanda Utilities Regulatory Authority</td><td>June 2026</td><td class="n">3,969</td></tr>
+          <tr><td>Benin</td><td>ARCEP Benin</td><td>30 September 2026</td><td class="n">3,063</td></tr>
+          <tr class="total"><td colspan="3">The counted base</td><td class="n">161,902</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span class="lead-in">Why the other thirty markets add nothing to this table.</span> Over twenty launched markets publish no Starlink count at all, and no honest total can be built on markets nobody counts. Three numbers that look like counts are kept out on purpose: Zimbabwe's 86,488 is a count of a whole satellite category, mostly Starlink but not Starlink only; Botswana's 25,512 reaches this study through a secondary report of regulator data; Cabo Verde's 4,352 is derived from a published market share. All three are recorded in the engine's annex. None of them is in the base, and nothing in this study promises a continental total.</p>
+  </div>
+</section>
+
+<section class="chapter" id="nigeria">
+  <div class="wrap">
+    <p class="chnum">4</p>
+    <h2>Nigeria cannot double today, for five stacked reasons, and price is not the first of them</h2>
+    <p class="scope">The constraint stack, decomposed in the Nigeria doubling plan in this repository. Nigeria is 98,642 of the counted 161,902, so the continental question is mostly the Nigeria question.</p>
+    <ol class="stack">
+      <li><b>The scarce cells are closed, and the closure is Starlink's own choice.</b> A cell is the patch of ground one group of satellites serves. In Lagos, Abuja, Port Harcourt and Warri the cells are full, sign ups are closed or limited to a premium tier, and a deposit waitlist reported in the tens of thousands stands behind them. The demand already exists and has already paid deposits. While the cells stay closed, it converts at zero.</li>
+      <li><b>The one reopening on record was slow.</b> When Nigeria last reopened, the six months after reopening added 25,468 subscribers, about 4,245 a month, and the path from closure to reopening ran about seven to eight months. A release that starts late and runs at that pace arrives too small.</li>
+      <li><b>Price cannot fix a closed cell, and barely moves an open one.</b> On the engine, no monthly price cut doubles Nigeria's pool, even a cut of 100 percent. The only priced point, a 25 percent cut, lifts the pool by 16 percent, worth 15,750 eventual subscribers. Price is a supporting lever in Nigeria, never the main one.</li>
+      <li><b>The base leaks.</b> Nigeria's count fell 9.2 percent across its halt window, and Kenya's fell 10.9 percent in one freeze quarter. A plan that adds fast and retains badly pays for the same subscriber twice, so the doubling model charges churn on every new cohort.</li>
+      <li><b>The able pool converts slowly for reasons money alone does not remove.</b> In the cities, fibre is the largest identified rival: first year cash for Starlink runs at 2.2 to 2.9 times the fibre alternative where fibre exists. What has never been tried in these markets is the combination at once, run by a team whose only job is the count.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="chapter" id="doubling">
+  <div class="wrap">
+    <p class="chnum">5</p>
+    <h2>On stated assumptions, the counted base doubles in month 8, and month 6 is not reachable</h2>
+    <p class="scope">The team doubling model, run on the engine in this repository. The path below is conditional on the four leadership assumptions printed in the panel under the chart. They are decisions for Starlink to take, not facts this study claims.</p>
+    <p><span class="lead-in">The engine of the plan is the waitlist.</span> The model grows each market at its observed recent rate, adds a priced entry cohort in the open markets, and releases Nigeria's deposit waitlist from month 2 at 7,000 households a month, on gateway capacity already licensed in the 2025 wave, because a new gateway build takes about nine to ten months on the observed Nigerian sequence and would miss the window. Waitlist conversion is charged at 90 percent, not 100, because waiting households are exactly the ones rival fibre and 5G offers reach first.</p>
+    <figure>
+      <svg id="doublesvg" viewBox="0 0 720 380" role="img" aria-label="Line chart of the counted base growing from 161,902 to 324,704 at month 8 on the central path, against a doubling target of 323,804"></svg>
+      <figcaption>The central path, from the model's monthly outputs. The dashed line is the doubling target, twice the counted base. Month 6 reaches 277,656 and month 7 reaches 300,899, both short. Month 8 reaches 324,704, past the target by 900 subscribers, which is no margin at all, and the plan says so.</figcaption>
+    </figure>
+    <div class="seg" role="group" aria-label="Choose a scenario">
+      <button type="button" data-scen="central" aria-pressed="true">Central path</button>
+      <button type="button" data-scen="fast" aria-pressed="false">Fast path</button>
+      <button type="button" data-scen="central_conv80" aria-pressed="false">Waitlist converts at 80%</button>
+      <button type="button" data-scen="central_conv50" aria-pressed="false">Waitlist converts at 50%</button>
+      <button type="button" data-scen="slow_stress" aria-pressed="false">Slow stress</button>
+    </div>
+    <p class="readout2" id="scenreadout" aria-live="polite"><b>Central path:</b> 277,656 at month 6, 300,899 at month 7, 324,704 at month 8. The counted base doubles at month 8, with a margin of 900.</p>
+    <div class="assump">
+      <h3>Assumptions, named as assumptions</h3>
+      <ol>
+        <li>Kit supply is not a constraint. Kits arrive where the plan sells them.</li>
+        <li>Money is not a constraint. Subsidy is available at the priced scale, about 26.01 million dollars of price subsidy across Rwanda, Benin, Kenya and Ghana, at 255.86 dollars per added subscriber in Rwanda to about 453 dollars in Ghana, if leadership approves it as a programme budget.</li>
+        <li>Capacity can be added where the plan requires it, starting in month 1, and the 2025 licensed gateway wave has room for a month 2 waitlist release. The true waitlist stock is assumed at about 50,000; Nigeria doubles on its own only if the stock is near 75,000, released at 10,500 a month. That stock is the first number the team reads, in week 1, from internal data nobody outside Starlink can see today.</li>
+        <li>A dedicated Africa focused team executes the plan, led day to day under a Starlink manager, learning at the start from Starlink's geo and growth teams, including the India team.</li>
+      </ol>
+    </div>
+    <p><span class="lead-in">Where each market lands at month 8, on the central path.</span> Nigeria reaches 178,805 and does not double on its own. Kenya reaches 61,639, past its own doubling target of 55,232. Ghana reaches 74,358, past its target of 57,224 and under its central capacity ceiling estimate of 80,294. Benin reaches 6,224, just past its target of 6,126. Rwanda, capped as a learning market and carried on organic growth only, reaches 3,677 and does not double, and the plan takes no credit for it.</p>
+    <p><span class="lead-in">Month 6, stated as a bound and not a plan.</span> Even with a waitlist release of 12,000 a month from month 1 and a team conversion ramp beyond every precedent on file, the model reaches only 321,220 at month 6 once waitlist conversion is charged honestly. Organic growth alone, with no team and no levers, reaches about 213,130 at month 6. The honest offer is month 8 on the central path, month 9 if the waitlist converts at 80 percent, and month 10 at 50 percent. Under the slow stress, growth halved and churn doubled, the base does not double inside 12 months at all.</p>
+  </div>
+</section>
+
+<section class="chapter" id="guinea">
+  <div class="wrap">
+    <p class="chnum">6</p>
+    <h2>Guinea is the worked case: a legal first payment, a twelve step licence path, and no launch until both exist</h2>
+    <p class="scope">Guinea has no Starlink licence and no official price as of December 2026. Everything in this chapter is a design built from Guinea's published law and fee orders, not a market finding. The ground check that would test it on the ground has not been run.</p>
+    <p><span class="lead-in">The first payment is where entry is won or lost.</span> The engine builds the legal price of a Mini kit from the ground up: the kit landed in Conakry, customs duty, the inspection fee and taxes, each at its published rate, converted at the central bank rate of 8,840.6873 francs per dollar on 4 December 2026.</p>
+    <div class="twrap">
+      <table>
+        <thead><tr><th>Line of the first payment, Mini kit</th><th class="n">Guinean francs</th></tr></thead>
+        <tbody>
+          <tr><td>Kit and freight, landed in Conakry</td><td class="n">2,414,854</td></tr>
+          <tr><td>Duty at 10 percent, the inspection fee at 2.5 percent, and the rest of the checked price stack</td><td class="n">977,831</td></tr>
+          <tr class="total"><td>Legal first payment, Mini kit on the Lite plan</td><td class="n">3,392,685</td></tr>
+          <tr><td>Standard kit, legal first payment on the same basis</td><td class="n">5,788,618</td></tr>
+          <tr><td>Importer allowance, named separately and never inside the headline</td><td class="n">193,188 to 362,228</td></tr>
+          <tr><td>Monthly price after the first payment, Lite plan</td><td class="n">397,831</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>One classification decision swings the whole offer: if the terminal is approved as a satellite reception kit, approval costs about 5,000 francs per kit in a batch; if it is read as a two way VSAT device, the fee order prices approval at 3,000,000 francs per unit. The swing is about 2,995,000 francs per kit, and the filing settles it in writing before any stock ships. Power is the second wall: 19 of Guinea's 34 prefectures, home to 4,690,093 people, need the full power bundle before a kit is usable, and the survey based able pool is 240,716 households. The incumbent is not waiting: Orange Guinea holds 85.4 percent of mobile subscriptions and sells an unlimited monthly offer at 490,000 francs.</p>
+    <p><span class="lead-in">The licence path is twelve steps, composed from a law that has no satellite retail regime in it.</span> The governing law is the telecommunications code of 13 August 2015, Law L/2015/018, and the regulator is ARPT, the national posts and telecommunications regulator.</p>
+    <ol class="steps12">
+      <li>Form a Guinean company. Only Guinean sector companies can hold a licence or an authorisation.</li>
+      <li>Open a formal pre filing dialogue with ARPT, asked for against the framework the regulator's own 2023 annual report promised.</li>
+      <li>File the application with the satellite section ticked. Study fees are paid at filing and are not refundable: 5,000,000 francs on the authorisation route, 15,000,000 on the licence route.</li>
+      <li>Instruction. The regulator examines the file; for the internet service leg the law sets an instruction period of two months.</li>
+      <li>Pay the entry counterpart, the one time fee paid to the state when a grant is made, anchored on the printed satellite operator counterpart of 500,000,000 francs, itemised and published at grant.</li>
+      <li>Get the terminal approved before any import. The approval is called homologation. Its classification is settled in writing at this step, before stock moves.</li>
+      <li>Take the importer and installer approvals, at 10,000,000 to 25,000,000 francs by category.</li>
+      <li>Negotiate the spectrum charge, the yearly fee for the radio frequencies the terminals use, inside the licence terms, as a charge written for this service rather than the printed table, which would take about a fifth to a quarter of subscription revenue.</li>
+      <li>Accept the yearly state take: about 3.25 percent of turnover, made of a 1.5 percent universal service fund charge, a 1 percent research and training fund charge, and a management fee. No side relief is asked for or accepted.</li>
+      <li>Publish the grant and its full statement of obligations, the written list of duties attached to the grant, on the day the grant is made, with the money itemised.</li>
+      <li>Offer the state control terms in the filing itself: subscriber identification before activation, lawful interception arrangements, and a shared monitoring position.</li>
+      <li>Price the rule change risk into the partner contract: the regulator may modify a statement of obligations on six months notice, so the contract carries that risk in francs.</li>
+    </ol>
+    <p>The whole route is a planning judgement of 9 to 18 months with active government engagement, and that range is labelled a judgement in the brief, not a source. Guinea contributes no subscribers inside six months on any honest reading. Its honest month 6 end state is a filing lodged, a ground check run, and a holder company formed.</p>
+    <div class="callout">
+      <p><b>The ground check has not been run.</b> It is designed and costed: one week, three towns, Gaoual first, at about 19 to 21 million francs, counting grey sellers and visible dishes, measuring power cuts, testing the incumbent at fixed points including evening hours, and showing able households the real first payment. Until it runs, Guinea on this page is a design, and the study says so wherever Guinea is presented.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="template">
+  <div class="wrap">
+    <p class="chnum">7</p>
+    <h2>The same engine then runs every unlaunched market before any filing, on a twelve step template</h2>
+    <p class="scope">Generalised from the Guinea worked case and the seven country lawmaker files in this repository: Guinea, South Africa, Namibia, Tanzania, Cameroon, Mali and Egypt. Month ranges are planning judgements from the dated precedents named in the plan, and are labelled as such.</p>
+    <ol class="steps12">
+      <li>Legal scan and route choice, month 0 to 1: read the telecom law, the fee order and every published regulator decision naming satellite services, and choose the route shape, direct licence, composed authorisation, or wholesale capacity sold to a licensed local retailer.</li>
+      <li>Local entity and grant holder, month 1 to 3: form the local company or contract the licensed local holder, with shareholding printed in the filing. Namibia is the warning, rejected on ownership grounds after about 24 months. South Africa is the blocked case, where the engine's answer is to spend nothing beyond the scan.</li>
+      <li>Pre filing dialogue, month 1 to 4: ask in writing for what no public text answers, the provider category, the decision clock, the terminal classification and the spectrum charge heading. No stock ships and no entry counterpart is paid before those answers exist in writing.</li>
+      <li>Formal filing and study fees, month 2 to 4, with public comment priced in where the regime has it.</li>
+      <li>Type approval of the terminal, month 3 to 6, in parallel: the classification is obtained in writing on a sample unit before the first container, because the classification swing is the kill item inside this step.</li>
+      <li>Spectrum heading and fee parity, month 4 to 8: a charge written for the satellite retail category, open to any entrant, with the combined value of spectrum relief and classification published together, which is the defence against the equal treatment challenge that suspended a granted licence in Senegal.</li>
+      <li>Grant terms written for consumers, at grant: the price change approval process, service continuity duties, subscriber identification and the yearly state take itemised, with no side relief asked or accepted.</li>
+      <li>Publication on grant day, at grant: the authorisation and its full statement of obligations, with the money itemised. If every candidate holder refuses a published grant, the entry pauses. It does not proceed unpublished.</li>
+      <li>Partner, installer and importer approvals, month 5 to 9, with installer crews signed during the instruction period on paid training, because an unpaid letter of intent converts nothing.</li>
+      <li>Payment rails and consumer credit, month 5 to 9: collections on the rail customers already use, and the credit question settled, licensed partner or own registration, with the financing gate applied, rental only at a margin after support cost at or above about 35 percent, piloted between 25 and 35, instalments leading below 25.</li>
+      <li>Capped launch in the capital region, month 9 to 18 with active government engagement, 18 to 24 without it: a hard sales cap per area, rising only after a full quarter with no freeze and no waitlist forming, and the launch pool remeasured at grant.</li>
+      <li>The ground check before stock, inside steps 3 to 5: one week in the first towns, on the Guinea costing of about 19 to 21 million francs.</li>
+    </ol>
+    <p><span class="lead-in">The kill risks, in the order they kill.</span> Terminal classification read as a per unit two way device; the printed spectrum table applied with no adapted heading; an unpublished grant; an equal treatment challenge on entry fees; ownership and control rejection; a security and control objection, on the Mali pattern; a framework that does not reach a low Earth orbit retail service, on the Egypt pattern; an unapproved price move after launch; a credit licensing gap on instalments; and a capacity pause during the push.</p>
+  </div>
+</section>
+
+<section class="chapter" id="open">
+  <div class="wrap">
+    <p class="chnum">8</p>
+    <h2>After the story, the work itself is open</h2>
+    <p class="scope">Everything behind this page, in the same repository, free to check.</p>
+    <ul class="openlist">
+      <li><b><a href="../index.html">The engine front page</a></b>The repository's own front page, with the study status stated plainly.</li>
+      <li><b><a href="../dashboard/">The dashboard</a></b>The 35 market map and the cross market comparison, with Guinea, Ghana and Kenya as worked cases and the cap tests as named scenarios.</li>
+      <li><b><a href="https://github.com/modial09/guinea-satellite-access/blob/master/docs/STARLINK_AFRICA_BRIEF_2026-12-05.md">The sendable brief</a></b>The Starlink Africa brief of 5 December 2026, first person, with its ten open input slots named.</li>
+      <li><b><a href="https://github.com/modial09/guinea-satellite-access/blob/master/docs/NIGERIA_DOUBLING_PLAN.md">The Nigeria doubling plan</a></b>The diagnosis, the model, the month by month path, the team chapter and the assumption register.</li>
+      <li><b><a href="https://github.com/modial09/guinea-satellite-access/blob/master/docs/DOUBLING_ASSESSMENT.md">The doubling assessment</a></b>The honest offer, written after the first loop killed the six month claim.</li>
+      <li><b><a href="https://github.com/modial09/guinea-satellite-access/blob/master/results/engine/VALIDATION.md">The validation record</a></b>The leave one out backtest the engine passed on the five measured markets, inside a factor of two.</li>
+      <li><b><a href="../maps/starlink_africa_engine.geolibre.json">The GeoLibre map project</a></b>The companion map project: the 35 markets, Guinea's prefectures by night light, and the 901 Ookla tiles, the only sourced rival context that exists.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="fin">
+    <p><b>What this page does not claim.</b> Thirty five markets are mapped and five are measured; the other thirty add no subscribers to any total here. The engine's validation is a factor of two band on launched markets, not a forecast for Guinea. The doubling path is conditional on the four assumptions named in Chapter 5. Guinea's ground check is designed and costed and has not been run. Zimbabwe's category count, Botswana's secondary count and Cabo Verde's derived count sit in the engine's annex and in no headline. Every figure traces to the engine outputs and the checked documents in the repository.</p>
+    <p>Starlink Africa Decision Engine · Interface built 7 December 2026 · Data files generated by web/build_web_data.py from the engine outputs in this repository.</p>
+  </div>
+</footer>
+
+<script src="story_data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var STORY = window.STORY || {markets:[], doubling:{central:[]}, doubling_labels:{}};
+  var byName = {};
+  (STORY.markets||[]).forEach(function(m){ byName[m.country]=m; });
+
+  /* ---------- progress and rail ---------- */
+  var prog = document.getElementById("progress");
+  var railLinks = Array.prototype.slice.call(document.querySelectorAll("#rail a"));
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max>0 ? (h.scrollTop/max)*100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var railObs = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        railLinks.forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-r")===e.target.id); });
+      }
+    });
+  }, {rootMargin:"-40% 0px -50% 0px"});
+  ["map","wall","base","nigeria","doubling","guinea","template","open"].forEach(function(id){
+    var el = document.getElementById(id); if(el) railObs.observe(el);
+  });
+
+  /* ---------- shared state ---------- */
+  var stageTitle = document.getElementById("stagetitle");
+  var stageSub = document.getElementById("stagesub");
+  var readout = document.getElementById("readout");
+  var legend = document.getElementById("maplegend");
+  var LEGENDS = {
+    status: '<span><i class="sw" style="background:#0b2a5b"></i>Measured, a regulator count exists</span><span><i class="sw" style="background:#7d9dbd"></i>Launched, no published count</span><span><i class="sw" style="background:#e7ecf1"></i>Not launched, or entry in process</span><span><i class="sw" style="background:#ffffff;border-color:#2251FF"></i>Guinea, the worked entry case</span>',
+    subs: '<span><i class="sw" style="background:#0b2a5b"></i>Rises by subscribers counted, one metre per four subscribers</span><span><i class="sw" style="background:#e7ecf1"></i>Flat, no published count</span>',
+    pool: '<span><i class="sw" style="background:#0b2a5b"></i>Measured market, rises by its able pool</span><span><i class="sw" style="background:#7d9dbd"></i>Launched market with a computed able pool</span><span><i class="sw" style="background:#e7ecf1"></i>No pool computed</span>',
+    rel: '<span><i class="sw" style="background:#0b2a5b"></i>Night light reliability near 1, light most nights</span><span><i class="sw" style="background:#7d9dbd"></i>Reliability near one half</span><span><i class="sw" style="background:#e7ecf1"></i>Reliability near 0, almost no lit households</span>'
+  };
+  var TITLES = {
+    status: ["The 35 markets, by status", "Deep blue marks the five measured markets. Mid blue marks launched markets with no published count. Pale marks markets not yet launched or in a documented entry process."],
+    subs: ["Height is subscribers counted by a regulator", "Only the five measured markets rise. Height scale: one metre of rise for every four subscribers counted."],
+    pool: ["Height is the able pool of households", "The able pool passes every engine test: electricity, kit price, monthly price, payment, seller access, capacity and installation. Height scale: one metre of rise for every 100 pool households."],
+    rel: ["Guinea's prefectures, by night light reliability", "Height and colour are the share of the population under reliably lit settlement, from satellite night light data, 2025. Height scale: reliability times 25,000 metres."]
+  };
+  var READOUTS = {
+    status: "35 markets mapped. Five measured. Thirty launched or in entry.",
+    subs: "Nigeria 98,642 · Ghana 28,612 · Kenya 27,616 · Rwanda 3,969 · Benin 3,063 · Counted base 161,902.",
+    pool: "Able pools: Nigeria 2,819,435 · Kenya 802,773 · Ghana 303,298 · Rwanda 51,554 · Benin 54,224 households.",
+    rel: "Conakry reliability 0.998 · Koubia 0.067 · 19 of 34 prefectures need the full power bundle."
+  };
+
+  /* ---------- flat SVG fallback ---------- */
+  var svg = document.getElementById("mapsvg");
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function proj(lon, lat){ return [ (lon+26)/78*800, (38-lat)/74*760 ]; }
+  function ringPath(ring){
+    var d = "";
+    ring.forEach(function(pt, i){ var p = proj(pt[0], pt[1]); d += (i? "L":"M") + p[0].toFixed(1) + " " + p[1].toFixed(1); });
+    return d + "Z";
+  }
+  function geomPath(g){
+    var polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+    return polys.map(function(poly){ return poly.map(ringPath).join(""); }).join("");
+  }
+  function centroid(g){
+    var pts = (g.type === "Polygon" ? g.coordinates[0] : g.coordinates[0][0]);
+    var sx=0, sy=0;
+    pts.forEach(function(pt){ var p = proj(pt[0], pt[1]); sx+=p[0]; sy+=p[1]; });
+    return [sx/pts.length, sy/pts.length];
+  }
+  var mkPaths = {}, gnPaths = {}, marketsGJ = null, guineaGJ = null;
+  function catOf(m){
+    if(m.map_status === "measured") return "measured";
+    if(m.country === "Guinea") return "entry";
+    var s = m.status || "";
+    if(s.indexOf("launched") === 0) return "launched";
+    return "notlaunched";
+  }
+  function fillFor(mode, m){
+    var c = catOf(m);
+    if(mode === "status" || mode === "subs"){
+      if(c === "measured") return "#0b2a5b";
+      if(mode === "subs") return "#e7ecf1";
+      if(c === "launched") return "#7d9dbd";
+      if(c === "entry") return "#ffffff";
+      return "#e7ecf1";
+    }
+    if(mode === "pool"){
+      if(c === "measured") return "#0b2a5b";
+      if(m.able_pool) return "#7d9dbd";
+      return "#e7ecf1";
+    }
+    return "#e7ecf1";
+  }
+  function drawSVG(mode){
+    if(!marketsGJ) return;
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    if(mode === "rel" && guineaGJ){
+      guineaGJ.features.forEach(function(f){
+        var p = document.createElementNS(SVGNS, "path");
+        p.setAttribute("d", geomPath(f.geometry));
+        var rel = f.properties.reliability || 0;
+        p.setAttribute("fill", rel > 0.66 ? "#0b2a5b" : (rel > 0.33 ? "#7d9dbd" : "#e7ecf1"));
+        p.setAttribute("class", "mk");
+        svg.appendChild(p); gnPaths[f.properties.prefecture] = p;
+      });
+      return;
+    }
+    marketsGJ.features.forEach(function(f){
+      var m = f.properties;
+      var p = document.createElementNS(SVGNS, "path");
+      p.setAttribute("d", geomPath(f.geometry));
+      p.setAttribute("fill", fillFor(mode, m));
+      if(catOf(m) === "entry" && mode === "status"){ p.setAttribute("stroke", "#2251FF"); p.setAttribute("stroke-width", "1.6"); }
+      p.setAttribute("class", "mk");
+      var t = document.createElementNS(SVGNS, "title");
+      t.textContent = m.country + (m.subscribers ? ": " + m.subscribers.toLocaleString("en-US") + " subscribers counted" : "");
+      p.appendChild(t);
+      svg.appendChild(p); mkPaths[m.country] = p;
+    });
+    if(mode === "subs" || mode === "pool"){
+      marketsGJ.features.forEach(function(f){
+        var m = f.properties;
+        if(catOf(m) !== "measured") return;
+        var c = centroid(f.geometry);
+        var tx = document.createElementNS(SVGNS, "text");
+        tx.setAttribute("x", c[0]); tx.setAttribute("y", c[1]);
+        tx.setAttribute("text-anchor", "middle"); tx.setAttribute("font-size", "13");
+        tx.textContent = m.country;
+        svg.appendChild(tx);
+      });
+    }
+  }
+  function fetchJSON(url){
+    return fetch(url).then(function(r){ if(!r.ok) throw new Error(url); return r.json(); });
+  }
+  var svgReady = Promise.all([fetchJSON("markets_web.geojson"), fetchJSON("guinea_web.geojson")])
+    .then(function(res){ marketsGJ = res[0]; guineaGJ = res[1]; drawSVG("status"); })
+    .catch(function(){ readout.textContent = "The map data could not load. Every figure in this chapter is in the tables below."; });
+
+  /* ---------- MapLibre 3D stage ---------- */
+  var map = null, mapMode = "status", mapView = "africa", mapFailed = false;
+  var btn3d = document.getElementById("btn3d"), btnflat = document.getElementById("btnflat");
+  var VIEWS = {
+    africa: {center:[17,5], zoom:2.1, pitch:0},
+    nigeria: {center:[8.5,9.6], zoom:4.3, pitch:52},
+    guinea: {center:[-11.6,10.3], zoom:5.6, pitch:55}
+  };
+  function styleFor(){
+    return {
+      version: 8,
+      sources: {
+        markets: {type:"geojson", data:"markets_web.geojson"},
+        guinea: {type:"geojson", data:"guinea_web.geojson"}
+      },
+      layers: [
+        {id:"bg", type:"background", paint:{"background-color":"#ffffff"}},
+        {id:"mk-fill", type:"fill", source:"markets", paint:{"fill-color":"#e7ecf1","fill-outline-color":"#ffffff"}},
+        {id:"mk-ext", type:"fill-extrusion", source:"markets", paint:{"fill-extrusion-color":"#0b2a5b","fill-extrusion-height":0,"fill-extrusion-opacity":0.88}},
+        {id:"gn-fill", type:"fill", source:"guinea", layout:{visibility:"none"}, paint:{"fill-color":"#e7ecf1","fill-outline-color":"#ffffff"}},
+        {id:"gn-ext", type:"fill-extrusion", source:"guinea", layout:{visibility:"none"}, paint:{"fill-extrusion-color":"#0b2a5b","fill-extrusion-height":0,"fill-extrusion-opacity":0.88}}
+      ]
+    };
+  }
+  function catExpr(){
+    return ["match", ["get","map_status"],
+      "measured", "#0b2a5b",
+      ["case", ["==", ["get","country"], "Guinea"], "#ffffff", "#e7ecf1"]];
+  }
+  function applyMapMode(){
+    if(!map) return;
+    var pitch = 0;
+    map.setLayoutProperty("gn-fill", "visibility", mapMode === "rel" ? "visible" : "none");
+    map.setLayoutProperty("gn-ext", "visibility", mapMode === "rel" ? "visible" : "none");
+    map.setLayoutProperty("mk-fill", "visibility", mapMode === "rel" ? "none" : "visible");
+    map.setLayoutProperty("mk-ext", "visibility", mapMode === "rel" ? "none" : "visible");
+    if(mapMode === "status"){
+      map.setPaintProperty("mk-fill", "fill-color",
+        ["case", ["==", ["get","map_status"], "measured"], "#0b2a5b",
+          ["==", ["get","country"], "Guinea"], "#ffffff",
+          ["in", ["get","status"], ["literal", ["launched","launched_unverified_date"]]], "#7d9dbd",
+          "#e7ecf1"]);
+      map.setPaintProperty("mk-ext", "fill-extrusion-height", 0);
+    } else if(mapMode === "subs"){
+      pitch = 46;
+      map.setPaintProperty("mk-fill", "fill-color", "#e7ecf1");
+      map.setPaintProperty("mk-ext", "fill-extrusion-height", ["get","h_subs"]);
+      map.setPaintProperty("mk-ext", "fill-extrusion-color",
+        ["case", ["==", ["get","map_status"], "measured"], "#0b2a5b", "#e7ecf1"]);
+    } else if(mapMode === "pool"){
+      pitch = 46;
+      map.setPaintProperty("mk-fill", "fill-color", "#e7ecf1");
+      map.setPaintProperty("mk-ext", "fill-extrusion-height", ["get","h_pool"]);
+      map.setPaintProperty("mk-ext", "fill-extrusion-color",
+        ["case", ["==", ["get","map_status"], "measured"], "#0b2a5b",
+          [">", ["coalesce", ["get","h_pool"], 0], 0], "#7d9dbd", "#e7ecf1"]);
+    } else if(mapMode === "rel"){
+      pitch = 55;
+      map.setPaintProperty("gn-fill", "fill-color", "#e7ecf1");
+      map.setPaintProperty("gn-ext", "fill-extrusion-height", ["get","h_rel"]);
+      map.setPaintProperty("gn-ext", "fill-extrusion-color",
+        ["interpolate", ["linear"], ["get","reliability"], 0, "#e7ecf1", 0.5, "#7d9dbd", 1, "#0b2a5b"]);
+    }
+    var v = VIEWS[mapView] || VIEWS.africa;
+    var target = {center:v.center, zoom:v.zoom, pitch:(mapView === "africa" && (mapMode === "status")) ? 0 : (v.pitch || pitch)};
+    if(reduced || mapView === "africa" && mapMode === "status"){ map.jumpTo(target); }
+    else { map.easeTo({center:target.center, zoom:target.zoom, pitch:target.pitch, duration: reduced ? 0 : 1600}); }
+  }
+  function loadMapLibre(cb){
+    var css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css";
+    document.head.appendChild(css);
+    var sc = document.createElement("script");
+    sc.src = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js";
+    sc.onload = cb;
+    sc.onerror = function(){ mapFailed = true; cb(); };
+    document.head.appendChild(sc);
+    setTimeout(function(){ if(!window.maplibregl && !map){ mapFailed = true; } }, 12000);
+  }
+  function open3D(){
+    if(mapFailed){ readout.textContent = "The 3D map could not load here. The flat map carries the same figures."; return; }
+    if(map){
+      document.getElementById("map3d").style.display = "block";
+      svg.style.display = "none";
+      btn3d.setAttribute("aria-pressed", "true"); btnflat.setAttribute("aria-pressed", "false");
+      map.resize(); applyMapMode();
+      return;
+    }
+    loadMapLibre(function(){
+      if(!window.maplibregl){ mapFailed = true; readout.textContent = "The 3D map could not load here. The flat map carries the same figures."; return; }
+      try {
+        map = new window.maplibregl.Map({
+          container: "map3d", style: styleFor(), center: VIEWS.africa.center,
+          zoom: VIEWS.africa.zoom, pitch: 0, attributionControl: {compact: true}
+        });
+        map.addControl(new window.maplibregl.NavigationControl({visualizePitch: true}));
+        map.on("load", function(){
+          document.getElementById("map3d").style.display = "block";
+          svg.style.display = "none";
+          btn3d.setAttribute("aria-pressed", "true"); btnflat.setAttribute("aria-pressed", "false");
+          applyMapMode();
+        });
+        map.on("error", function(){ mapFailed = true; });
+      } catch(e){ mapFailed = true; }
+    });
+  }
+  btn3d.addEventListener("click", open3D);
+  btnflat.addEventListener("click", function(){
+    document.getElementById("map3d").style.display = "none";
+    svg.style.display = "block";
+    btn3d.setAttribute("aria-pressed", "false"); btnflat.setAttribute("aria-pressed", "true");
+  });
+
+  /* ---------- scroll steps ---------- */
+  var curMode = "status", curView = "africa";
+  function applyStep(mode, view){
+    curMode = mode; curView = view;
+    stageTitle.textContent = TITLES[mode][0];
+    stageSub.textContent = TITLES[mode][1];
+    legend.innerHTML = LEGENDS[mode];
+    readout.textContent = READOUTS[mode];
+    drawSVG(mode);
+    mapMode = mode; mapView = view;
+    if(map) applyMapMode();
+  }
+  var stepObs = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting) applyStep(e.target.getAttribute("data-mode"), e.target.getAttribute("data-view"));
+    });
+  }, {rootMargin:"-45% 0px -45% 0px"});
+  Array.prototype.forEach.call(document.querySelectorAll(".step"), function(s){ stepObs.observe(s); });
+
+  /* ---------- doubling chart ---------- */
+  var dsvg = document.getElementById("doublesvg");
+  var SCEN_TEXT = {
+    central: "<b>Central path:</b> 277,656 at month 6, 300,899 at month 7, 324,704 at month 8. The counted base doubles at month 8, with a margin of 900.",
+    fast: "<b>Fast path:</b> 303,071 at month 6, 322,771 at month 7, 338,266 at month 8. The fast path still doubles at month 8. It buys margin, 14,462 subscribers of it, not a month.",
+    central_conv80: "<b>Waitlist converts at 80 percent:</b> 273,434 at month 6, 295,818 at month 7, 318,771 at month 8. The doubling moves to month 9.",
+    central_conv50: "<b>Waitlist converts at 50 percent:</b> 260,768 at month 6, 280,572 at month 7, 300,972 at month 8. The doubling moves to month 10.",
+    slow_stress: "<b>Slow stress:</b> 240,561 at month 6, 255,384 at month 7, 270,131 at month 8. Growth halved and churn doubled, the base does not double inside 12 months."
+  };
+  function drawChart(scen){
+    if(!dsvg) return;
+    var series = (STORY.doubling || {})[scen] || STORY.doubling.central || [];
+    var W = 720, H = 380, L = 70, R = 16, T = 18, B = 44;
+    var maxY = 360000, maxM = 8;
+    function X(m){ return L + (W-L-R) * (m/maxM); }
+    function Y(v){ return T + (H-T-B) * (1 - v/maxY); }
+    var s = "";
+    [0, 100000, 200000, 300000].forEach(function(v){
+      s += '<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="#d8dde3" stroke-width="1"/>';
+      s += '<text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="13" fill="#555b63">'+(v===0?"0":(v/1000)+"k")+'</text>';
+    });
+    s += '<line x1="'+L+'" y1="'+Y(STORY.target)+'" x2="'+(W-R)+'" y2="'+Y(STORY.target)+'" stroke="#2251FF" stroke-width="1.6" stroke-dasharray="6 4"/>';
+    s += '<text x="'+(W-R)+'" y="'+(Y(STORY.target)-8)+'" text-anchor="end" font-size="13.5" fill="#2251FF">Doubling target 323,804</text>';
+    var pts = "";
+    for(var m = 0; m <= 8 && m < series.length; m++){ pts += X(m).toFixed(1) + "," + Y(series[m]).toFixed(1) + " "; }
+    s += '<polyline points="'+pts+'" fill="none" stroke="#10243e" stroke-width="2.6"/>';
+    var labels = (STORY.doubling_labels || {})[scen] || {};
+    [6,7,8].forEach(function(m){
+      if(m < series.length){
+        var shown = labels["month"+m] || series[m];
+        s += '<circle cx="'+X(m)+'" cy="'+Y(series[m])+'" r="4.5" fill="#2251FF"/>';
+        s += '<text x="'+X(m)+'" y="'+(Y(series[m])-12)+'" text-anchor="middle" font-size="13.5" fill="#10243e">'+shown.toLocaleString("en-US")+'</text>';
+      }
+      s += '<text x="'+X(m)+'" y="'+(H-16)+'" text-anchor="middle" font-size="13" fill="#555b63">Month '+m+'</text>';
+    });
+    s += '<text x="'+X(0)+'" y="'+(H-16)+'" text-anchor="middle" font-size="13" fill="#555b63">Now</text>';
+    s += '<circle cx="'+X(0)+'" cy="'+Y(series[0])+'" r="4.5" fill="#10243e"/>';
+    s += '<text x="'+X(0)+'" y="'+(Y(series[0])-12)+'" text-anchor="middle" font-size="13.5" fill="#10243e">'+(series[0]||0).toLocaleString("en-US")+'</text>';
+    dsvg.innerHTML = s;
+    document.getElementById("scenreadout").innerHTML = SCEN_TEXT[scen];
+  }
+  var scenBtns = Array.prototype.slice.call(document.querySelectorAll("[data-scen]"));
+  scenBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      scenBtns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      drawChart(b.getAttribute("data-scen"));
+    });
+  });
+  drawChart("central");
+})();
+</script>
+</body>
+</html>
