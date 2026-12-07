@@ -522,14 +522,36 @@
   var svg = document.getElementById("mapsvg");
   var SVGNS = "http://www.w3.org/2000/svg";
   function proj(lon, lat){ return [ (lon+26)/78*800, (38-lat)/74*760 ]; }
-  function ringPath(ring){
+  function ringPath(ring, pr){
+    pr = pr || proj;
     var d = "";
-    ring.forEach(function(pt, i){ var p = proj(pt[0], pt[1]); d += (i? "L":"M") + p[0].toFixed(1) + " " + p[1].toFixed(1); });
+    ring.forEach(function(pt, i){ var p = pr(pt[0], pt[1]); d += (i? "L":"M") + p[0].toFixed(1) + " " + p[1].toFixed(1); });
     return d + "Z";
   }
-  function geomPath(g){
+  function geomPath(g, pr){
     var polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
-    return polys.map(function(poly){ return poly.map(ringPath).join(""); }).join("");
+    return polys.map(function(poly){ return poly.map(function(r){ return ringPath(r, pr); }).join(""); }).join("");
+  }
+  /* Guinea on its own scale: the Africa projection leaves the 34 prefectures
+     as a speck in a blank frame, so the prefecture view fits Guinea to the frame. */
+  var gBounds = null;
+  function guineaProj(lon, lat){
+    if(!gBounds){
+      var mnx=180, mxx=-180, mny=90, mxy=-90;
+      guineaGJ.features.forEach(function(f){
+        var polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+        polys.forEach(function(poly){ poly.forEach(function(ring){ ring.forEach(function(pt){
+          if(pt[0]<mnx) mnx=pt[0]; if(pt[0]>mxx) mxx=pt[0];
+          if(pt[1]<mny) mny=pt[1]; if(pt[1]>mxy) mxy=pt[1];
+        }); }); });
+      });
+      gBounds = {mnx:mnx, mxx:mxx, mny:mny, mxy:mxy};
+    }
+    var pad = 24, w = 800-2*pad, h = 760-2*pad;
+    var s = Math.min(w/(gBounds.mxx-gBounds.mnx), h/(gBounds.mxy-gBounds.mny));
+    var ox = pad + (w - s*(gBounds.mxx-gBounds.mnx))/2;
+    var oy = pad + (h - s*(gBounds.mxy-gBounds.mny))/2;
+    return [ ox + (lon-gBounds.mnx)*s, oy + (gBounds.mxy-lat)*s ];
   }
   function centroid(g){
     var pts = (g.type === "Polygon" ? g.coordinates[0] : g.coordinates[0][0]);
@@ -567,7 +589,7 @@
     if(mode === "rel" && guineaGJ){
       guineaGJ.features.forEach(function(f){
         var p = document.createElementNS(SVGNS, "path");
-        p.setAttribute("d", geomPath(f.geometry));
+        p.setAttribute("d", geomPath(f.geometry, guineaProj));
         var rel = f.properties.reliability || 0;
         p.setAttribute("fill", rel > 0.66 ? "#0b2a5b" : (rel > 0.33 ? "#7d9dbd" : "#e7ecf1"));
         p.setAttribute("class", "mk");
@@ -719,6 +741,10 @@
     svg.style.display = "block";
     btn3d.setAttribute("aria-pressed", "false"); btnflat.setAttribute("aria-pressed", "true");
   });
+  /* The 3D view opens on load, not behind the button, so the scroll steps
+     drive height and camera moves from the first step. If it cannot load,
+     open3D leaves the flat map in place with the same figures. */
+  open3D();
 
   /* ---------- scroll steps ---------- */
   var curMode = "status", curView = "africa";
@@ -761,7 +787,7 @@
       s += '<text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="13" fill="#555b63">'+(v===0?"0":(v/1000)+"k")+'</text>';
     });
     s += '<line x1="'+L+'" y1="'+Y(STORY.target)+'" x2="'+(W-R)+'" y2="'+Y(STORY.target)+'" stroke="#2251FF" stroke-width="1.6" stroke-dasharray="6 4"/>';
-    s += '<text x="'+(W-R)+'" y="'+(Y(STORY.target)-8)+'" text-anchor="end" font-size="13.5" fill="#2251FF">Doubling target 323,804</text>';
+    s += '<text x="'+(L+4)+'" y="'+(Y(STORY.target)-8)+'" text-anchor="start" font-size="13.5" fill="#2251FF">Doubling target 323,804</text>';
     var pts = "";
     for(var m = 0; m <= 8 && m < series.length; m++){ pts += X(m).toFixed(1) + "," + Y(series[m]).toFixed(1) + " "; }
     s += '<polyline points="'+pts+'" fill="none" stroke="#10243e" stroke-width="2.6"/>';
